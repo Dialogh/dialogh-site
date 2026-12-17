@@ -1,0 +1,192 @@
+---
+// Feature tabs (as on melso.com): a row of tabs with an icon, a title and a
+// short line; below, the selected item's heading, sentence and checks on the
+// left and its product picture on the right. Pass the pictures as named
+// slots v0, v1, …
+// Advances on its own while on screen (the line under the tab fills up),
+// pauses on hover or focus, and stops once someone picks a tab. Without JS
+// the first item shows.
+import UiFrame from './UiFrame.astro';
+
+type Icon = 'file' | 'sliders' | 'replay' | 'check';
+interface Props {
+	id: string;
+	label: string;
+	items: { icon: Icon; tab: string; sub: string; heading: string; body: string; points: string[] }[];
+}
+const { id, label, items } = Astro.props;
+
+const icons: Record<Icon, string> = {
+	file: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Zm0 0v5h5M9 13h6M9 17h4',
+	sliders: 'M4 7h10m4 0h2M4 17h4m4 0h8M16 5v4M10 15v4',
+	replay: 'M3 12a9 9 0 1 0 3-6.7M3 4v4h4m5-1v5l3 2',
+	check: 'M20 6 9 17l-5-5',
+};
+const visuals = await Promise.all(items.map((_, i) => Astro.slots.render(`v${i}`)));
+---
+
+<div class="tabs" data-tabs>
+	<div class="grid grid-cols-2 gap-x-4 gap-y-2 md:grid-cols-4" role="tablist" aria-label={label}>
+		{
+			items.map((it, i) => (
+				<button
+					type="button"
+					role="tab"
+					id={`${id}-t${i}`}
+					aria-controls={`${id}-p${i}`}
+					aria-selected={i === 0 ? 'true' : 'false'}
+					tabindex={i === 0 ? 0 : -1}
+					class="tab relative flex cursor-pointer items-start gap-3 border-b border-ink/12 pt-2 pb-4 text-left"
+					data-tab={i}
+				>
+					<span class="tab-icon grid size-8 shrink-0 place-items-center rounded-lg bg-ink/5 text-ink/70 transition-colors">
+						<svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d={icons[it.icon]} />
+						</svg>
+					</span>
+					<span>
+						<span class="block font-medium">{it.tab}</span>
+						<span class="tab-sub block text-sm">{it.sub}</span>
+					</span>
+					<span class="tab-progress absolute -bottom-px left-0 h-0.5 bg-ink" aria-hidden="true" />
+				</button>
+			))
+		}
+	</div>
+
+	<div class="mt-12 grid grid-cols-[minmax(0,1fr)] sm:mt-16">
+		{
+			items.map((it, i) => (
+				<div
+					class="tab-panel col-start-1 row-start-1 grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16"
+					role="tabpanel"
+					id={`${id}-p${i}`}
+					aria-labelledby={`${id}-t${i}`}
+					data-panel={i}
+				>
+					<div>
+						<h3 class="text-3xl font-medium tracking-[-0.025em]">{it.heading}</h3>
+						<p class="mt-4 max-w-md text-lg leading-relaxed text-ink/65">{it.body}</p>
+						<ul class="mt-6 space-y-2.5">
+							{it.points.map((p) => (
+								<li class="flex items-center gap-3">
+									<svg viewBox="0 0 24 24" class="size-4 shrink-0 text-violet" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<path d={icons.check} />
+									</svg>
+									{p}
+								</li>
+							))}
+						</ul>
+					</div>
+					<UiFrame class="min-h-[400px]">
+						<Fragment set:html={visuals[i]} />
+					</UiFrame>
+				</div>
+			))
+		}
+	</div>
+</div>
+
+<script>
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+		const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+		const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+		let auto = !reduce;
+		const set = (n: number, focus = false) => {
+			tabs.forEach((t, i) => {
+				const on = i === n;
+				t.classList.toggle('is-on', on);
+				t.setAttribute('aria-selected', String(on));
+				t.tabIndex = on ? 0 : -1;
+				const bar = t.querySelector<HTMLElement>('.tab-progress');
+				if (bar) {
+					bar.classList.remove('run');
+					if (auto && on) {
+						void bar.offsetWidth; // restart the animation
+						bar.classList.add('run');
+					}
+				}
+			});
+			panels.forEach((p, i) => {
+				p.classList.toggle('is-on', i === n);
+				p.toggleAttribute('inert', i !== n);
+			});
+			if (focus) tabs[n].focus();
+		};
+		tabs.forEach((t, i) => {
+			t.addEventListener('click', () => {
+				auto = false;
+				set(i);
+			});
+			t.addEventListener('keydown', (e) => {
+				const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+				if (!d) return;
+				e.preventDefault();
+				auto = false;
+				set((i + d + tabs.length) % tabs.length, true);
+			});
+			t.querySelector('.tab-progress')?.addEventListener('animationend', () => auto && set((i + 1) % tabs.length));
+		});
+		set(0);
+		new IntersectionObserver(([e]) => root.classList.toggle('in-view', e.isIntersecting), { threshold: 0.3 }).observe(root);
+	});
+</script>
+
+<style>
+	.tab-sub {
+		color: color-mix(in oklch, var(--color-ink) 62%, white);
+	}
+	/* Without JS only the first panel shows. */
+	.tab-panel:not(:first-child) {
+		visibility: hidden;
+	}
+	:global(.js) .tab-panel {
+		opacity: 0;
+		translate: 0 12px;
+		visibility: hidden;
+		transition:
+			opacity 450ms,
+			translate 450ms,
+			visibility 0s 450ms;
+	}
+	:global(.js) .tab-panel.is-on {
+		opacity: 1;
+		translate: 0 0;
+		visibility: visible;
+		transition:
+			opacity 450ms,
+			translate 450ms;
+	}
+	:global(.js) .tab:not(.is-on) {
+		color: color-mix(in oklch, var(--color-ink) 62%, white);
+	}
+	.tab.is-on .tab-icon {
+		background: var(--color-ink);
+		color: white;
+	}
+	.tab-progress {
+		width: 0;
+	}
+	.tab.is-on .tab-progress {
+		width: 100%;
+	}
+	.tab.is-on .tab-progress.run {
+		width: 0;
+		animation: tab-progress 7s linear forwards;
+		animation-play-state: paused;
+	}
+	[data-tabs].in-view:not(:hover):not(:focus-within) .tab-progress.run {
+		animation-play-state: running;
+	}
+	@keyframes tab-progress {
+		to {
+			width: 100%;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		:global(.js) .tab-panel {
+			transition: none;
+		}
+	}
+</style>

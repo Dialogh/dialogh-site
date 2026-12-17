@@ -1,0 +1,40 @@
+---
+// Example product UI: the rules for a trial.
+const agents = [
+	{ name: 'Claude Code', on: true },
+	{ name: 'Codex CLI', on: true },
+];
+---
+
+<div class="p-5 text-[13px] sm:p-6" aria-hidden="true">
+	<p class="text-[15px] font-medium">Rules</p>
+	<div class="mt-4 divide-y divide-ink/8 rounded-xl border border-ink/10">
+		<div class="flex flex-wrap items-center justify-between gap-2 p-3">
+			<span class="text-ink/60">Agents</span>
+			<span class="flex gap-1.5">
+				{
+					agents.map((a) => (
+						<span class:list={['rounded-full px-2 py-0.5 text-[11px]', a.on ? 'bg-ink text-white' : 'bg-ink/5 text-ink/50']}>{a.name}</span>
+					))
+				}
+			</span>
+		</div>
+		<div class="flex items-center justify-between p-3">
+			<span class="text-ink/60">Models</span><span>2 allowed · your API keys</span>
+		</div>
+		<div class="flex items-center justify-between p-3">
+			<span class="text-ink/60">Time limit</span><span>90 min</span>
+		</div>
+		<div class="p-3">
+			<div class="flex items-center justify-between">
+				<span class="text-ink/60">AI budget</span><span>$10.00 per candidate</span>
+			</div>
+			<div class="mt-2.5 h-1.5 overflow-hidden rounded-full bg-ink/8"><span class="block h-full w-[38%] rounded-full bg-violet"></span></div>
+			<p class="mt-1.5 flex justify-between text-[11px] text-ink/55"><span>$3.80 used in the last trial</span><span>Hard stop</span></p>
+		</div>
+	</div>
+	<p class="mt-3 flex items-center gap-2 rounded-xl bg-ink/[0.03] px-3 py-2.5 text-ink/65">
+		<svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></svg>
+		The candidate sees all of this before the clock starts.
+	</p>
+</div>

@@ -1,34 +1,49 @@
 ---
 import Logo from './Logo.astro';
+import AsciiArt from './AsciiArt.astro';
 import { site, nav } from '../site';
 const year = new Date().getFullYear();
 const legal = [
 	{ href: '/privacy', label: 'Privacy' },
 	{ href: '/security', label: 'Security' },
 ];
+const social = [
+	{ href: site.linkedin, label: 'LinkedIn' },
+	{ href: site.x, label: 'X' },
+].filter((s) => s.href);
 ---
 
-<footer class="mx-2 mt-40 mb-2 overflow-hidden rounded-3xl bg-cream text-ink sm:mx-3 sm:mb-3 sm:mt-52 md:mx-4 md:mb-4">
-	<!-- Decorative wordmark (SVG text, so it isn't read or contrast-checked). -->
-	<svg viewBox="0 0 1000 250" class="pointer-events-none block w-full select-none" aria-hidden="true" focusable="false">
-		<text x="500" y="215" text-anchor="middle" font-size="290" font-weight="600" letter-spacing="-17" fill="currentColor" class="text-ink/[0.06]">Dialogh</text>
-	</svg>
-	<div class="mx-auto max-w-5xl px-5 py-10 sm:px-8">
-		<div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+<footer class="relative mx-2 mt-40 mb-2 overflow-hidden rounded-3xl bg-cream text-ink sm:mx-3 sm:mt-52 sm:mb-3 md:mx-4 md:mb-4">
+	<div class="mx-auto grid max-w-6xl gap-10 px-5 pt-12 sm:px-8 sm:pt-16 md:grid-cols-[1fr_1fr_1.1fr]">
+		<div>
 			<Logo />
-			<nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/60">
-				{nav.map((l) => <a href={l.href} class="hover:text-ink">{l.label}</a>)}
-				<a href={`mailto:${site.email}`} class="hover:text-ink">{site.email}</a>
-				{site.linkedin && <a href={site.linkedin} class="hover:text-ink" rel="noopener">LinkedIn</a>}
-				{site.x && <a href={site.x} class="hover:text-ink" rel="noopener">X</a>}
-			</nav>
+			<p class="mt-5 max-w-xs text-ink/65">AI-allowed coding trials for hiring engineers.</p>
+			<a href={`mailto:${site.email}`} class="link-invert mt-6 inline-block">{site.email}</a>
 		</div>
-		<div class="my-6 border-t border-ink/10"></div>
-		<div class="flex flex-col gap-3 text-sm text-ink/60 sm:flex-row sm:justify-between">
-			<p>&copy; {year} Dialogh</p>
-			<ul class="flex gap-5">
-				{legal.map((l) => <li><a href={l.href} class="hover:text-ink">{l.label}</a></li>)}
+		<nav aria-label="Footer" class="grid grid-cols-2 gap-6 text-ink/65">
+			<ul class="flex flex-col gap-2.5">
+				<li class="label-mono text-ink/65">Site</li>
+				{nav.map((l) => <li><a href={l.href} class="hover:text-ink">{l.label}</a></li>)}
 			</ul>
+			<ul class="flex flex-col gap-2.5">
+				<li class="label-mono text-ink/65">More</li>
+				<li><a href="/#pilot" class="hover:text-ink">Request a pilot</a></li>
+				{legal.map((l) => <li><a href={l.href} class="hover:text-ink">{l.label}</a></li>)}
+				{social.map((s) => <li><a href={s.href} rel="noopener" class="hover:text-ink">{s.label}</a></li>)}
+			</ul>
+		</nav>
+		<!-- The mark, in ASCII. -->
+		<div class="pointer-events-auto hidden h-56 md:block" aria-hidden="true">
+			<AsciiArt src="/art/mark-fill.svg" fallback={false} fit="contain" cell={10} />
 		</div>
+	</div>
+
+	<!-- Decorative wordmark (SVG text, so it isn't read or contrast-checked). -->
+	<svg viewBox="0 0 1000 235" class="pointer-events-none mt-10 block w-full select-none" aria-hidden="true" focusable="false">
+		<text x="500" y="215" text-anchor="middle" font-size="290" font-weight="600" letter-spacing="-17" fill="currentColor" class="text-ink/[0.08]">Dialogh</text>
+	</svg>
+	<div class="mx-auto flex max-w-6xl flex-col gap-2 border-t border-ink/10 px-5 py-5 text-ink/60 sm:flex-row sm:justify-between sm:px-8">
+		<p class="label-mono">&copy; {year} Dialogh</p>
+		<p class="label-mono">Hiring, on the work</p>
 	</div>
 </footer>

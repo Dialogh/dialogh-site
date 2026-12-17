@@ -37,7 +37,7 @@ const organization = {
 		{noindex && <meta name="robots" content="noindex" />}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
-		<meta name="theme-color" content="#07051a" />
+		<meta name="theme-color" content="#fffcf6" />
 
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content={site.name} />
@@ -53,6 +53,13 @@ const organization = {
 		<script type="application/ld+json" set:html={JSON.stringify(jsonLd ? [organization, jsonLd] : organization)} />
 		<script is:inline>
 			document.documentElement.classList.add('js');
+			// First visit in this tab, motion allowed: show the short counter.
+			try {
+				if (!sessionStorage.getItem('dlg-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+					document.documentElement.classList.add('intro');
+					sessionStorage.setItem('dlg-intro', '1');
+				}
+			} catch {}
 		</script>
 		<meta name="generator" content={Astro.generator} />
 	</head>
@@ -63,6 +70,12 @@ const organization = {
 			>Skip to content</a
 		>
 		<slot />
+		<div class="grain" aria-hidden="true"></div>
+		<!-- Propagande-style counter, first visit only (see head script). -->
+		<div id="intro" aria-hidden="true">
+			<span class="intro-mark"><svg viewBox="27 27 46 46" width="28" height="28"><path d="M36 50a14 22 0 1 0 28 0a14 22 0 1 0 -28 0ZM28 50a22 14 0 1 0 44 0a22 14 0 1 0 -44 0Z" fill="#8F7BFF" fill-rule="evenodd"></path></svg></span>
+			<span class="intro-count" id="intro-count">000</span>
+		</div>
 	</body>
 </html>
 
@@ -75,17 +88,98 @@ const organization = {
 		(window as unknown as { lenis: Lenis }).lenis = lenis;
 	}
 
+	// Intro counter: 000 → 100 in under a second, then the panel lifts away.
+	const intro = document.getElementById('intro');
+	if (document.documentElement.classList.contains('intro') && intro) {
+		const count = document.getElementById('intro-count')!;
+		const t0 = performance.now();
+		const tick = (now: number) => {
+			const p = Math.min(1, (now - t0) / 850);
+			count.textContent = String(Math.round(p * 100)).padStart(3, '0');
+			if (p < 1) requestAnimationFrame(tick);
+			else {
+				intro.classList.add('done');
+				setTimeout(() => document.documentElement.classList.remove('intro'), 750);
+			}
+		};
+		requestAnimationFrame(tick);
+	}
+
+	// Scramble: mono labels decode from random glyphs.
+	const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+/<>';
+	function scramble(el: HTMLElement) {
+		const final = el.dataset.scramble ?? '';
+		if (reduce || (el as HTMLElement & { _s?: boolean })._s) return;
+		(el as HTMLElement & { _s?: boolean })._s = true;
+		const t0 = performance.now();
+		const dur = Math.min(900, 220 + final.length * 28);
+		const step = (now: number) => {
+			const p = Math.min(1, (now - t0) / dur);
+			const fixed = Math.floor(p * final.length);
+			el.textContent =
+				final.slice(0, fixed) +
+				[...final.slice(fixed)].map((c) => (c === ' ' ? ' ' : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join('');
+			if (p < 1) requestAnimationFrame(step);
+			else {
+				el.textContent = final;
+				(el as HTMLElement & { _s?: boolean })._s = false;
+			}
+		};
+		requestAnimationFrame(step);
+	}
+	document.querySelectorAll<HTMLElement>('[data-scramble]').forEach((el) => {
+		el.addEventListener('pointerenter', () => scramble(el));
+		el.closest('a, button')?.addEventListener('pointerenter', () => scramble(el));
+	});
+
 	// Reveal sections as they enter the viewport.
 	const io = new IntersectionObserver(
 		(entries) => {
 			for (const e of entries) {
 				if (e.isIntersecting) {
-					e.target.classList.add('is-in');
+					const el = e.target;
+					// Wait for the intro counter to lift before playing reveals under it.
+					const wait = document.documentElement.classList.contains('intro') ? 1000 : 0;
+					setTimeout(() => {
+						el.classList.add('is-in');
+						if (el instanceof HTMLElement && el.dataset.scramble !== undefined) scramble(el);
+					}, wait);
 					io.unobserve(e.target);
 				}
 			}
 		},
 		{ rootMargin: '0px 0px -10% 0px' },
 	);
-	document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+	document.querySelectorAll('.reveal, [data-wipe], [data-scramble]').forEach((el) => io.observe(el));
 </script>
+
+<style is:global>
+	#intro {
+		display: none;
+	}
+	.intro #intro {
+		position: fixed;
+		inset: 0;
+		z-index: 70;
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		padding: 1.5rem;
+		background: #000;
+		color: var(--color-cream);
+		transition: translate 700ms cubic-bezier(0.7, 0, 0.2, 1);
+	}
+	.intro #intro.done {
+		translate: 0 -100%;
+	}
+	.intro-count {
+		font-family: var(--font-mono);
+		font-size: clamp(3rem, 12vw, 9rem);
+		line-height: 0.8;
+		letter-spacing: -0.04em;
+		font-variant-numeric: tabular-nums;
+	}
+	.intro-mark {
+		align-self: flex-start;
+	}
+</style>

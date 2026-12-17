@@ -1,0 +1,12 @@
+---
+// Mono text that decodes from random glyphs when it scrolls into view, and
+// again on hover (Good-fella's labels). Plain text without JS.
+interface Props {
+	text: string;
+	class?: string;
+	as?: 'span' | 'p';
+}
+const { text, class: cls, as: Tag = 'span' } = Astro.props;
+---
+
+<Tag class:list={['label-mono', cls]} data-scramble={text}>{text}</Tag>

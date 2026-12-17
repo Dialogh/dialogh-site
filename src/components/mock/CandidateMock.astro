@@ -1,0 +1,69 @@
+---
+// Small example cards of what the candidate sees, for the three-column block.
+interface Props {
+	kind: 'rules' | 'recorded' | 'feedback';
+}
+const { kind } = Astro.props;
+const card = 'rounded-xl border border-ink/10 bg-white p-4 text-[13px] shadow-[0_12px_30px_-18px_rgba(0,0,0,0.25)]';
+const tick = 'M20 6 9 17l-5-5';
+const cross = 'M18 6 6 18M6 6l12 12';
+const recorded = [
+	{ t: 'Prompts and edits', yes: true },
+	{ t: 'Commands and tests', yes: true },
+	{ t: 'Webcam', yes: false },
+	{ t: 'Microphone', yes: false },
+];
+---
+
+<div class={card} aria-hidden="true">
+	{
+		kind === 'rules' && (
+			<>
+				<p class="flex justify-between">
+					<span class="font-medium">Before you start</span>
+					<span class="text-ink/55">Trial</span>
+				</p>
+				<ul class="mt-3 divide-y divide-ink/8">
+					<li class="flex justify-between py-1.5"><span class="text-ink/60">AI</span><span>Claude Code, Codex</span></li>
+					<li class="flex justify-between py-1.5"><span class="text-ink/60">Rubric</span><span>4 criteria, weights shown</span></li>
+					<li class="flex justify-between py-1.5"><span class="text-ink/60">Time</span><span>90 min</span></li>
+				</ul>
+				<p class="mt-3 rounded-md bg-ink py-2 text-center text-white">Start the trial</p>
+			</>
+		)
+	}
+	{
+		kind === 'recorded' && (
+			<>
+				<p class="font-medium">What is recorded</p>
+				<ul class="mt-3 space-y-2">
+					{recorded.map((r) => (
+						<li class="flex items-center justify-between">
+							<span class:list={[!r.yes && 'text-ink/60']}>{r.t}</span>
+							<span class:list={['grid size-5 place-items-center rounded-full', r.yes ? 'bg-[#e8f6ee] text-[#1f7a4d]' : 'bg-ink/5 text-ink/50']}>
+								<svg viewBox="0 0 24 24" class="size-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+									<path d={r.yes ? tick : cross} />
+								</svg>
+							</span>
+						</li>
+					))}
+				</ul>
+			</>
+		)
+	}
+	{
+		kind === 'feedback' && (
+			<>
+				<p class="flex items-center gap-2">
+					<span class="grid size-6 place-items-center rounded-full bg-violet/15 text-[11px] font-medium text-[#4b3db8]">MR</span>
+					<span class="font-medium">Maya R.</span>
+					<span class="text-ink/55">Engineering lead</span>
+				</p>
+				<p class="mt-3 leading-relaxed text-ink/75">
+					Rejecting the agent's first fix at 00:38 was the right call. Next time, write the failing test first.
+				</p>
+				<p class="mt-3 inline-block rounded-full bg-ink/5 px-2 py-0.5 text-[11px] text-ink/60">Drafted with AI · sent by Maya</p>
+			</>
+		)
+	}
+</div>

@@ -1,0 +1,35 @@
+---
+// A heading revealed line by line with the block wipe (see global.css).
+// Pass lines; wrap a line in {accent: true} to colour it with the gradient,
+// {em: 'word'} to colour just that word, or {muted: true} for the grey
+// second line of a two-tone heading.
+interface Props {
+	as?: 'h1' | 'h2' | 'p';
+	lines: (string | { text: string; accent?: boolean; em?: string; muted?: boolean })[];
+	class?: string;
+	id?: string;
+}
+const { as: Tag = 'h2', lines, class: cls, id } = Astro.props;
+const items = lines.map((l) => {
+	const o = typeof l === 'string' ? { text: l, accent: false, em: '', muted: false } : { accent: false, em: '', muted: false, ...l };
+	const at = o.em ? o.text.indexOf(o.em) : -1;
+	return { ...o, parts: at < 0 ? null : [o.text.slice(0, at), o.em, o.text.slice(at + o.em.length)] };
+});
+---
+
+<Tag class={cls} id={id} data-wipe>
+	<span class="sr-only">{items.map((l) => l.text).join(' ')}</span>
+	{
+		items.map((l, i) => (
+			<>
+				<span class:list={['wipe', l.muted && 'opacity-55']} style={`--i:${i}`} aria-hidden="true">
+					<span class:list={[l.accent && 'gradient-text']}>
+						{/* prettier-ignore */}
+						{l.parts ? <>{l.parts[0]}<span class="gradient-text">{l.parts[1]}</span>{l.parts[2]}</> : l.text}
+					</span>
+				</span>
+				{i < items.length - 1 && <br />}
+			</>
+		))
+	}
+</Tag>

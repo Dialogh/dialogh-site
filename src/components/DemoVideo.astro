@@ -1,15 +1,16 @@
 ---
-// The product demo. Until the recording exists, a framed placeholder.
+// The product demo, as a browser window (sits inside UiFrame). Until the
+// recording exists, a placeholder.
 import { existsSync } from 'node:fs';
 const hasVideo = existsSync('public/demo/dialogh-demo.mp4');
 ---
 
-<figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-2xl shadow-violet/10 sm:rounded-3xl">
-	<div class="flex items-center gap-1.5 border-b border-white/10 px-4 py-3" aria-hidden="true">
-		<span class="size-2.5 rounded-full bg-white/20"></span>
-		<span class="size-2.5 rounded-full bg-white/20"></span>
-		<span class="size-2.5 rounded-full bg-white/20"></span>
-		<span class="ml-3 text-xs text-white/55">app.dialogh.in</span>
+<figure class="overflow-hidden rounded-tl-2xl bg-white">
+	<div class="flex items-center gap-1.5 border-b border-ink/8 px-4 py-3" aria-hidden="true">
+		<span class="size-2.5 rounded-full bg-ink/12"></span>
+		<span class="size-2.5 rounded-full bg-ink/12"></span>
+		<span class="size-2.5 rounded-full bg-ink/12"></span>
+		<span class="ml-3 text-xs text-ink/55">app.dialogh.in</span>
 	</div>
 	{
 		hasVideo ? (
@@ -26,8 +27,8 @@ const hasVideo = existsSync('public/demo/dialogh-demo.mp4');
 				<track kind="captions" src="/demo/captions.vtt" srclang="en" label="English" default />
 			</video>
 		) : (
-			<div class="grid aspect-video w-full place-items-center bg-[radial-gradient(ellipse_at_center,rgba(143,123,255,0.18),transparent_70%)]">
-				<p class="text-sm text-white/60">Demo recording goes here</p>
+			<div class="grid aspect-video w-full place-items-center bg-[#f7f6fb]">
+				<p class="text-sm text-ink/55">Demo recording goes here</p>
 			</div>
 		)
 	}

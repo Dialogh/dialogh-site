@@ -1,0 +1,149 @@
+---
+// The original Dialogh artwork redrawn as ASCII characters on a canvas
+// (Good-fella's hero, in our art and colours). The characters scramble into
+// place, a few keep flickering, and the cursor scrambles the ones near it.
+// Without JS, or before the canvas is ready, the plain SVG artwork shows.
+// Reduced motion: the final frame is drawn once, no animation.
+import { Image } from 'astro:assets';
+import HeroBg from '../assets/dialogh-hero-pink.svg';
+
+interface Props {
+	/** Image sampled for density; transparent background, thick strokes. */
+	src?: string;
+	class?: string;
+	/** Colours across the width, left to right. */
+	from?: string;
+	to?: string;
+	cell?: number;
+	/** Show the plain hero SVG until the canvas is ready (hero only). */
+	fallback?: boolean;
+	/** How the image fills the box. */
+	fit?: 'cover-left' | 'contain';
+}
+const { src = '/art/hero-thick.svg', class: cls, from = '#8f7bff', to = '#c66fd8', cell = 11, fallback = true, fit = 'cover-left' } = Astro.props;
+---
+
+<div class:list={['ascii-art relative h-full w-full', cls]} data-ascii data-src={src} data-from={from} data-to={to} data-cell={cell} data-fit={fit}>
+	{fallback && <Image src={HeroBg} alt="" class="ascii-fallback h-full w-full object-cover object-left opacity-50 transition-opacity duration-700" loading="eager" />}
+	<canvas class="absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+</div>
+
+<style>
+	.ascii-art.is-ready .ascii-fallback {
+		opacity: 0;
+	}
+</style>
+
+<script>
+	const GLYPHS = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789#$%&*+=<>/\\[]{}?!';
+	const EDGE = '.:-~';
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const rand = (s: string) => s[(Math.random() * s.length) | 0];
+
+	function hexToRgb(h: string) {
+		const n = parseInt(h.slice(1), 16);
+		return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+	}
+
+	async function setup(root: HTMLElement) {
+		const canvas = root.querySelector('canvas')!;
+		const ctx = canvas.getContext('2d')!;
+		const img = new Image();
+		img.src = root.dataset.src!;
+		await img.decode().catch(() => null);
+		if (!img.naturalWidth) return;
+		const c0 = hexToRgb(root.dataset.from!);
+		const c1 = hexToRgb(root.dataset.to!);
+		const cellH = Number(root.dataset.cell);
+		const cellW = cellH * 0.62;
+
+		type Cell = { x: number; y: number; d: number; ch: string; t: number; col: string };
+		let cells: Cell[] = [];
+		let w = 0, h = 0, dpr = 1;
+		const mouse = { x: -1e4, y: -1e4 };
+		let start = performance.now();
+
+		function build() {
+			const r = root.getBoundingClientRect();
+			dpr = Math.min(devicePixelRatio || 1, 2);
+			w = r.width; h = r.height;
+			cells = [];
+			if (w < 8 || h < 8) return; // hidden (e.g. display:none at this width)
+			canvas.width = w * dpr; canvas.height = h * dpr;
+			const cols = Math.ceil(w / cellW), rows = Math.ceil(h / cellH);
+			// Sample like CSS object-fit: cover, anchored left.
+			const off = document.createElement('canvas');
+			off.width = cols; off.height = rows;
+			const o = off.getContext('2d', { willReadFrequently: true })!;
+			// Cells are taller than wide, so the image is squashed vertically to keep its shape.
+			const ratio = cellH / cellW;
+			const contain = root.dataset.fit === 'contain';
+			const scale = (contain ? Math.min : Math.max)(cols / img.naturalWidth, (rows * ratio) / img.naturalHeight);
+			const dw = img.naturalWidth * scale, dh = (img.naturalHeight * scale) / ratio;
+			o.drawImage(img, contain ? (cols - dw) / 2 : 0, (rows - dh) / 2, dw, dh);
+			const data = o.getImageData(0, 0, cols, rows).data;
+			cells = [];
+			for (let y = 0; y < rows; y++) {
+				for (let x = 0; x < cols; x++) {
+					const a = data[(y * cols + x) * 4 + 3] / 255;
+					if (a < 0.08) continue;
+					const k = x / cols;
+					const rgb = c0.map((v, i) => Math.round(v + (c1[i] - v) * k));
+					cells.push({
+						x: x * cellW, y: y * cellH + cellH * 0.8, d: a,
+						ch: a > 0.45 ? rand(GLYPHS) : rand(EDGE),
+						// reveal sweeps left to right with jitter
+						t: k * 900 + Math.random() * 500,
+						col: `rgba(${rgb[0]},${rgb[1]},${rgb[2]},`,
+					});
+				}
+			}
+			ctx.font = `500 ${cellH * 0.86 * dpr}px "Geist Mono Variable", ui-monospace, monospace`;
+			ctx.textBaseline = 'alphabetic';
+		}
+
+		function draw(now: number) {
+			const t = reduce ? 1e9 : now - start;
+			ctx.clearRect(0, 0, canvas.width, canvas.height);
+			const R = 90;
+			for (const c of cells) {
+				if (t < c.t) {
+					if (t > c.t - 350) { ctx.fillStyle = c.col + '0.25)'; ctx.fillText(rand(GLYPHS), c.x * dpr, c.y * dpr); }
+					continue;
+				}
+				const dx = c.x - mouse.x, dy = c.y - mouse.y;
+				const near = dx * dx + dy * dy < R * R;
+				const flicker = !reduce && Math.random() < 0.004;
+				const ch = near || flicker || t < c.t + 120 ? rand(GLYPHS) : c.ch;
+				ctx.fillStyle = c.col + (near ? 1 : 0.35 + c.d * 0.55) + ')';
+				ctx.fillText(ch, c.x * dpr, c.y * dpr);
+			}
+		}
+
+		build();
+		root.classList.add('is-ready');
+		if (reduce) { draw(0); return; }
+
+		let visible = true, last = 0, raf = 0;
+		const loop = (now: number) => {
+			raf = requestAnimationFrame(loop);
+			if (!visible || document.hidden || now - last < 33) return; // ~30 fps
+			last = now;
+			draw(now);
+		};
+		raf = requestAnimationFrame(loop);
+		new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(root);
+		const host = root.closest('section') ?? root;
+		host.addEventListener('pointermove', (e) => {
+			const r = root.getBoundingClientRect();
+			mouse.x = (e as PointerEvent).clientX - r.left;
+			mouse.y = (e as PointerEvent).clientY - r.top;
+		});
+		host.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; });
+		let rt = 0;
+		new ResizeObserver(() => { clearTimeout(rt); rt = window.setTimeout(() => { build(); draw(performance.now()); }, 150); }).observe(root);
+		void raf;
+	}
+
+	document.fonts?.ready.then(() => document.querySelectorAll<HTMLElement>('[data-ascii]').forEach(setup));
+</script>

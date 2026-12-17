@@ -1,0 +1,23 @@
+---
+// A soft brand-gradient panel with a dot texture, holding a white product
+// card that runs off its right and bottom edges (as on melso.com).
+interface Props {
+	class?: string;
+	inset?: 'sm' | 'md';
+}
+const { class: cls, inset = 'md' } = Astro.props;
+---
+
+<div class:list={['ui-frame relative flex flex-col overflow-hidden rounded-3xl', inset === 'md' ? 'pt-8 pl-8 sm:pt-12 sm:pl-12' : 'pt-6 pl-6', cls]}>
+	<div class="relative flex-1 rounded-tl-2xl border-t border-l border-white/70 bg-white shadow-[0_20px_50px_-20px_rgba(40,20,120,0.35)]">
+		<slot />
+	</div>
+</div>
+
+<style>
+	.ui-frame {
+		background:
+			radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 1.4px) 0 0 / 14px 14px,
+			linear-gradient(135deg, #f3f0ff 0%, #d9d0ff 35%, #a796ff 75%, #8f7bff 100%);
+	}
+</style>

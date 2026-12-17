@@ -13,17 +13,13 @@ const path = Astro.url.pathname;
 				<a
 					href={l.href}
 					aria-current={path === l.href ? 'page' : undefined}
-					class="text-[15px] text-ink/60 transition-colors hover:text-ink aria-[current=page]:text-ink"
+					class="label-mono text-ink/60 transition-colors hover:text-ink aria-[current=page]:text-ink"
 				>
 					{l.label}
 				</a>
 			))
 		}
-		<a
-			href="/#pilot"
-			class="rounded-full bg-ink px-5 py-2.5 text-[15px] font-medium text-cream transition-colors hover:bg-ink/85"
-			>Request a pilot</a
-		>
+		<a href="/#pilot" class="btn btn-dark !text-xs"><span class="!py-2.5">Request a pilot</span><span class="!py-2.5" aria-hidden="true">+</span></a>
 	</nav>
 	<details class="group md:hidden">
 		<summary
