@@ -1,0 +1,91 @@
+---
+import '../styles/global.css';
+import 'lenis/dist/lenis.css';
+import { site } from '../site';
+
+interface Props {
+	title: string;
+	description?: string;
+	ogImage?: string;
+	noindex?: boolean;
+	jsonLd?: Record<string, unknown>;
+}
+
+const { title, description = site.description, ogImage = '/og.png', noindex = false, jsonLd } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const image = new URL(ogImage, site.url).href;
+
+const organization = {
+	'@context': 'https://schema.org',
+	'@type': 'Organization',
+	name: site.name,
+	url: site.url,
+	logo: new URL('/favicon.svg', site.url).href,
+	email: site.email,
+	sameAs: [site.linkedin, site.x].filter(Boolean),
+};
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		{noindex && <meta name="robots" content="noindex" />}
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta name="theme-color" content="#07051a" />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={site.name} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={image} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={image} />
+
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd ? [organization, jsonLd] : organization)} />
+		<script is:inline>
+			document.documentElement.classList.add('js');
+		</script>
+		<meta name="generator" content={Astro.generator} />
+	</head>
+	<body class="min-h-dvh">
+		<a
+			href="#main"
+			class="sr-only rounded-full bg-cream px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+			>Skip to content</a
+		>
+		<slot />
+	</body>
+</html>
+
+<script>
+	import Lenis from 'lenis';
+
+	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (!reduce) {
+		const lenis = new Lenis({ autoRaf: true, anchors: true });
+		(window as unknown as { lenis: Lenis }).lenis = lenis;
+	}
+
+	// Reveal sections as they enter the viewport.
+	const io = new IntersectionObserver(
+		(entries) => {
+			for (const e of entries) {
+				if (e.isIntersecting) {
+					e.target.classList.add('is-in');
+					io.unobserve(e.target);
+				}
+			}
+		},
+		{ rootMargin: '0px 0px -10% 0px' },
+	);
+	document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>

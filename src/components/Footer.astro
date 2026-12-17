@@ -1,0 +1,34 @@
+---
+import Logo from './Logo.astro';
+import { site, nav } from '../site';
+const year = new Date().getFullYear();
+const legal = [
+	{ href: '/privacy', label: 'Privacy' },
+	{ href: '/security', label: 'Security' },
+];
+---
+
+<footer class="mx-2 mt-40 mb-2 overflow-hidden rounded-3xl bg-cream text-ink sm:mx-3 sm:mb-3 sm:mt-52 md:mx-4 md:mb-4">
+	<!-- Decorative wordmark (SVG text, so it isn't read or contrast-checked). -->
+	<svg viewBox="0 0 1000 250" class="pointer-events-none block w-full select-none" aria-hidden="true" focusable="false">
+		<text x="500" y="215" text-anchor="middle" font-size="290" font-weight="600" letter-spacing="-17" fill="currentColor" class="text-ink/[0.06]">Dialogh</text>
+	</svg>
+	<div class="mx-auto max-w-5xl px-5 py-10 sm:px-8">
+		<div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+			<Logo />
+			<nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/60">
+				{nav.map((l) => <a href={l.href} class="hover:text-ink">{l.label}</a>)}
+				<a href={`mailto:${site.email}`} class="hover:text-ink">{site.email}</a>
+				{site.linkedin && <a href={site.linkedin} class="hover:text-ink" rel="noopener">LinkedIn</a>}
+				{site.x && <a href={site.x} class="hover:text-ink" rel="noopener">X</a>}
+			</nav>
+		</div>
+		<div class="my-6 border-t border-ink/10"></div>
+		<div class="flex flex-col gap-3 text-sm text-ink/60 sm:flex-row sm:justify-between">
+			<p>&copy; {year} Dialogh</p>
+			<ul class="flex gap-5">
+				{legal.map((l) => <li><a href={l.href} class="hover:text-ink">{l.label}</a></li>)}
+			</ul>
+		</div>
+	</div>
+</footer>

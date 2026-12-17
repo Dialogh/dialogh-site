@@ -1,0 +1,74 @@
+---
+// TODO(user): have a lawyer review this before launch, and add the legal
+// entity name and address once the company is registered.
+import Page from '../layouts/Page.astro';
+import { site } from '../site';
+---
+
+<Page
+	title="Privacy policy · Dialogh"
+	heading="Privacy policy"
+	intro="What we collect, why, who we share it with, and what you can ask us to do with it."
+	description="How Dialogh handles personal data from website visitors, hiring companies and candidates."
+>
+	<p><strong>Last updated:</strong> 17 December 2026</p>
+
+	<h2>Who we are</h2>
+	<p>
+		Dialogh makes software for hiring engineers through coding trials. You can reach us about anything in this policy at
+		<a href={`mailto:${site.email}`}>{site.email}</a>.
+	</p>
+
+	<h2>If you visit this website</h2>
+	<ul>
+		<li>We don't use cookies, ads or tracking scripts on this site.</li>
+		<li>Our host, Netlify, keeps standard server logs (such as IP address and browser) to run and protect the site.</li>
+		<li>
+			If you send the pilot form, we get what you typed: your name, work email, company, role and your answers. We use it
+			only to reply and to talk with you about a pilot. It's stored with Netlify, our form provider, and we delete it
+			within 12 months if we don't end up working together.
+		</li>
+	</ul>
+
+	<h2>If your company uses Dialogh</h2>
+	<p>
+		We keep the account details of the people at your company who use Dialogh (name, email, role in the workspace) and a
+		log of what they do in it, so we can provide the service, keep it secure and support you. Your company's API keys are
+		encrypted and used only to call the models you choose.
+	</p>
+
+	<h2>If you take a trial as a candidate</h2>
+	<p>
+		The company that invited you decides why and how your trial data is used and how long it's kept. Dialogh processes it
+		for them, under their instructions. That data is your name and email, your answers before the trial, and what is
+		recorded during it, which is listed in full on the <a href="/candidates">candidate page</a>. We never use your trial
+		to score or rank you, and we don't sell it or use it to train AI models.
+	</p>
+	<p>
+		To see, correct, export or delete your data, ask the company that invited you, or write to us and we'll help.
+	</p>
+
+	<h2>Who we share data with</h2>
+	<p>
+		Only the service providers we need to run Dialogh, each bound to use it only for that purpose. They're listed on our
+		<a href="/security">security page</a>. During a trial, prompts go to the AI model providers the hiring company chose.
+		We share data with authorities only when the law requires it.
+	</p>
+
+	<h2>Where data is stored</h2>
+	<p>
+		Our providers may store data outside your country. Where the law requires it, we use the safeguards it sets out, such
+		as standard contractual clauses.
+	</p>
+
+	<h2>Your rights</h2>
+	<p>
+		Depending on where you live (for example under the GDPR in Europe or the DPDP Act in India), you can ask us to access,
+		correct, delete or export your personal data, or object to how we use it. Write to
+		<a href={`mailto:${site.email}`}>{site.email}</a>. We'll reply within one month. You can also complain to your data
+		protection authority.
+	</p>
+
+	<h2>Changes</h2>
+	<p>We'll update the date above when this policy changes, and tell customers by email about important changes.</p>
+</Page>

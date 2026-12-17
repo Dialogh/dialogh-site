@@ -1,0 +1,12 @@
+---
+// Netlify shows this after a pilot request sent without JavaScript.
+import Page from '../layouts/Page.astro';
+import { site } from '../site';
+---
+
+<Page title="Thanks · Dialogh" heading="Thanks, we have your request." noindex intro="We read every request ourselves and will email you to set up a short call.">
+	<p>
+		In the meantime, you can read <a href="/candidates">what candidates see</a> or
+		<a href="/security">how we handle data</a>. Anything urgent: <a href={`mailto:${site.email}`}>{site.email}</a>.
+	</p>
+</Page>

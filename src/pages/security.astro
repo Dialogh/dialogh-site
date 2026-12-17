@@ -1,0 +1,75 @@
+---
+import Page from '../layouts/Page.astro';
+import { site } from '../site';
+---
+
+<Page
+	title="Security and data at Dialogh"
+	eyebrow="Security"
+	heading="How Dialogh handles your keys, your code and your candidates' data."
+	intro="The questions a security or legal reviewer asks first, answered plainly. Where something isn't done yet, we say so."
+	description="Your API keys, where candidate sessions run, what's recorded, how long it's kept and how it's deleted."
+>
+	<h2>Your model API keys</h2>
+	<ul>
+		<li>Candidates' coding agents call models through Dialogh's gateway, on <strong>your own API keys</strong>. You pay the provider directly, at cost.</li>
+		<li>Keys are encrypted with a key per workspace (envelope encryption, AES-GCM). They're decrypted only inside the gateway, and are never logged or shown again after you save them.</li>
+		<li>Each candidate gets a short-lived key of their own, which the gateway checks on every call and revokes when the session ends. Your real key never reaches the sandbox.</li>
+		<li>A hard AI budget per candidate stops spending at the limit, including when many requests arrive at once.</li>
+	</ul>
+
+	<h2>Candidate sessions</h2>
+	<ul>
+		<li>Each session runs in its own cloud sandbox, made for that candidate and destroyed after they submit.</li>
+		<li>Work is saved as it happens, so a crashed sandbox loses nothing; we test this by killing sandboxes at random points.</li>
+		<li>Your task's hidden tests and reference solution are never placed where the candidate can read them.</li>
+	</ul>
+
+	<h2>What's recorded</h2>
+	<p>
+		Activity inside the trial: prompts and answers, edits and pastes, terminal commands, test runs, code snapshots and
+		editor focus. No webcam, no microphone, and nothing outside the trial's editor. Live voice calls are not recorded. The
+		full list, as candidates see it, is on the <a href="/candidates">candidate page</a>.
+	</p>
+
+	<h2>Retention and deletion</h2>
+	<ul>
+		<li>Sessions are kept for a period agreed with you, then purged.</li>
+		<li>We delete a candidate's data, or your whole workspace's, on request. A legal hold you set pauses deletion, and the pause is logged.</li>
+		<li>A self-serve export and deletion request for candidates is <span class="soon">Coming in the pilot</span></li>
+	</ul>
+
+	<h2>Decisions and AI</h2>
+	<p>
+		Dialogh's AI summarises sessions and drafts feedback. It does not score, rank or reject candidates. Every decision is
+		made by a person in your team and recorded with a reason. Flags are heuristics: they ask a reviewer to look, and never
+		change a candidate's status on their own.
+	</p>
+
+	<h2>Service providers</h2>
+	<table>
+		<thead><tr><th>What</th><th>Who</th></tr></thead>
+		<tbody>
+			<tr><td>Candidate sandboxes</td><td>E2B and Daytona</td></tr>
+			<tr><td>AI models</td><td>The providers you connect, on your keys (for example Anthropic, OpenAI)</td></tr>
+			<tr><td>Live voice calls</td><td>LiveKit (audio is relayed, not recorded)</td></tr>
+			<tr><td>Email</td><td>Resend</td></tr>
+			<tr><td>Hosting and storage</td><td>Confirmed with you before your pilot starts</td></tr>
+		</tbody>
+	</table>
+
+	<h2>What we don't have yet</h2>
+	<div class="note">
+		<p class="!mt-0">
+			Dialogh is an early company. We don't have a SOC 2 report or an ISO 27001 certificate yet, and data is stored in a
+			single region during the pilot. If your review needs something specific (a questionnaire, a DPA, a call with the
+			engineer who built it), ask and we'll answer it directly.
+		</p>
+	</div>
+
+	<h2>Report a security issue</h2>
+	<p>
+		Write to <a href={`mailto:${site.securityEmail}`}>{site.securityEmail}</a>. We'll confirm we got it and keep you
+		updated until it's fixed. Please don't test against other customers' data.
+	</p>
+</Page>

@@ -1,0 +1,44 @@
+---
+import Header from './Header.astro';
+import { Image } from 'astro:assets';
+import HeroBg from '../assets/dialogh-hero-pink.svg';
+---
+
+<div class="h-dvh min-h-[640px] p-2 sm:p-3 md:p-4">
+	<section class="relative h-full overflow-hidden rounded-3xl bg-cream text-ink">
+		<!-- The original Dialogh logo artwork, placed as on the old site. -->
+		<div class="pointer-events-none absolute inset-0 left-0 opacity-80 sm:left-1/2 sm:opacity-100 md:left-[45%] lg:left-[40%] 2xl:left-1/2" aria-hidden="true">
+			<Image src={HeroBg} alt="" class="h-full w-full object-cover object-left opacity-50" loading="eager" />
+		</div>
+		<div class="relative mx-auto flex h-full max-w-7xl flex-col px-5 sm:px-8">
+			<Header />
+			<div class="flex flex-1 flex-col justify-center pb-16">
+				<p class="mb-6 w-fit rounded-full bg-ink/5 px-3.5 py-1.5 text-sm text-ink/70">
+					<span class="mr-1.5 inline-block size-1.5 -translate-y-px rounded-full bg-indigo align-middle"></span>
+					Taking a few design partners
+				</p>
+				<h1 class="max-w-3xl text-[2.6rem] leading-[1.05] font-medium sm:text-6xl lg:text-7xl">
+					See how engineers work with&nbsp;AI.
+				</h1>
+				<p class="mt-6 max-w-xl text-lg text-ink/70 sm:text-xl">
+					Give candidates a real task, the coding agent they'd use at work, and the rules up front. Review a replay of
+					every prompt, edit and test run, then decide yourself.
+				</p>
+				<div class="mt-10 flex flex-wrap gap-3">
+					<a
+						href="#pilot"
+						class="rounded-full bg-ink px-6 py-3.5 font-medium text-cream transition-colors hover:bg-ink/85"
+						>Request a pilot</a
+					>
+					<a
+						href="#demo"
+						class="flex items-center gap-2 rounded-full border-2 border-ink/15 px-6 py-3 font-medium text-ink/85 transition-colors hover:border-ink/35"
+					>
+						<svg class="size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"></path></svg>
+						Watch the demo
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>

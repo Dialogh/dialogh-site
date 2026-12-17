@@ -1,0 +1,75 @@
+---
+import Page from '../layouts/Page.astro';
+import Carousel from '../components/Carousel.astro';
+import NumberCard from '../components/NumberCard.astro';
+import { site, founder } from '../site';
+
+const beliefs = [
+	{ title: 'AI describes. People decide.', body: 'Dialogh summarises and points to evidence. It never scores or ranks a candidate, and it never rejects anyone.' },
+	{ title: 'Candidates see what reviewers see.', body: 'The rules, the rubric and what is recorded come before the clock starts. The evidence and the feedback come after.' },
+	{ title: 'Evidence over verdicts.', body: 'Every summary line and every flag links to a moment you can replay. If you can’t check it, we don’t show it as fact.' },
+	{ title: 'Your keys, your models.', body: 'Model calls run on your own API keys, at cost, with a hard budget per candidate.' },
+];
+---
+
+<Page
+	title="About Dialogh"
+	heading="Hiring should look like the work."
+	intro="Coding agents changed how engineers work in about a year. Most hiring tests haven’t caught up. We’re building the trial that has."
+	description="Why we're building a coding trial where AI is allowed, the work is visible, and people make the decision."
+>
+	<h2>Why we exist</h2>
+	<p>
+		Engineers now write a lot of their code with agents like Claude Code and Codex. Hiring tests mostly do one of two
+		things: ban the tools, which tests a way of working nobody uses anymore, or allow them and grade only the result,
+		which can't tell careful work from lucky pasting.
+	</p>
+	<p>
+		We think there's a better way: let candidates use the tools, record how they use them, and show the evidence to both
+		sides. A reviewer should be able to check every claim. A candidate should know the rules before starting and see
+		what was seen afterwards.
+	</p>
+
+	<h2>What we believe</h2>
+	<div class="mt-8">
+		<Carousel label="What we believe">
+			{
+				beliefs.map((b, i) => (
+					<NumberCard n={i + 1} title={b.title}>
+						{b.body}
+					</NumberCard>
+				))
+			}
+		</Carousel>
+	</div>
+
+	<h2>Where we are</h2>
+	<p>
+		Dialogh is an early company. The product works end to end, from the job description to the decision, and we're now
+		running it with a small group of design partners on real hiring rounds. What we learn from them decides what we
+		build next.
+	</p>
+
+	{
+		founder.name && (
+			<>
+				<h2>Who’s building it</h2>
+				<div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start">
+					{founder.photo && <img src={founder.photo} alt={founder.name} width="120" height="120" class="size-28 rounded-2xl object-cover" />}
+					<div>
+						<p class="!mt-0 text-lg text-cream">
+							{founder.name} <span class="text-white/50">· {founder.role}</span>
+						</p>
+						<p>{founder.bio}</p>
+					</div>
+				</div>
+			</>
+		)
+	}
+
+	<h2>Talk to us</h2>
+	<p>
+		If you hire engineers and want to try this on a real role, <a href="/#pilot">request a pilot</a>. For anything else,
+		write to <a href={`mailto:${site.email}`}>{site.email}</a>.
+	</p>
+</Page>

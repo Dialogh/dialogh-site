@@ -1,16 +1,211 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Bubble from '../components/Bubble.astro';
+import DemoVideo from '../components/DemoVideo.astro';
+import PilotForm from '../components/PilotForm.astro';
+import Carousel from '../components/Carousel.astro';
+import NumberCard from '../components/NumberCard.astro';
+import Footer from '../components/Footer.astro';
+import { steps, reviewerPoints, candidatePoints, timeline, fit, faq } from '../content/home';
+import { site } from '../site';
+
+const product = {
+	'@context': 'https://schema.org',
+	'@type': 'SoftwareApplication',
+	name: 'Dialogh',
+	applicationCategory: 'BusinessApplication',
+	operatingSystem: 'Web',
+	url: site.url,
+	description: site.description,
+};
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Dialogh: AI-allowed coding trials for hiring engineers" jsonLd={product}>
+	<main id="main">
+		<Hero />
+
+		<!-- 2. Demo -->
+		<section id="demo" class="reveal mt-24 px-5 sm:mt-32" aria-labelledby="demo-h">
+			<div class="mx-auto max-w-5xl">
+				<h2 id="demo-h" class="mx-auto max-w-2xl text-center text-3xl font-medium sm:text-4xl">
+					From the job description to the decision, in 90&nbsp;seconds.
+				</h2>
+				<div class="mt-10 sm:mt-14">
+					<DemoVideo />
+				</div>
+			</div>
+		</section>
+
+		<!-- 3. Pilot form -->
+		<Section id="pilot" label="Pilot">
+			<div class="flex flex-col gap-9">
+				<Bubble>Can we try it on a real hiring round?</Bubble>
+				<div>
+					<h2 class="text-3xl font-medium sm:text-4xl">Yes. We're taking a few design partners.</h2>
+					<p class="mt-4 text-lg text-white/70">
+						Tell us a little about how you hire. We'll set up a call, then run Dialogh with you on a real role, and change the
+						product based on what you find.
+					</p>
+				</div>
+				<PilotForm />
+			</div>
+		</Section>
+
+		<!-- 4. The problem -->
+		<Section label="Why Dialogh">
+			<div class="flex flex-col gap-9 text-lg">
+				<Bubble>Why not just ban AI in the interview?</Bubble>
+				<p>
+					Your engineers use coding agents every day. A test that bans them measures something they don't do at work. And a
+					ban you can't see being broken gives you false confidence.
+				</p>
+				<Bubble>Then why not allow it and check the result?</Bubble>
+				<p>
+					Two people can hand in the same passing code. One steered the agent with care and read every line. The other pasted
+					until the tests went green.
+				</p>
+				<p class="text-2xl font-medium sm:text-3xl">
+					The result looks the same. <span class="gradient-text">The work doesn't.</span>
+				</p>
+				<p>Dialogh lets candidates use the tools, records how they used them, and shows you the work.</p>
+			</div>
+		</Section>
+
+		<!-- 5. How it works -->
+		<Section id="how" label="How it works">
+			<Bubble>So how does it work?</Bubble>
+			<p class="mt-9 text-lg">One hiring round is one trial. It takes four steps.</p>
+			<div class="mt-10">
+				<Carousel label="How it works, four steps">
+					{
+						steps.map((s, i) => (
+							<NumberCard n={i + 1} title={s.title}>
+								{s.body}
+							</NumberCard>
+						))
+					}
+				</Carousel>
+			</div>
+		</Section>
+
+		<!-- 6. For reviewers -->
+		<Section label="For reviewers" wide>
+			<div class="mx-auto max-w-2xl">
+				<Bubble>What do I actually get to see?</Bubble>
+				<h2 class="mt-9 text-3xl font-medium sm:text-4xl">Evidence you can check. Decisions that stay yours.</h2>
+			</div>
+			<ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+				{
+					reviewerPoints.map((p) => (
+						<li class="rounded-3xl border border-white/10 bg-white/[0.06] p-6">
+							<h3 class="font-medium">{p.title}</h3>
+							<p class="mt-2.5 leading-relaxed text-white/65">{p.body}</p>
+						</li>
+					))
+				}
+			</ul>
+		</Section>
+
+		<!-- 7. For candidates -->
+		<Section label="For candidates">
+			<Bubble>And what's in it for the candidate?</Bubble>
+			<h2 class="mt-9 text-3xl font-medium sm:text-4xl">They see what you see.</h2>
+			<p class="mt-4 text-lg text-white/70">
+				Candidates finish trials they trust. So the rules come first and nothing is hidden. Each candidate gets:
+			</p>
+			<ul class="mt-8 flex flex-col gap-4 text-lg">
+				{
+					candidatePoints.map((p) => (
+						<li class="flex gap-3">
+							<span class="text-violet" aria-hidden="true">→</span>
+							<span>
+								{p.text}
+								{p.soon && (
+									<span class="ml-2 inline-block -translate-y-0.5 rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-white/60">
+										Coming in the pilot
+									</span>
+								)}
+							</span>
+						</li>
+					))
+				}
+			</ul>
+			<a href="/candidates" class="mt-8 inline-flex items-center gap-2 text-white/80 underline-offset-4 hover:underline">
+				Read the candidate guide <span aria-hidden="true">→</span>
+			</a>
+		</Section>
+
+		<!-- 8. Where we are -->
+		<Section label="Where we are" wide>
+			<div class="mx-auto max-w-2xl">
+				<Bubble>How far along is this?</Bubble>
+				<p class="mt-9 text-lg">
+					The product works end to end today. What it hasn't had yet is real hiring rounds, which is what the pilot is for.
+				</p>
+			</div>
+			<ol class="relative mt-14 grid gap-8 sm:grid-cols-5 sm:gap-4">
+				<span class="absolute top-[7px] right-[10%] left-[10%] hidden border-t border-dashed border-white/40 sm:block" aria-hidden="true"
+				></span>
+				{
+					timeline.map((t) => (
+						<li class="relative flex items-start gap-4 sm:flex-col sm:items-center sm:text-center">
+							<span
+								class:list={[
+									'relative mt-0.5 size-3.5 shrink-0 rounded-full border-2',
+									t.current ? 'border-violet bg-violet shadow-[0_0_0_6px_rgba(143,123,255,0.2)]' : 'border-white/70 bg-ink',
+								]}
+								aria-hidden="true"
+							/>
+							<div>
+								<p class="text-sm text-white/50">{t.date}</p>
+								<p class="mt-1">{t.title}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</Section>
+
+		<!-- 9. Fit + FAQ -->
+		<Section label="Is it right for us">
+			<Bubble>Is Dialogh right for our team?</Bubble>
+			<p class="mt-9 text-lg">Probably, if:</p>
+			<ul class="mt-4 flex flex-col gap-2 text-lg">
+				{fit.yes.map((f) => <li>→ {f}</li>)}
+			</ul>
+			<p class="mt-8 text-lg">Probably not, if:</p>
+			<ul class="mt-4 flex flex-col gap-2 text-lg text-white/70">
+				{fit.no.map((f) => <li>→ {f}</li>)}
+			</ul>
+
+			<h2 class="mt-24 text-2xl font-medium">Questions</h2>
+			<div class="mt-6 divide-y divide-white/10 border-y border-white/10">
+				{
+					faq.map((f) => (
+						<details class="group py-5">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-lg [&::-webkit-details-marker]:hidden">
+								{f.q}
+								<span class="text-2xl leading-none font-light text-white/50 transition-transform group-open:rotate-45" aria-hidden="true">
+									+
+								</span>
+							</summary>
+							<p class="mt-3 max-w-xl leading-relaxed text-white/65">{f.a}</p>
+						</details>
+					))
+				}
+			</div>
+
+			<hr class="my-16 border-white/15" />
+			<p class="text-2xl font-medium sm:text-3xl">Hire on the work people actually do.</p>
+			<a
+				href="#pilot"
+				class="mt-8 inline-flex items-center gap-2 rounded-full bg-cream px-7 py-3.5 font-medium text-ink transition-colors hover:bg-white"
+				>Request a pilot <span aria-hidden="true">→</span></a
+			>
+		</Section>
+	</main>
+
+	<Footer />
+</Layout>

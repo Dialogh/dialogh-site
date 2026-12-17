@@ -1,0 +1,17 @@
+---
+import SectionLabel from './SectionLabel.astro';
+interface Props {
+	id?: string;
+	label: string;
+	wide?: boolean;
+	class?: string;
+}
+const { id, label, wide = false, class: cls } = Astro.props;
+---
+
+<section id={id} class:list={['reveal mt-40 px-5 sm:mt-52', cls]} aria-label={label}>
+	<SectionLabel>{label}</SectionLabel>
+	<div class:list={['mx-auto mt-16 sm:mt-20', wide ? 'max-w-5xl' : 'max-w-2xl']}>
+		<slot />
+	</div>
+</section>

@@ -1,0 +1,45 @@
+---
+// Horizontal, scroll-snapping row (the old site's card carousel), with
+// arrow buttons. Works as a plain scroll area without JS.
+interface Props {
+	label: string;
+}
+const { label } = Astro.props;
+---
+
+<div class="carousel" data-carousel>
+	<div
+		class="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-4 [scrollbar-width:none] sm:-mx-0 sm:scroll-px-0 sm:px-0"
+		data-track
+		role="region"
+		aria-label={label}
+		tabindex="0"
+	>
+		<slot />
+	</div>
+	<div class="mt-4 flex justify-end gap-2">
+		<button data-prev class="grid size-11 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/20 disabled:opacity-30" aria-label="Previous">
+			<svg class="size-4 rotate-180" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+		</button>
+		<button data-next class="grid size-11 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/20 disabled:opacity-30" aria-label="Next">
+			<svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+		</button>
+	</div>
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+		const track = root.querySelector<HTMLElement>('[data-track]')!;
+		const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+		const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+		const step = () => (track.firstElementChild as HTMLElement | null)?.offsetWidth ?? 300;
+		const update = () => {
+			prev.disabled = track.scrollLeft <= 2;
+			next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+		};
+		prev.addEventListener('click', () => track.scrollBy({ left: -step() - 16, behavior: 'smooth' }));
+		next.addEventListener('click', () => track.scrollBy({ left: step() + 16, behavior: 'smooth' }));
+		track.addEventListener('scroll', update, { passive: true });
+		update();
+	});
+</script>

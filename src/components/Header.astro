@@ -1,0 +1,41 @@
+---
+// Sits inside the cream card at the top of every page.
+import Logo from './Logo.astro';
+import { nav } from '../site';
+const path = Astro.url.pathname;
+---
+
+<header class="relative z-20 flex items-center justify-between py-4 text-ink">
+	<Logo />
+	<nav aria-label="Main" class="hidden items-center gap-7 md:flex">
+		{
+			nav.map((l) => (
+				<a
+					href={l.href}
+					aria-current={path === l.href ? 'page' : undefined}
+					class="text-[15px] text-ink/60 transition-colors hover:text-ink aria-[current=page]:text-ink"
+				>
+					{l.label}
+				</a>
+			))
+		}
+		<a
+			href="/#pilot"
+			class="rounded-full bg-ink px-5 py-2.5 text-[15px] font-medium text-cream transition-colors hover:bg-ink/85"
+			>Request a pilot</a
+		>
+	</nav>
+	<details class="group md:hidden">
+		<summary
+			class="flex size-10 cursor-pointer list-none items-center justify-center rounded-full bg-ink/5 [&::-webkit-details-marker]:hidden"
+			aria-label="Menu"
+		>
+			<svg class="size-5 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+			<svg class="hidden size-5 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+		</summary>
+		<div class="absolute top-full right-0 left-0 mt-1 flex flex-col gap-1 rounded-2xl border border-ink/10 bg-cream p-3 shadow-xl">
+			{nav.map((l) => <a href={l.href} class="rounded-xl px-3 py-2.5 hover:bg-ink/5">{l.label}</a>)}
+			<a href="/#pilot" class="mt-1 rounded-full bg-ink px-4 py-2.5 text-center font-medium text-cream">Request a pilot</a>
+		</div>
+	</details>
+</header>

@@ -1,0 +1,136 @@
+---
+// Text pages: a short cream card with the title (the hero's shape, smaller),
+// then readable prose on the dark page.
+import Layout from './Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+import HeroBg from '../assets/dialogh-hero-pink.svg';
+
+interface Props {
+	title: string;
+	heading: string;
+	intro?: string;
+	description?: string;
+	eyebrow?: string;
+	noindex?: boolean;
+}
+const { title, heading, intro, description, eyebrow, noindex } = Astro.props;
+---
+
+<Layout title={title} description={description ?? intro} noindex={noindex}>
+	<main id="main">
+	<div class="p-2 sm:p-3 md:p-4">
+		<section class="relative overflow-hidden rounded-3xl bg-cream text-ink">
+			<div class="pointer-events-none absolute inset-0 hidden sm:left-[55%] sm:block" aria-hidden="true">
+				<Image src={HeroBg} alt="" class="h-full w-full object-cover object-left opacity-40" />
+			</div>
+			<div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+				<Header />
+				<div class="max-w-3xl pt-20 pb-16 sm:pt-28 sm:pb-24">
+					{eyebrow && <p class="mb-5 w-fit rounded-full bg-ink/5 px-3.5 py-1.5 text-sm text-ink/70">{eyebrow}</p>}
+					<h1 class="text-4xl leading-[1.08] font-medium sm:text-6xl">{heading}</h1>
+					{intro && <p class="mt-6 max-w-2xl text-lg text-ink/70 sm:text-xl">{intro}</p>}
+				</div>
+			</div>
+		</section>
+	</div>
+	<div class="prose-dialogh mx-auto mt-20 max-w-2xl px-5 sm:mt-28">
+		<slot />
+	</div>
+	</main>
+	<Footer />
+</Layout>
+
+<style is:global>
+	/* In the components layer so Tailwind utilities on elements still win. */
+	@layer components {
+	.prose-dialogh {
+		font-size: 1.0625rem;
+		line-height: 1.7;
+		color: rgb(255 252 246 / 0.8);
+	}
+	.prose-dialogh h2 {
+		margin-top: 4.5rem;
+		font-size: 1.75rem;
+		line-height: 1.2;
+		font-weight: 500;
+		color: var(--color-cream);
+	}
+	.prose-dialogh h3 {
+		margin-top: 2.25rem;
+		font-size: 1.15rem;
+		font-weight: 500;
+		color: var(--color-cream);
+	}
+	.prose-dialogh > :first-child {
+		margin-top: 0;
+	}
+	.prose-dialogh p,
+	.prose-dialogh ul,
+	.prose-dialogh table {
+		margin-top: 1.1rem;
+	}
+	.prose-dialogh ul {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+	.prose-dialogh ul > li {
+		position: relative;
+		padding-left: 1.5rem;
+	}
+	.prose-dialogh ul > li::before {
+		content: '→';
+		position: absolute;
+		left: 0;
+		color: var(--color-violet);
+	}
+	.prose-dialogh a {
+		color: var(--color-cream);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		text-decoration-color: rgb(255 255 255 / 0.35);
+	}
+	.prose-dialogh a:hover {
+		text-decoration-color: currentColor;
+	}
+	.prose-dialogh strong {
+		color: var(--color-cream);
+		font-weight: 500;
+	}
+	.prose-dialogh table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.95rem;
+	}
+	.prose-dialogh th,
+	.prose-dialogh td {
+		text-align: left;
+		vertical-align: top;
+		padding: 0.75rem 1rem 0.75rem 0;
+		border-bottom: 1px solid rgb(255 255 255 / 0.1);
+	}
+	.prose-dialogh th {
+		color: var(--color-cream);
+		font-weight: 500;
+	}
+	.prose-dialogh .soon {
+		display: inline-block;
+		margin-left: 0.4rem;
+		padding: 0.05rem 0.6rem;
+		border-radius: 999px;
+		background: rgb(255 255 255 / 0.1);
+		font-size: 0.75rem;
+		color: rgb(255 255 255 / 0.6);
+		vertical-align: 0.15em;
+	}
+	.prose-dialogh .note {
+		margin-top: 1.5rem;
+		padding: 1.1rem 1.25rem;
+		border-radius: 1rem;
+		border: 1px solid rgb(255 255 255 / 0.1);
+		background: rgb(255 255 255 / 0.05);
+	}
+	}
+</style>

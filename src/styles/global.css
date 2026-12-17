@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@import "@fontsource-variable/hanken-grotesk";
+
+/* Dialogh marketing site. Layout language from the old community site
+   (dark page, cream hero card, pill labels, chat-bubble Q&A); type, mark
+   and colours from the product's brand (Hanken Grotesk, violet mark). */
+@theme {
+	--font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+	--color-ink: #07051a; /* page background, the mark's tile */
+	--color-cream: #fffcf6; /* hero card, light text on ink */
+	--color-violet: #8f7bff; /* mark gradient start */
+	--color-orchid: #ebb0f2; /* mark gradient end */
+	--color-indigo: #3a2fd6; /* primary button on cream */
+}
+
+@layer base {
+	html {
+		font-family: var(--font-sans);
+		background: var(--color-ink);
+		color: var(--color-cream);
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		scroll-padding-top: 2rem;
+	}
+	:focus-visible {
+		outline: 2px solid var(--color-violet);
+		outline-offset: 3px;
+		border-radius: 4px;
+	}
+	::selection {
+		background: color-mix(in oklch, var(--color-violet) 45%, transparent);
+	}
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+		letter-spacing: -0.025em;
+	}
+	p {
+		text-wrap: pretty;
+	}
+}
+
+/* Entrance motion. Content is visible without JS: the layout script adds
+   .js to <html>, and only then are .reveal elements hidden until seen. */
+@media (prefers-reduced-motion: no-preference) {
+	.js .reveal {
+		opacity: 0;
+		translate: 0 16px;
+		transition:
+			opacity 700ms ease-out,
+			translate 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	.js .reveal.is-in {
+		opacity: 1;
+		translate: 0 0;
+	}
+}
+
+.gradient-text {
+	background: linear-gradient(100deg, var(--color-violet), var(--color-orchid));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
