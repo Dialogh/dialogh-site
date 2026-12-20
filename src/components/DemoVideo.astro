@@ -1,6 +1,10 @@
 ---
 // The product demo, as a browser window (sits inside UiFrame). Until the
 // recording exists, a placeholder.
+// The poster is a screenshot of the app, so a big play button makes it read
+// as a video, and the whole picture starts it (Chrome's own controls only
+// start from the small button in the corner). Without JS the native controls
+// still work.
 import { existsSync } from 'node:fs';
 const hasVideo = existsSync('public/demo/dialogh-demo.mp4');
 ---
@@ -14,18 +18,24 @@ const hasVideo = existsSync('public/demo/dialogh-demo.mp4');
 	</div>
 	{
 		hasVideo ? (
-			<video
-				class="block aspect-video w-full bg-black"
-				controls
-				playsinline
-				preload="none"
-				poster="/demo/poster.webp"
-				data-umami-event="demo-play"
-			>
-				<source src="/demo/dialogh-demo.webm" type="video/webm" />
-				<source src="/demo/dialogh-demo.mp4" type="video/mp4" />
-				<track kind="captions" src="/demo/captions.vtt" srclang="en" label="English" default />
-			</video>
+			<div class="demo-video relative">
+				<video class="block aspect-video w-full bg-black" controls playsinline preload="none" poster="/demo/poster.webp">
+					<source src="/demo/dialogh-demo.webm" type='video/webm; codecs="vp9"' />
+					<source src="/demo/dialogh-demo.mp4" type="video/mp4" />
+					<track kind="captions" src="/demo/captions.vtt" srclang="en" label="English" default />
+				</video>
+				<button
+					type="button"
+					class="demo-play absolute inset-0 hidden cursor-pointer place-items-center bg-ink/10 transition-colors hover:bg-ink/5"
+					data-umami-event="demo-play"
+				>
+					<span class="flex items-center gap-3 rounded-full bg-ink py-3.5 pr-6 pl-5 text-cream shadow-[0_20px_40px_-12px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:scale-[1.04]">
+						<svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+						<span class="font-medium">Watch the demo</span>
+						<span class="text-cream/60">1:30</span>
+					</span>
+				</button>
+			</div>
 		) : (
 			<div class="grid aspect-video w-full place-items-center bg-[#f5f2ec]">
 				<p class="text-sm text-ink/55">Demo recording goes here</p>
@@ -34,3 +44,27 @@ const hasVideo = existsSync('public/demo/dialogh-demo.mp4');
 	}
 	<figcaption class="sr-only">A 90-second walkthrough: setting up a trial, the candidate's session, and the review.</figcaption>
 </figure>
+
+<style>
+	:global(.js) .demo-play {
+		display: grid;
+	}
+	.demo-video.is-playing .demo-play {
+		display: none;
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.demo-video').forEach((wrap) => {
+		const video = wrap.querySelector('video');
+		const button = wrap.querySelector('.demo-play');
+		if (!video || !button) return;
+		button.addEventListener('click', () => {
+			wrap.classList.add('is-playing');
+			video.focus();
+			video.play().catch(() => {});
+		});
+		// Started from the native controls (or the keyboard): hide the button too.
+		video.addEventListener('play', () => wrap.classList.add('is-playing'));
+	});
+</script>
