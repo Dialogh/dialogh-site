@@ -14,7 +14,9 @@ export default defineConfig({
   },
 
   integrations: [sitemap({ filter: (page) => !/\/(thanks|404)\/?$/.test(page) })],
+  // imageCDN off: images are resized at build time into /_astro, so they also
+  // work on hosts other than Netlify (the site is on Vercel too).
   // Edge-function emulation needs a local Deno server and crashes `astro dev`;
   // the site uses no edge functions.
-  adapter: netlify({ devFeatures: { environmentVariables: false, images: true, edgeFunctions: false } })
+  adapter: netlify({ imageCDN: false, devFeatures: { environmentVariables: false, images: true, edgeFunctions: false } })
 });

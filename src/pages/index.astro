@@ -11,11 +11,7 @@ import PilotForm from '../components/PilotForm.astro';
 import Tabs from '../components/Tabs.astro';
 import UiFrame from '../components/UiFrame.astro';
 import Mark from '../components/Mark.astro';
-import TaskMock from '../components/mock/TaskMock.astro';
-import RulesMock from '../components/mock/RulesMock.astro';
-import ReplayMock from '../components/mock/ReplayMock.astro';
-import DecisionMock from '../components/mock/DecisionMock.astro';
-import CandidateMock from '../components/mock/CandidateMock.astro';
+import Shot from '../components/Shot.astro';
 import Footer from '../components/Footer.astro';
 import SceneArt from '../components/SceneArt.astro';
 import hands from '../assets/art/hands.png';
@@ -75,10 +71,10 @@ const sub = 'mx-auto mt-5 max-w-xl text-lg text-ink/65';
 			</div>
 			<div class="mt-14">
 				<Tabs id="how" label="How Dialogh works" items={[...steps].map((s) => ({ ...s, points: [...s.points] }))}>
-					<TaskMock slot="v0" />
-					<RulesMock slot="v1" />
-					<ReplayMock slot="v2" />
-					<DecisionMock slot="v3" />
+					<Shot slot="v0" class="rounded-tl-2xl" src="/product/task.webp" alt="A trial's task tab: the Clinic Slot Booking brief, marked as tested, as candidates will read it." />
+					<Shot slot="v1" class="rounded-tl-2xl" src="/product/rules.webp" alt="Trial settings: the allowed model, the allowed coding agent, and a $10 AI budget per candidate." />
+					<Shot slot="v2" class="rounded-tl-2xl" src="/product/replay.webp" alt="The replay of a candidate's session: their files, the code at 13:52, the prompt they sent the agent, and the timeline." />
+					<Shot slot="v3" class="rounded-tl-2xl" src="/product/decision.webp" alt="The decision tab: Advance, with the reviewer's reason, next to the checks and rubric totals." />
 				</Tabs>
 			</div>
 		</section>
@@ -140,7 +136,7 @@ const sub = 'mx-auto mt-5 max-w-xl text-lg text-ink/65';
 						<div class:list={['flex flex-col bg-gradient-to-b from-cream from-55% to-[#ffe9f6] p-7', i > 0 && 'border-t border-ink/10 md:border-t-0 md:border-l']}>
 							<h3 class="text-2xl font-medium tracking-[-0.02em]">{c.title}</h3>
 							<p class="mt-2 text-ink/65">{c.body}</p>
-							<div class="mt-8"><CandidateMock kind={c.kind} /></div>
+							<div class="mt-8 overflow-hidden rounded-xl border border-ink/10 shadow-[0_12px_30px_-18px_rgba(0,0,0,0.25)]"><Shot src={`/product/cand-${c.kind}.webp`} alt={c.shot} width={716} height={1000} /></div>
 						</div>
 					))
 				}

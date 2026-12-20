@@ -1,0 +1,14 @@
+---
+// A real product screenshot (taken from the app with demo data, at 2x).
+// In a UiFrame it fills the card and runs off its right and bottom edges.
+interface Props {
+	src: string;
+	alt: string;
+	width?: number;
+	height?: number;
+	class?: string;
+}
+const { src, alt, width = 1280, height = 960, class: cls } = Astro.props;
+---
+
+<img {src} {alt} {width} {height} loading="lazy" decoding="async" class:list={['block h-auto w-full', cls]} />
