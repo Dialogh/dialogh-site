@@ -1,8 +1,8 @@
 ---
-// Netlify Forms: stored in the Netlify dashboard, which also sends the email
-// notification. Works without JS (posts, then Netlify shows /thanks); with JS
-// it posts in the background and shows the confirmation in place.
-// The same fields must exist in public/__forms.html so Netlify detects them.
+// Posts to /api/pilot (a Vercel function that emails the request). Works
+// without JS (the function sends you on to /thanks); with JS it posts in the
+// background and shows the confirmation in place.
+// Keep the fields in sync with src/pages/api/pilot.ts.
 import { site } from '../site';
 
 const hires = ['1–5', '6–20', '21–60', 'More than 60', 'Not sure yet'];
@@ -16,13 +16,10 @@ const labelCls = 'mb-2 block text-sm text-ink/70';
 	<form
 		name="pilot"
 		method="POST"
-		action="/thanks"
-		data-netlify="true"
-		netlify-honeypot="company-website"
+		action="/api/pilot"
 		class="grid gap-5 sm:grid-cols-2"
 		id="pilot-form"
 	>
-		<input type="hidden" name="form-name" value="pilot" />
 		<p class="hidden">
 			<label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label>
 		</p>
@@ -78,19 +75,9 @@ const labelCls = 'mb-2 block text-sm text-ink/70';
 		button.disabled = true;
 		label.textContent = 'Sending…';
 		error?.classList.add('hidden');
-		const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
 		try {
-			// In local dev there is no Netlify to receive it: pretend it worked.
-			const ok = import.meta.env.DEV
-				? (console.info('[pilot form, dev only]', body), true)
-				: (
-						await fetch('/__forms.html', {
-							method: 'POST',
-							headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-							body,
-						})
-					).ok;
-			if (!ok) throw new Error('not ok');
+			const res = await fetch('/api/pilot', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+			if (!res.ok) throw new Error('not ok');
 			form.classList.add('hidden');
 			done?.classList.remove('hidden');
 			done?.focus();

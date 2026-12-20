@@ -24,3 +24,6 @@ pnpm-debug.log*
 .idea/
 
 .netlify/
+
+# vercel build output
+.vercel/
