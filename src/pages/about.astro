@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import portal from '../assets/art/portal.png';
 import Carousel from '../components/Carousel.astro';
 import NumberCard from '../components/NumberCard.astro';
 import { site, founder } from '../site';
@@ -13,6 +14,8 @@ const beliefs = [
 ---
 
 <Page
+	art={portal}
+	artFocus="center 45%"
 	title="About Dialogh"
 	heading="Hiring should look like the work."
 	intro="Coding agents changed how engineers work in about a year. Most hiring tests haven’t caught up. We’re building the trial that has."

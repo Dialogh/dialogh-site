@@ -17,6 +17,8 @@ import ReplayMock from '../components/mock/ReplayMock.astro';
 import DecisionMock from '../components/mock/DecisionMock.astro';
 import CandidateMock from '../components/mock/CandidateMock.astro';
 import Footer from '../components/Footer.astro';
+import SceneArt from '../components/SceneArt.astro';
+import hands from '../assets/art/hands.png';
 import { steps, compare, candidateCols } from '../content/home';
 import { site } from '../site';
 
@@ -83,11 +85,18 @@ const sub = 'mx-auto mt-5 max-w-xl text-lg text-ink/65';
 
 		<!-- Old way vs Dialogh -->
 		<section class:list={[gap]} aria-labelledby="why-h">
-			<div class={wrap}>
-				<div class="text-center">
-					<Wipe id="why-h" class={h2} lines={['Let them use AI.', { text: 'See how they use it.', muted: true }]} />
-					<p class={sub}>Two people can hand in the same passing code. The work behind it is what you hire.</p>
+			<!-- A dark scene: the hands behind the heading, fading into Void. -->
+			<div class="p-2 sm:p-3 md:p-4">
+				<div class="relative flex min-h-[88svh] flex-col overflow-hidden rounded-3xl bg-ink px-5 pt-20 pb-20 text-center text-cream sm:pt-24">
+					<SceneArt src={hands} class="top-[34%]" fy="45%" />
+					<div class="pointer-events-none absolute inset-x-0 top-0 h-[62%] bg-gradient-to-b from-black from-55% to-transparent" aria-hidden="true" />
+					<div class="relative">
+						<Wipe id="why-h" class={h2} lines={['Let them use AI.', { text: 'See how they use it.', muted: true }]} />
+						<p class="mx-auto mt-5 max-w-xl text-lg text-cream/70">Two people can hand in the same passing code. The work behind it is what you hire.</p>
+					</div>
 				</div>
+			</div>
+			<div class={wrap}>
 				<div class="mx-auto mt-14 grid max-w-4xl gap-4 md:grid-cols-2">
 					<div class="rounded-3xl bg-ink/[0.035] p-7">
 						<p class="text-lg text-ink/70">A typical take-home</p>
@@ -95,7 +104,7 @@ const sub = 'mx-auto mt-5 max-w-xl text-lg text-ink/65';
 							{
 								compare.map((c) => (
 									<div class="border-t border-ink/10 py-4 first:mt-4">
-										<dt class="label-mono text-ink/60">{c.label}</dt>
+										<dt class="label-sm text-ink/60">{c.label}</dt>
 										<dd class="mt-1.5 text-ink/70">{c.old}</dd>
 									</div>
 								))
@@ -108,7 +117,7 @@ const sub = 'mx-auto mt-5 max-w-xl text-lg text-ink/65';
 							{
 								compare.map((c) => (
 									<div class="border-t border-ink/10 py-4 first:mt-4">
-										<dt class="label-mono text-ink/60">{c.label}</dt>
+										<dt class="label-sm text-ink/60">{c.label}</dt>
 										<dd class="mt-1.5 font-medium">{c.ours}</dd>
 									</div>
 								))
@@ -128,7 +137,7 @@ const sub = 'mx-auto mt-5 max-w-xl text-lg text-ink/65';
 			<div class="mt-14 grid overflow-hidden rounded-3xl border border-ink/10 md:grid-cols-3">
 				{
 					candidateCols.map((c, i) => (
-						<div class:list={['flex flex-col bg-gradient-to-b from-white from-55% to-[#f1edff] p-7', i > 0 && 'border-t border-ink/10 md:border-t-0 md:border-l']}>
+						<div class:list={['flex flex-col bg-gradient-to-b from-cream from-55% to-[#ffe9f6] p-7', i > 0 && 'border-t border-ink/10 md:border-t-0 md:border-l']}>
 							<h3 class="text-2xl font-medium tracking-[-0.02em]">{c.title}</h3>
 							<p class="mt-2 text-ink/65">{c.body}</p>
 							<div class="mt-8"><CandidateMock kind={c.kind} /></div>
@@ -143,13 +152,13 @@ const sub = 'mx-auto mt-5 max-w-xl text-lg text-ink/65';
 
 		<!-- Close -->
 		<section class:list={[gap, wrap]} aria-labelledby="close-h">
-			<div class="ui-cta relative overflow-hidden rounded-3xl px-7 py-14 sm:px-14 sm:py-20">
+			<div class="ui-cta relative overflow-hidden rounded-3xl px-7 py-14 text-cream sm:px-14 sm:py-20">
 				<Wipe id="close-h" class:list={[h2, 'max-w-xl']} lines={['Hire on the work.', { text: 'Start with one role.', muted: true }]} />
 				<div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-					<a href="#pilot" class="btn btn-dark"><span>Request a pilot</span><span aria-hidden="true">+</span></a>
+					<a href="#pilot" class="btn btn-light"><span>Request a pilot</span><span aria-hidden="true">→</span></a>
 					<a href={`mailto:${site.email}`} class="font-medium underline-offset-4 hover:underline">{site.email}</a>
 				</div>
-				<Mark class="pointer-events-none absolute -right-10 -bottom-16 hidden size-80 opacity-90 md:block" />
+				<Mark class="pointer-events-none absolute -right-10 -bottom-16 hidden size-80 text-cream/75 md:block" />
 			</div>
 		</section>
 	</main>
@@ -158,9 +167,13 @@ const sub = 'mx-auto mt-5 max-w-xl text-lg text-ink/65';
 </Layout>
 
 <style>
+	/* The light on Void (brand guide): Orchid at one edge, turning Indigo,
+	   ending in Void, with a little grain. The symbol sits on it in white
+	   at 75%, so the colour comes through. */
 	.ui-cta {
 		background:
-			radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1.4px) 0 0 / 14px 14px,
-			linear-gradient(120deg, #f6f3ff 0%, #e4dcff 55%, #c9bbff 100%);
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+			radial-gradient(110% 120% at 100% 100%, #ffa7e1 0%, #8d5be0 18%, #312dd1 38%, #22189e 55%, transparent 80%),
+			#000;
 	}
 </style>

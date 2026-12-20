@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import Wordmark from './Wordmark.astro';
 import AsciiArt from './AsciiArt.astro';
 import { site, nav } from '../site';
 const year = new Date().getFullYear();
@@ -22,11 +23,11 @@ const social = [
 		</div>
 		<nav aria-label="Footer" class="grid grid-cols-2 gap-6 text-ink/65">
 			<ul class="flex flex-col gap-2.5">
-				<li class="label-mono text-ink/65">Site</li>
+				<li class="label-sm text-ink/65">Site</li>
 				{nav.map((l) => <li><a href={l.href} class="hover:text-ink">{l.label}</a></li>)}
 			</ul>
 			<ul class="flex flex-col gap-2.5">
-				<li class="label-mono text-ink/65">More</li>
+				<li class="label-sm text-ink/65">More</li>
 				<li><a href="/#pilot" class="hover:text-ink">Request a pilot</a></li>
 				{legal.map((l) => <li><a href={l.href} class="hover:text-ink">{l.label}</a></li>)}
 				{social.map((s) => <li><a href={s.href} rel="noopener" class="hover:text-ink">{s.label}</a></li>)}
@@ -38,12 +39,13 @@ const social = [
 		</div>
 	</div>
 
-	<!-- Decorative wordmark (SVG text, so it isn't read or contrast-checked). -->
-	<svg viewBox="0 0 1000 235" class="pointer-events-none mt-10 block w-full select-none" aria-hidden="true" focusable="false">
-		<text x="500" y="215" text-anchor="middle" font-size="290" font-weight="600" letter-spacing="-17" fill="currentColor" class="text-ink/[0.08]">Dialogh</text>
-	</svg>
+	<!-- Decorative wordmark: the original artwork (never typed), cropped big
+	     and quiet, as the brand guide asks. -->
+	<div class="pointer-events-none mx-auto mt-10 max-w-6xl px-5 text-ink/[0.08] select-none sm:px-8" aria-hidden="true">
+		<Wordmark class="block w-full" />
+	</div>
 	<div class="mx-auto flex max-w-6xl flex-col gap-2 border-t border-ink/10 px-5 py-5 text-ink/60 sm:flex-row sm:justify-between sm:px-8">
-		<p class="label-mono">&copy; {year} Dialogh</p>
-		<p class="label-mono">Hiring, on the work</p>
+		<p class="label-sm">&copy; {year} Dialogh</p>
+		<p class="label-sm">Hiring, on the work</p>
 	</div>
 </footer>

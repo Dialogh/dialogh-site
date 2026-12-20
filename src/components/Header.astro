@@ -1,11 +1,17 @@
 ---
-// Sits inside the cream card at the top of every page.
+// Sits inside the card at the top of every page: the Paper card (light), or
+// a dark art scene (dark), where it turns Paper on Void.
 import Logo from './Logo.astro';
 import { nav } from '../site';
+interface Props {
+	tone?: 'light' | 'dark';
+}
+const { tone = 'light' } = Astro.props;
+const dark = tone === 'dark';
 const path = Astro.url.pathname;
 ---
 
-<header class="relative z-20 flex items-center justify-between py-4 text-ink">
+<header class:list={['relative z-20 flex items-center justify-between py-4', dark ? 'text-cream' : 'text-ink']}>
 	<Logo />
 	<nav aria-label="Main" class="hidden items-center gap-7 md:flex">
 		{
@@ -13,23 +19,23 @@ const path = Astro.url.pathname;
 				<a
 					href={l.href}
 					aria-current={path === l.href ? 'page' : undefined}
-					class="label-mono text-ink/60 transition-colors hover:text-ink aria-[current=page]:text-ink"
+					class:list={['label-sm transition-colors', dark ? 'text-cream/65 hover:text-cream aria-[current=page]:text-cream' : 'text-ink/60 hover:text-ink aria-[current=page]:text-ink']}
 				>
 					{l.label}
 				</a>
 			))
 		}
-		<a href="/#pilot" class="btn btn-dark !text-xs"><span class="!py-2.5">Request a pilot</span><span class="!py-2.5" aria-hidden="true">+</span></a>
+		<a href="/#pilot" class:list={['btn !min-h-10 !py-2 !px-4 !text-sm', dark ? 'btn-light' : 'btn-dark']}><span>Request a pilot</span><span aria-hidden="true">→</span></a>
 	</nav>
 	<details class="group md:hidden">
 		<summary
-			class="flex size-10 cursor-pointer list-none items-center justify-center rounded-full bg-ink/5 [&::-webkit-details-marker]:hidden"
+			class:list={['flex size-10 cursor-pointer list-none items-center justify-center rounded-full [&::-webkit-details-marker]:hidden', dark ? 'bg-cream/10' : 'bg-ink/5']}
 			aria-label="Menu"
 		>
 			<svg class="size-5 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
 			<svg class="hidden size-5 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
 		</summary>
-		<div class="absolute top-full right-0 left-0 mt-1 flex flex-col gap-1 rounded-2xl border border-ink/10 bg-cream p-3 shadow-xl">
+		<div class="absolute top-full right-0 left-0 mt-1 flex flex-col gap-1 rounded-2xl border border-ink/10 bg-cream p-3 text-ink shadow-xl">
 			{nav.map((l) => <a href={l.href} class="rounded-xl px-3 py-2.5 hover:bg-ink/5">{l.label}</a>)}
 			<a href="/#pilot" class="mt-1 rounded-full bg-ink px-4 py-2.5 text-center font-medium text-cream">Request a pilot</a>
 		</div>

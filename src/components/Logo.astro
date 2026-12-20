@@ -1,12 +1,13 @@
 ---
-import Mark from './Mark.astro';
+// The site logo: the wordmark, small and quiet on the top margin (the
+// headline is the loud part). 120px wide, the guide's smallest wordmark.
+import Wordmark from './Wordmark.astro';
 interface Props {
 	class?: string;
 }
 const { class: cls } = Astro.props;
 ---
 
-<a href="/" class:list={['inline-flex items-center gap-2 text-lg leading-none font-semibold tracking-[-0.03em]', cls]}>
-	<Mark class="size-7" />
-	<span>Dialogh</span>
+<a href="/" aria-label="Dialogh home" class:list={['inline-flex items-center leading-none', cls]}>
+	<Wordmark class="w-[120px]" />
 </a>

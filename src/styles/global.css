@@ -1,20 +1,26 @@
 @import "tailwindcss";
 @import "@fontsource-variable/hanken-grotesk";
-@import "@fontsource-variable/geist-mono";
 
-/* Dialogh marketing site. Layout from the old community site (cream hero
-   card), section blocks after melso.com, on cream throughout; type, mark and colours from the product;
-   motion language from the references (ASCII art, block-wipe headlines,
-   mono labels and buttons, film grain). */
+/* Dialogh marketing site, after the Dialogh Brand Guidelines v1.0.
+   Layout from the old community site (Paper hero card), section blocks
+   after melso.com, on Paper throughout. Void and Paper do the work; colour
+   comes as light (Orchid, Indigo), never as flat paint, except on buttons
+   and small marks. One family (PP Neue Montreal when licensed; Hanken
+   Grotesk stands in), Book and Medium, big text at -5%. Motion: ASCII art,
+   film grain. Headings are static. */
 @theme {
-	--font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-	--font-mono: "Geist Mono Variable", ui-monospace, "Cascadia Code", Menlo, monospace;
+	/* PP Neue Montreal is paid; its web licence is still open in the brand
+	   guide. It is used where installed; Hanken Grotesk stands in. */
+	--font-sans: "PP Neue Montreal", "Hanken Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	/* Book for almost everything, Medium for buttons and card titles. */
+	--font-weight-semibold: 500;
+	--font-weight-bold: 500;
 
-	--color-ink: #000000; /* text, dark buttons */
-	--color-cream: #fffcf6; /* the page, everywhere */
-	--color-violet: #8f7bff; /* mark gradient start */
-	--color-orchid: #ebb0f2; /* mark gradient end */
-	--color-indigo: #3a2fd6; /* primary button on cream */
+	--color-ink: #000000; /* Void: text, the main button */
+	--color-cream: #fffcf6; /* Paper: the page, everywhere */
+	--color-indigo: #312dd1; /* Indigo: actions, small marks */
+	--color-indigo-dark: #22189e; /* Indigo Dark: the body of the light */
+	--color-orchid: #ffa7e1; /* Orchid: highlights, where the light starts */
 }
 
 @layer base {
@@ -27,18 +33,20 @@
 		scroll-padding-top: 2rem;
 	}
 	:focus-visible {
-		outline: 2px solid var(--color-violet);
+		outline: 2px solid var(--color-indigo);
 		outline-offset: 3px;
 		border-radius: 4px;
 	}
 	::selection {
-		background: color-mix(in oklch, var(--color-violet) 45%, transparent);
+		background: color-mix(in oklch, var(--color-orchid) 60%, transparent);
 	}
+	/* Big text is tight (-5%), small text is normal; headlines are Book. */
 	h1,
 	h2,
 	h3 {
 		text-wrap: balance;
-		letter-spacing: -0.025em;
+		letter-spacing: -0.05em;
+		font-weight: 400;
 	}
 	p {
 		text-wrap: pretty;
@@ -61,48 +69,40 @@
 	}
 }
 
-.gradient-text {
-	background: linear-gradient(100deg, var(--color-violet), var(--color-orchid));
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
+/* Small labels: the brand's chip size, one family, sentence case
+   (capitals are for one word, or for an announcement). */
+.label-sm {
+	font-size: 0.8125rem;
+	line-height: 1.25;
+	letter-spacing: 0;
 }
 
-/* ---- Mono labels and buttons (Good-fella / Propagande) ---- */
-.label-mono {
-	font-family: var(--font-mono);
-	font-size: 0.75rem;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-}
-
-/* A solid button and its "+" box, moving together. */
+/* Buttons (brand guide): fully round, Medium, its text says what happens
+   next, and an arrow. Markup: <a class="btn btn-dark"><span>Label</span>
+   <span aria-hidden="true">→</span></a>. Touch size at least 44px. */
 .btn {
 	display: inline-flex;
-	align-items: stretch;
-	gap: 3px;
-	font-family: var(--font-mono);
-	font-size: 0.8125rem;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-	white-space: nowrap;
-}
-.btn > span {
-	display: inline-flex;
 	align-items: center;
-	padding: 0.85rem 1.1rem;
-	border-radius: 4px;
-	transition: background-color 200ms, color 200ms, translate 200ms;
+	gap: 0.6rem;
+	min-height: 44px;
+	padding: 0.7rem 1.4rem;
+	border-radius: 9999px;
+	font-size: 1rem;
+	font-weight: 500;
+	line-height: 1.2;
+	white-space: nowrap;
+	transition: background-color 200ms, color 200ms;
 }
-.btn > span:last-child {
-	padding-inline: 0.95rem;
+.btn > span:last-child:not(:first-child) {
+	transition: translate 200ms;
 }
-.btn-light > span { background: var(--color-cream); color: var(--color-ink); }
-.btn-dark > span { background: var(--color-ink); color: var(--color-cream); }
-.btn-violet > span { background: var(--color-violet); color: var(--color-ink); }
-.btn:hover > span:last-child { translate: 3px 0; }
-.btn-light:hover > span, .btn-dark:hover > span { background: var(--color-violet); color: var(--color-ink); }
-.btn-violet:hover > span { background: var(--color-cream); }
+.btn:hover > span:last-child:not(:first-child) { translate: 3px 0; }
+.btn-light { background: var(--color-cream); color: var(--color-ink); }
+.btn-dark { background: var(--color-ink); color: var(--color-cream); }
+.btn-light:hover { background: #b3b0ac; } /* Paper 70, the guide's pressed state */
+.btn-dark:hover { background: #333231; } /* Paper 20 */
+.btn-dark:focus-visible { outline-color: var(--color-indigo); }
+.btn-light:focus-visible { outline-color: var(--color-orchid); }
 
 /* Text link that turns into an inverted block on hover (Propagande). */
 .link-invert {
@@ -115,46 +115,6 @@
 	background: var(--color-ink);
 	color: var(--color-cream);
 	border-color: transparent;
-}
-
-/* ---- Block-wipe headline reveal (Good-fella) ----
-   Markup: <span class="wipe" style="--i:0"><span>line</span></span>.
-   Each line is a .wipe span: a violet block grows across it, the text
-   appears, then the block shrinks away to the right. CSS only; JS just adds
-   .is-in when the heading is on screen. Reduced motion: no animation. */
-.wipe {
-	position: relative;
-	display: inline-block;
-}
-@media (prefers-reduced-motion: no-preference) {
-	.js [data-wipe] .wipe > span {
-		opacity: 0;
-	}
-	.js [data-wipe] .wipe::after {
-		content: '';
-		position: absolute;
-		inset: 0.08em -0.04em 0.04em;
-		background: currentColor; /* the block is the text's own colour */
-		transform: scaleX(0);
-		transform-origin: left;
-	}
-	.js [data-wipe].is-in .wipe > span {
-		animation: wipe-text 0s linear forwards;
-		animation-delay: calc(var(--i, 0) * 140ms + 380ms);
-	}
-	.js [data-wipe].is-in .wipe::after {
-		animation: wipe-block 760ms cubic-bezier(0.7, 0, 0.2, 1) forwards;
-		animation-delay: calc(var(--i, 0) * 140ms);
-	}
-}
-@keyframes wipe-text {
-	to { opacity: 1; }
-}
-@keyframes wipe-block {
-	0% { transform: scaleX(0); transform-origin: left; }
-	50% { transform: scaleX(1); transform-origin: left; }
-	50.01% { transform: scaleX(1); transform-origin: right; }
-	100% { transform: scaleX(0); transform-origin: right; }
 }
 
 /* ---- Film grain over everything (Propagande), static and cheap ---- */

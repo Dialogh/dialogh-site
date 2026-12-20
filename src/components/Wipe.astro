@@ -1,8 +1,9 @@
 ---
-// A heading revealed line by line with the block wipe (see global.css).
-// Pass lines; wrap a line in {accent: true} to colour it with the gradient,
-// {em: 'word'} to colour just that word, or {muted: true} for the grey
-// second line of a two-tone heading.
+// A heading set line by line (the second line can be muted grey). Static:
+// the block-wipe reveal was removed on 2026-12-20.
+// Pass lines; {muted: true} gives the grey second line of a two-tone
+// heading. accent and em are accepted but no longer coloured (the brand
+// guide has no gradient text).
 interface Props {
 	as?: 'h1' | 'h2' | 'p';
 	lines: (string | { text: string; accent?: boolean; em?: string; muted?: boolean })[];
@@ -17,15 +18,15 @@ const items = lines.map((l) => {
 });
 ---
 
-<Tag class={cls} id={id} data-wipe>
+<Tag class={cls} id={id}>
 	<span class="sr-only">{items.map((l) => l.text).join(' ')}</span>
 	{
 		items.map((l, i) => (
 			<>
-				<span class:list={['wipe', l.muted && 'opacity-55']} style={`--i:${i}`} aria-hidden="true">
-					<span class:list={[l.accent && 'gradient-text']}>
+				<span class:list={['inline-block', l.muted && 'opacity-55']} aria-hidden="true">
+					<span>
 						{/* prettier-ignore */}
-						{l.parts ? <>{l.parts[0]}<span class="gradient-text">{l.parts[1]}</span>{l.parts[2]}</> : l.text}
+						{l.parts ? <>{l.parts[0]}{l.parts[1]}{l.parts[2]}</> : l.text}
 					</span>
 				</span>
 				{i < items.length - 1 && <br />}

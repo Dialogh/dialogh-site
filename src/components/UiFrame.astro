@@ -9,7 +9,7 @@ const { class: cls, inset = 'md' } = Astro.props;
 ---
 
 <div class:list={['ui-frame relative flex flex-col overflow-hidden rounded-3xl', inset === 'md' ? 'pt-8 pl-8 sm:pt-12 sm:pl-12' : 'pt-6 pl-6', cls]}>
-	<div class="relative flex-1 rounded-tl-2xl border-t border-l border-white/70 bg-white shadow-[0_20px_50px_-20px_rgba(40,20,120,0.35)]">
+	<div class="relative flex-1 rounded-tl-2xl border-t border-l border-white/70 bg-cream shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)]">
 		<slot />
 	</div>
 </div>
@@ -18,6 +18,6 @@ const { class: cls, inset = 'md' } = Astro.props;
 	.ui-frame {
 		background:
 			radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 1.4px) 0 0 / 14px 14px,
-			linear-gradient(135deg, #f3f0ff 0%, #d9d0ff 35%, #a796ff 75%, #8f7bff 100%);
+			linear-gradient(135deg, #fffcf6 0%, #ffe6f5 40%, #ffc6ea 75%, #ffa7e1 100%);
 	}
 </style>

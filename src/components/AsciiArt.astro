@@ -20,7 +20,7 @@ interface Props {
 	/** How the image fills the box. */
 	fit?: 'cover-left' | 'contain';
 }
-const { src = '/art/hero-thick.svg', class: cls, from = '#8f7bff', to = '#c66fd8', cell = 11, fallback = true, fit = 'cover-left' } = Astro.props;
+const { src = '/art/hero-thick.svg', class: cls, from = '#ffa7e1', to = '#312dd1', cell = 11, fallback = true, fit = 'cover-left' } = Astro.props;
 ---
 
 <div class:list={['ascii-art relative h-full w-full', cls]} data-ascii data-src={src} data-from={from} data-to={to} data-cell={cell} data-fit={fit}>

@@ -1,0 +1,50 @@
+---
+// Art as atmosphere, not a picture: one black-and-white dotted image filling
+// a dark section, fading into Void on every side, so the text lives inside
+// the scene. Drifts slowly with the scroll where the browser supports
+// scroll-driven animation (none with reduced motion). Decorative.
+// Place it as the first child of a `relative overflow-hidden bg-ink` box.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props {
+	src: ImageMetadata;
+	/** Extra classes for the layer, e.g. to keep the art to one side. */
+	class?: string;
+	/** Where the light sits, for the fade (CSS lengths). */
+	fx?: string;
+	fy?: string;
+	/** object-position of the image. */
+	focus?: string;
+}
+const { src, class: cls, fx = '50%', fy = '50%', focus = 'center' } = Astro.props;
+---
+
+<div class:list={['scene-art pointer-events-none absolute inset-0', cls]} style={`--fx:${fx};--fy:${fy}`} aria-hidden="true">
+	<Image src={src} alt="" widths={[768, 1280, 1456]} sizes="100vw" format="webp" quality={82} class="h-full w-full object-cover" style={`object-position:${focus}`} />
+</div>
+
+<style>
+	.scene-art {
+		-webkit-mask-image: radial-gradient(ellipse 70% 75% at var(--fx) var(--fy), #000 40%, transparent 100%);
+		mask-image: radial-gradient(ellipse 70% 75% at var(--fx) var(--fy), #000 40%, transparent 100%);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			.scene-art :global(img) {
+				animation: scene-drift linear both;
+				animation-timeline: view();
+				animation-range: cover 0% cover 100%;
+			}
+		}
+	}
+	@keyframes scene-drift {
+		from {
+			scale: 1.1;
+			translate: 0 -2.5%;
+		}
+		to {
+			scale: 1;
+			translate: 0 2.5%;
+		}
+	}
+</style>

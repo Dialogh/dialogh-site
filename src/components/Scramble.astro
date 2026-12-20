@@ -9,4 +9,4 @@ interface Props {
 const { text, class: cls, as: Tag = 'span' } = Astro.props;
 ---
 
-<Tag class:list={['label-mono', cls]} data-scramble={text}>{text}</Tag>
+<Tag class:list={['label-sm', cls]} data-scramble={text}>{text}</Tag>
