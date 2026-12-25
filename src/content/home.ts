@@ -8,9 +8,9 @@ export const steps = [
 		icon: 'file',
 		tab: 'The task',
 		sub: 'From your job description',
-		heading: 'A task that fits the role.',
-		body: 'Dialogh drafts it from the job description and runs its tests before any candidate sees it.',
-		points: ['Or bring your own repo', 'Visible and hidden tests', 'Sized to your time limit'],
+		heading: 'Start with the work you need done.',
+		body: 'Build something new, or fix existing code. Dialogh drafts the task from your job description and tests it before anyone sees it.',
+		points: ['Or bring your own repo', 'Judged by your team, with tests or checks', 'Sized to your time limit'],
 	},
 	{
 		icon: 'sliders',
@@ -72,7 +72,7 @@ export const faq = [
 	},
 	{
 		q: 'What does the task look like?',
-		a: 'A repo with a brief and tests, sized to the time you set. Dialogh can draft one from your job description and checks it before any candidate sees it. You can also use your own code.',
+		a: 'Either an open goal to build from a starter project, or existing code to fix and extend. Dialogh can draft it from your job description and tests it before any candidate sees it. You can also use your own code.',
 	},
 	{
 		q: 'What does a pilot involve?',
