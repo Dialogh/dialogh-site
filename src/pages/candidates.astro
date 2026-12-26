@@ -28,7 +28,8 @@ import { site } from '../site';
 
 	<h2>During the trial</h2>
 	<p>
-		You work in VS Code in your browser, in a sandbox made for your session, with the coding agents the company allowed.
+		You work in a code editor in your browser, with a terminal and the coding agents the company allowed. It runs in a
+		sandbox made for your session. Java tasks use VS Code instead of our own editor.
 		You can see the time left and how much of your AI budget you've used. Using the agent is expected: how you use it is
 		part of what the company wants to see.
 	</p>
@@ -37,8 +38,8 @@ import { site } from '../site';
 	<ul>
 		<li>Your prompts to the coding agent and its answers.</li>
 		<li>Edits to the code, including what you paste, and your typing rhythm in ten-second summaries.</li>
-		<li>Terminal commands and test runs.</li>
-		<li>Snapshots of the code as you go, so the work can be replayed and never lost.</li>
+		<li>Terminal commands, their output, and test runs.</li>
+		<li>Snapshots of the code as you go, so your work can be replayed, and restored if something breaks.</li>
 		<li>When the editor tab loses focus.</li>
 		<li>In trials with internet access, the sites and package registries your session reached.</li>
 	</ul>
@@ -60,22 +61,25 @@ import { site } from '../site';
 	<h2>After you submit</h2>
 	<p>
 		Your work is saved and the sandbox is shut down. Reviewers at the hiring company look at the replay against the
-		rubric. Dialogh's AI may summarise the session for them, but every line of that summary points to a moment in the
-		replay, and Dialogh never scores or ranks you. <strong>A person makes the decision</strong>, and records the reason.
+		rubric. Dialogh never scores or ranks you. <strong>A person makes the decision</strong>, and records the reason.
 	</p>
-	<p>When the decision is made, you get feedback written for you and sent by a person at the company.</p>
-	<p>We're also building, for the pilot:</p>
+	<p>You can then:</p>
 	<ul>
-		<li>Your own replay, every flag raised on your session and how it was resolved. <span class="soon">Coming in the pilot</span></li>
-		<li>A way to appeal a flag. <span class="soon">Coming in the pilot</span></li>
-		<li>A short practice run before the real trial. <span class="soon">Coming in the pilot</span></li>
-		<li>A copy of your data, and deletion on request. <span class="soon">Coming in the pilot</span></li>
+		<li>Watch the replay of your own session.</li>
+		<li>Get a copy of your data, or ask for it to be deleted.</li>
 	</ul>
+	<p>When the company sends its decision, you also get:</p>
+	<ul>
+		<li>Feedback, sent by a person at the company.</li>
+		<li>Every flag raised on your session, and what the reviewer made of it.</li>
+		<li>A way to explain a flag, once for each. The company answers you.</li>
+	</ul>
+	<p>A short practice run before the real trial is <span class="soon !ml-0">Not built yet</span></p>
 
 	<h2>Your data</h2>
 	<p>
 		The company that invited you decides how your trial is used and how long it's kept. Dialogh processes it on their
-		behalf. To see, export or delete your data, ask the company, or write to us at
+		behalf. You can export it or ask for it to be deleted from your trial's page. You can also ask the company, or write to us at
 		<a href={`mailto:${site.email}`}>{site.email}</a> and we'll pass it on and help. More in our
 		<a href="/privacy">privacy policy</a>.
 	</p>

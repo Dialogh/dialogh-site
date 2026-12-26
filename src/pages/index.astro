@@ -15,7 +15,8 @@ import Shot from '../components/Shot.astro';
 import Footer from '../components/Footer.astro';
 import SceneArt from '../components/SceneArt.astro';
 import hands from '../assets/art/hands.png';
-import { steps, compare, candidateCols } from '../content/home';
+import WaitlistForm from '../components/WaitlistForm.astro';
+import { steps, compare, candidateCols, faq } from '../content/home';
 import { site } from '../site';
 
 const product = {
@@ -56,11 +57,22 @@ const sub = 'mx-auto mt-5 max-w-xl text-lg text-ink/65';
 		<section id="pilot" class:list={[gap, wrap]} aria-labelledby="pilot-h">
 			<div class="text-center">
 				<Wipe id="pilot-h" class={h2} lines={['Try it on your next hire.', { text: 'We’ll set it up with you.', muted: true }]} />
-				<p class={sub}>We're working with a few teams on real hiring rounds.</p>
+				<p class={sub}>We're looking for our first teams. You'd run a real hiring round, with our help.</p>
 			</div>
 			<div class="reveal mx-auto mt-12 max-w-2xl rounded-3xl border border-ink/10 bg-white p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.2)] sm:p-9">
 				<PilotForm />
 			</div>
+			<!-- Other roles: say plainly that they aren't built. -->
+			<details id="waitlist" class="group mx-auto mt-6 max-w-2xl rounded-3xl border border-ink/10 p-6 sm:px-9">
+				<summary class="flex cursor-pointer list-none items-center justify-between gap-6 [&::-webkit-details-marker]:hidden">
+					<span>
+						<span class="block font-medium">Hiring for another role, or not hiring yet?</span>
+						<span class="mt-1 block text-ink/65">Dialogh is for engineering roles today. Tell us what else you'd use it for.</span>
+					</span>
+					<svg class="size-5 shrink-0 transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+				</summary>
+				<div class="mt-7"><WaitlistForm /></div>
+			</details>
 		</section>
 
 		<!-- How it works -->
@@ -144,6 +156,26 @@ const sub = 'mx-auto mt-5 max-w-xl text-lg text-ink/65';
 			<p class="mt-6 text-center">
 				<a href="/candidates" class="inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline">Read the candidate guide <span aria-hidden="true">→</span></a>
 			</p>
+		</section>
+
+		<!-- Questions -->
+		<section id="faq" class:list={[gap, wrap]} aria-labelledby="faq-h">
+			<div class="text-center">
+				<Wipe id="faq-h" class={h2} lines={['Before you ask.', { text: 'The short answers.', muted: true }]} />
+			</div>
+			<div class="mx-auto mt-14 max-w-3xl border-b border-ink/10">
+				{
+					faq.map((f) => (
+						<details class="group border-t border-ink/10">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium [&::-webkit-details-marker]:hidden">
+								{f.q}
+								<svg class="size-5 shrink-0 transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+							</summary>
+							<p class="max-w-2xl pb-6 text-ink/70">{f.a}</p>
+						</details>
+					))
+				}
+			</div>
 		</section>
 
 		<!-- Close -->

@@ -32,9 +32,9 @@ export const steps = [
 		icon: 'check',
 		tab: 'The decision',
 		sub: 'People decide',
-		heading: 'A summary that cites. A person decides.',
-		body: 'Every line of the summary links to the moment it describes. No score, no ranking.',
-		points: ['Scorecards on your rubric', 'A decision with its reason', 'Feedback a person sends'],
+		heading: 'The evidence is there. A person decides.',
+		body: 'Your reviewers score with your guide, beside the work itself. Dialogh gives no score and no ranking.',
+		points: ['Compare up to four candidates', 'A decision with its reason', 'Feedback a person sends'],
 	},
 ] as const;
 
@@ -50,7 +50,7 @@ export const compare = [
 export const candidateCols = [
 	{ kind: 'rules', title: 'Rules first', body: 'The AI policy, the rubric and the time limit, before the clock starts.', shot: 'The candidate’s brief page: time, AI budget, agent and model, then the rules for AI use.' },
 	{ kind: 'recorded', title: 'No webcam, no mic', body: 'Only work inside the trial is recorded, and they see the list.', shot: 'The invite page, which says what the trial records and that it doesn’t use the webcam or microphone.' },
-	{ kind: 'feedback', title: 'Feedback from a person', body: 'AI can draft it. Someone on your team reads it and sends it.', shot: 'The feedback a candidate received: what went well, what to improve, and how they used AI.' },
+	{ kind: 'feedback', title: 'Feedback from a person', body: 'Someone on your team writes it and sends it with the decision.', shot: 'The feedback a candidate received: what went well, what to improve, and how they used AI.' },
 ] as const;
 
 export const faq = [

@@ -1,0 +1,49 @@
+---
+// For people hiring for other roles, or not hiring yet. Posts to
+// /api/waitlist. Fields and limits: content/forms.ts.
+import { site } from '../site';
+
+const field =
+	'w-full rounded-lg border border-ink/15 bg-white px-4 py-3 text-ink transition-colors hover:border-ink/30 focus:border-ink focus:outline-none';
+const labelCls = 'mb-2 block text-sm text-ink/70';
+---
+
+<div data-lead>
+	<form method="POST" action="/api/waitlist" class="grid gap-5 sm:grid-cols-2">
+		<p class="hidden">
+			<label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label>
+		</p>
+		<div>
+			<label for="wf-email" class={labelCls}>Email</label>
+			<input id="wf-email" name="email" type="email" required maxlength="200" autocomplete="email" class={field} />
+		</div>
+		<div>
+			<label for="wf-role" class={labelCls}>Role you hire for</label>
+			<input id="wf-role" name="role" required maxlength="100" autocomplete="off" class={field} />
+		</div>
+		<div class="sm:col-span-2">
+			<label for="wf-work" class={labelCls}>What would you want to see them do? (optional)</label>
+			<textarea id="wf-work" name="work" rows="2" maxlength="500" class={field}></textarea>
+		</div>
+		<div class="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+			<p class="text-sm text-ink/60">
+				We'll only write about this. <a href="/privacy" class="underline underline-offset-2 hover:text-ink">Privacy policy</a>
+			</p>
+			<button type="submit" class="btn btn-dark disabled:opacity-60"><span data-label>Join the waitlist</span><span aria-hidden="true">→</span></button>
+		</div>
+		<p data-error role="alert" class="hidden text-sm text-[#b3261e] sm:col-span-2">
+			That didn't go through. Please try again, or email us at <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>.
+		</p>
+	</form>
+	<div data-done class="hidden p-2" tabindex="-1">
+		<p class="text-xl font-medium">Thanks, you're on the list.</p>
+		<p class="mt-3 text-ink/70">
+			We'll email you when there's something for you to try. To come off the list, write to
+			<a class="underline" href={`mailto:${site.email}`}>{site.email}</a>.
+		</p>
+	</div>
+</div>
+
+<script>
+	import '../scripts/lead-form';
+</script>

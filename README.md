@@ -1,6 +1,6 @@
 # dialogh.in
 
-Marketing site for Dialogh. Astro 7 + Tailwind 4, static, deployed on Netlify.
+Marketing site for Dialogh. Astro 7 + Tailwind 4, deployed on Vercel (pushing `master` publishes).
 The design comes from the old community site (D:\dialogh-landing); the font and mark come from the product.
 
 ```sh
@@ -16,10 +16,12 @@ bun run build
 - `src/components/`: Hero, Header, Footer, PilotForm, DemoVideo, Carousel, cards.
 - `src/layouts/Page.astro`: shared layout for text pages (About, Candidates, Security, Privacy).
 
-## Pilot form
-Netlify Forms. Submissions show in Netlify → Forms; set the email notification there.
-If you change the fields in `PilotForm.astro`, change `public/__forms.html` too (Netlify detects forms from that file).
-In `astro dev` the form only logs to the console.
+## Forms
+The pilot and waitlist forms post to `/api/pilot` and `/api/waitlist`. `src/lib/leads.ts` checks them and posts to our private Discord channel, or emails us through Resend if Discord fails. Fields and limits are in `src/content/forms.ts`.
+Copy `.env.example` to `.env`, and set the same names in Vercel. `LEADS_WEBHOOK_URL` is a secret: whoever has it can post to the channel.
+
+## Sub-processors
+`src/content/providers.ts`. Update it, and its date, whenever the app starts or stops using a company.
 
 ## Demo video
 Drop `dialogh-demo.mp4`, `dialogh-demo.webm`, `poster.webp` and `captions.vtt` into `public/demo/`.
@@ -29,4 +31,4 @@ The demo section switches from the placeholder to the video automatically.
 - Confirm `hello@` and `security@` mailboxes exist.
 - Lawyer review of `/privacy`; add the legal entity.
 - Fill in the founder on the About page.
-- Badges marked "Coming in the pilot" in `content/home.ts`, `candidates.astro` and `security.astro`: remove each badge once the feature ships.
+- Badges marked "Not built yet": remove each one once the feature ships.
