@@ -1,0 +1,20 @@
+/* The original community site's own look, apart from the product's styles. */
+@import "tailwindcss";
+@import "@fontsource-variable/hanken-grotesk";
+
+@theme {
+    /* The old site took PP Neue Montreal from a free-font site; until its web
+       licence is settled this matches the product site: used where installed. */
+    --font-sans: "PP Neue Montreal", "Hanken Grotesk Variable", sans-serif;
+    --color-primary: #000000;
+    --color-secondary: #fffcf6;
+    --color-accent-1: #ffa7e1;
+    --color-accent-2: #a7c3ff;
+}
+
+body {
+    letter-spacing: -0.03em;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}

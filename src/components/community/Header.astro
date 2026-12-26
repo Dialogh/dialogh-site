@@ -1,0 +1,71 @@
+---
+import { Image } from "astro:assets";
+import Logo from "../../assets/community/logo.svg";
+import Icon from "./Icon.astro";
+---
+
+<nav class="relative z-1">
+  <div class="flex items-center justify-between py-3 sm:py-4 px-0">
+    <div class="text-base sm:text-lg text-[#000000]/50 flex items-center">
+      <Image
+        src={Logo}
+        alt="Dialogh Logo"
+        class="inline-block w-5 h-5 sm:w-6 sm:h-6 mr-2"
+      />
+      <h2 class="text-base hidden md:block sm:text-lg font-medium">dialogh</h2>
+    </div>
+
+    <!-- Desktop Menu -->
+    <ul class="flex space-x-4 lg:space-x-6 items-center">
+      <li>
+        <a
+          href="https://www.instagram.com/dialogh.in/"
+          aria-label="Instagram"
+          target="_blank"
+          class="hover:text-[#000000]/80 transition-colors duration-200"
+          ><Icon
+            class="text-[#000000]/50 hover:text-[#000000]/80 sm:w-5 h-5 transition-colors duration-200"
+            name="simple-icons:instagram"
+          /></a
+        >
+      </li>
+      <li>
+        <a
+          href="https://www.linkedin.com/company/dialogh-community/"
+          aria-label="LinkedIn"
+          target="_blank"
+          class="hover:text-[#000000]/80 transition-colors duration-200"
+          ><Icon
+            class="text-[#000000]/50 hover:text-[#000000]/80 sm:w-5 h-5 transition-colors duration-200"
+            name="simple-icons:linkedin"
+          /></a
+        >
+      </li>
+      <li>
+        <a
+          href="mailto:connect@dialogh.in"
+          aria-label="Email"
+          target="_blank"
+          class="hover:text-[#000000]/80 transition-colors duration-200"
+          ><Icon
+            class="text-[#000000]/50 hover:text-[#000000]/80 sm:w-5.5 sm:h-6 transition-colors duration-200"
+            name="simple-icons:gmail"
+          /></a
+        >
+      </li>
+      <li>
+        <a
+          href="https://chat.whatsapp.com/D5gc4u5IAneLK7fmI2o7EP"
+          aria-label="WhatsApp"
+          target="_blank"
+          class="hover:text-[#000000]/80 transition-colors duration-200"
+          ><Icon
+            class="text-[#000000]/50 hover:text-[#25D366]/80 sm:w-5 h-5 transition-colors duration-200"
+            name="simple-icons:whatsapp"
+          /></a
+        >
+      </li>
+    </ul>
+  </div>
+</nav>
+

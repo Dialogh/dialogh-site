@@ -1,0 +1,13 @@
+---
+// The five logos the community pages use, from Simple Icons (CC0).
+import icons from "../../content/community-icons.json";
+
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: className } = Astro.props;
+const body = icons[name.replace("simple-icons:", "") as keyof typeof icons];
+---
+
+<svg viewBox="0 0 24 24" width="1em" height="1em" class={className} aria-hidden="true" set:html={body} />

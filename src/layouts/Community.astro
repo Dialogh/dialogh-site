@@ -1,0 +1,50 @@
+---
+// Layout for the community pages: the original dialogh.in, with its own
+// styles, so nothing here changes the product pages and the other way round.
+import "../styles/community.css";
+import "lenis/dist/lenis.css";
+import { site } from "../site";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Join Dialogh, an online community for designers and developers. Connect, collaborate, and learn through projects, workshops, and events.",
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const image = new URL("/community-og.png", site.url).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dialogh" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class="bg-primary">
+    <slot />
+  </body>
+</html>
+
+<script>
+  import Lenis from "lenis";
+
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    (window as unknown as { lenis: Lenis }).lenis = new Lenis({ autoRaf: true, smoothWheel: true, syncTouch: true });
+  }
+</script>

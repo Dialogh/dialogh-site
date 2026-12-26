@@ -1,0 +1,65 @@
+---
+import Header from "./Header.astro";
+import PinkHeroBg from "../../assets/dialogh-hero-pink.svg";
+import { Image } from "astro:assets";
+import Arrow from "../../assets/community/arrow.svg";
+import Icon from "./Icon.astro";
+---
+
+<div class="bg-[#FFFCF6] w-full h-full rounded-3xl relative">
+  <div class="max-w-7xl h-full mx-auto px-4 sm:px-6 lg:px-8">
+    <Header />
+    <div class="h-full flex flex-col justify-center relative z-10">
+      <div class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight">
+        <h1>The Creator's Circle for Code,<br /> Design, and Conversation.</h1>
+      </div>
+      <p
+        class="text-base sm:text-lg md:text-xl text-black/70 mt-4 sm:mt-2 max-w-2xl"
+      >
+        A curated community where developers, designers, and thinkers explore
+        ideas, solve real problems, and build what's next — together.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 mt-12">
+        <a
+          href="https://chat.whatsapp.com/D5gc4u5IAneLK7fmI2o7EP"
+          target="_blank"
+          class="bg-black/5 hover:bg-black/10 text-black/90 border-2 border-black/20 hover:border-black/40 py-3 px-6 rounded-full font-medium text-sm sm:text-base transition-all duration-200 flex items-center gap-2 w-fit"
+        >
+          <Icon name="simple-icons:whatsapp" class="w-5 h-5 text-black/70" />
+          <span>Join WhatsApp</span>
+        </a>
+      </div>
+
+      <button
+        id="scroll-to-about"
+        aria-label="Scroll to about"
+        class="absolute bottom-20 sm:bottom-16 md:bottom-24 left-0 bg-black/10 py-2 px-3 sm:py-3 sm:px-4 rounded-xl sm:rounded-2xl hover:shadow-xl transition-shadow duration-300 cursor-pointer"
+      >
+        <Image
+          src={Arrow}
+          alt=""
+          class="invert rotate-90 w-3 h-3 sm:w-4 sm:h-4"
+        />
+      </button>
+    </div>
+    <div
+      class="absolute z-0 inset-0 left-[0%] sm:left-[50%] md:left-[45%] lg:left-[40%] 2xl:left-[50%] opacity-80 sm:opacity-100"
+    >
+      <Image
+        src={PinkHeroBg}
+        alt=""
+        class="w-full h-full object-cover object-left opacity-50"
+      />
+    </div>
+  </div>
+</div>
+
+<script>
+  import type Lenis from "lenis";
+
+  document.getElementById("scroll-to-about")?.addEventListener("click", () => {
+    const { lenis } = window as unknown as { lenis?: Lenis };
+    if (lenis) lenis.scrollTo("#about");
+    else document.getElementById("about")?.scrollIntoView();
+  });
+</script>

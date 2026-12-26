@@ -1,0 +1,185 @@
+---
+import "swiper/css";
+
+interface Props {
+    id: string;
+    showArrows?: boolean;
+    spaceBetween?: number;
+}
+
+const { id, spaceBetween = 16 } = Astro.props;
+---
+
+<div class="swiper-container relative" data-swiper-id={id} data-space-between={spaceBetween}>
+    <!-- Swiper wrapper -->
+    <div class="swiper rounded-2xl overflow-visible" id={`swiper-${id}`}>
+        <div class="swiper-wrapper">
+            <slot />
+        </div>
+    </div>
+
+    <!-- Navigation arrows -->
+
+    <div class="swiper-navigation flex items-center gap-2 mt-4 justify-end">
+        <button
+            class="swiper-button-prev-custom bg-white/10 hover:bg-white/20 rounded-full p-2 text-white/70 hover:text-white transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
+            data-prev={id}
+            aria-label="Previous slide"
+            type="button"
+        >
+            <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <path d="m15 18-6-6 6-6"></path>
+            </svg>
+        </button>
+        <button
+            class="swiper-button-next-custom bg-white/10 hover:bg-white/20 rounded-full p-2 text-white/70 hover:text-white transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
+            data-next={id}
+            aria-label="Next slide"
+            type="button"
+        >
+            <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <path d="m9 18 6-6-6-6"></path>
+            </svg>
+        </button>
+    </div>
+</div>
+
+<script>
+    import { Swiper } from "swiper";
+
+    document.querySelectorAll<HTMLElement>("[data-swiper-id]").forEach((box) => {
+        const el = box.querySelector<HTMLElement>(".swiper");
+        const prev = box.querySelector<HTMLButtonElement>("[data-prev]");
+        const next = box.querySelector<HTMLButtonElement>("[data-next]");
+        if (!el || !prev || !next) return;
+        const slides = [...el.querySelector(".swiper-wrapper")!.children];
+        slides.forEach((s) => s.classList.add("swiper-slide"));
+        const gap = Number(box.dataset.spaceBetween ?? 16);
+        const update = (s: Swiper) => {
+            prev.disabled = s.isBeginning;
+            next.disabled = s.isEnd;
+        };
+        const swiper = new Swiper(el, {
+            spaceBetween: gap,
+            slidesPerView: 1,
+            centerInsufficientSlides: true,
+            grabCursor: true,
+            watchOverflow: true,
+            breakpoints: {
+                640: { slidesPerView: Math.min(2, slides.length), spaceBetween: gap + 4 },
+                680: { slidesPerView: Math.min(2, slides.length), spaceBetween: gap + 8 },
+                1280: { slidesPerView: Math.min(3.2, slides.length), spaceBetween: gap + 8 },
+            },
+            on: { init: update, slideChange: update, breakpoint: update, reachEnd: update, fromEdge: update },
+        });
+        prev.addEventListener("click", () => swiper.slidePrev());
+        next.addEventListener("click", () => swiper.slideNext());
+    });
+</script>
+
+<style>
+    /* Custom Swiper Styles */
+    .swiper-container {
+        --swiper-theme-color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Hide default Swiper navigation */
+    .swiper-button-next,
+    .swiper-button-prev {
+        display: none;
+    }
+
+    /* Hide default pagination */
+    .swiper-pagination {
+        display: none;
+    }
+
+
+    /* Smooth slide transitions */
+    .swiper-slide {
+        transition:
+            opacity 0.3s ease,
+            transform 0.3s ease;
+        height: auto;
+        display: flex;
+    }
+
+    /* Ensure slides are flex containers for proper card sizing */
+    .swiper-slide > * {
+        flex: 1;
+        min-height: 100%;
+    }
+
+    /* Mobile touch feedback */
+    @media (hover: none) {
+        .swiper {
+            cursor: grab;
+        }
+
+        .swiper:active {
+            cursor: grabbing;
+        }
+    }
+
+    /* Disabled button styles */
+    .swiper-button-prev-custom:disabled,
+    .swiper-button-next-custom:disabled {
+        opacity: 0.4 !important;
+        cursor: not-allowed !important;
+    }
+
+    /* Focus styles for accessibility */
+    .swiper-button-prev-custom:focus,
+    .swiper-button-next-custom:focus {
+        outline: 2px solid rgba(255, 255, 255, 0.8);
+        outline-offset: 2px;
+    }
+
+    /* Allow overflow on medium screens and above for the "coming from right" effect */
+    .swiper {
+        overflow: hidden;
+    }
+    
+    @media (min-width: 768px) {
+        .swiper {
+            overflow: visible;
+        }
+        
+        .swiper-wrapper {
+            overflow: visible;
+        }
+        
+        .swiper-container {
+            overflow: visible;
+        }
+        
+        /* Ensure parent containers don't clip the overflow */
+        .swiper-slide {
+            overflow: visible;
+        }
+    }
+
+    /* Improve mobile scrolling */
+    .swiper-wrapper {
+        transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+</style>
