@@ -1,0 +1,27 @@
+---
+import Page from '../../layouts/Page.astro';
+import { posts, day } from '../../lib/posts';
+const list = await posts();
+---
+
+<Page
+	title="Blog · Dialogh"
+	heading="Blog"
+	intro="Notes on hiring people who work with AI, and on what we build."
+	description="Notes from Dialogh on hiring engineers who work with AI, fair rules, and how we build the product."
+	noindex={!list.length}
+>
+	{!list.length && <p>Nothing here yet.</p>}
+	{
+		list.map((p) => (
+			<article class="border-t border-ink/10 py-7">
+				<p class="!mt-0 text-sm text-ink/60">
+					<time datetime={p.data.date.toISOString()}>{day(p.data.date)}</time>
+					{p.data.draft && <span class="soon">Draft</span>}
+				</p>
+				<h2 class="!mt-2 !text-2xl"><a href={`/blog/${p.id}`} class="!no-underline hover:!underline">{p.data.title}</a></h2>
+				<p class="!mt-2">{p.data.description}</p>
+			</article>
+		))
+	}
+</Page>

@@ -3,6 +3,8 @@ import Logo from './Logo.astro';
 import Wordmark from './Wordmark.astro';
 import AsciiArt from './AsciiArt.astro';
 import { site, nav } from '../site';
+import { posts } from '../lib/posts';
+const hasBlog = (await posts()).length > 0;
 const year = new Date().getFullYear();
 const legal = [
 	{ href: '/privacy', label: 'Privacy' },
@@ -30,6 +32,7 @@ const social = [
 			<ul class="flex flex-col gap-2.5">
 				<li class="label-sm text-ink/65">More</li>
 				<li><a href="/#pilot" class="hover:text-ink">Request a pilot</a></li>
+				{hasBlog && <li><a href="/blog" class="hover:text-ink">Blog</a></li>}
 				<li><a href="/roadmap" class="hover:text-ink">Roadmap</a></li>
 				<li><a href="/community" class="hover:text-ink">Community</a></li>
 				{legal.map((l) => <li><a href={l.href} class="hover:text-ink">{l.label}</a></li>)}

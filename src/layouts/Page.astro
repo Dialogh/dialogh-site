@@ -18,15 +18,16 @@ interface Props {
 	description?: string;
 	eyebrow?: string;
 	noindex?: boolean;
+	jsonLd?: Record<string, unknown>;
 	/** Optional black-and-white art: the title card becomes a dark scene
 	    with the art behind the heading. */
 	art?: ImageMetadata;
 	artFocus?: string;
 }
-const { title, heading, intro, description, eyebrow, noindex, art, artFocus } = Astro.props;
+const { title, heading, intro, description, eyebrow, noindex, jsonLd, art, artFocus } = Astro.props;
 ---
 
-<Layout title={title} description={description ?? intro} noindex={noindex}>
+<Layout title={title} description={description ?? intro} noindex={noindex} jsonLd={jsonLd}>
 	<main id="main">
 	<div class="p-2 sm:p-3 md:p-4">
 		<section class:list={['relative overflow-hidden rounded-3xl', art ? 'flex min-h-[82svh] flex-col bg-ink text-cream' : 'bg-cream text-ink']}>
@@ -140,6 +141,13 @@ const { title, heading, intro, description, eyebrow, noindex, art, artFocus } = 
 	.prose-dialogh th {
 		color: var(--color-ink);
 		font-weight: 500;
+	}
+	.prose-dialogh blockquote {
+		margin-top: 1.5rem;
+		padding: 0.4rem 1.5rem 1.5rem;
+		border-radius: 1rem;
+		border: 1px solid rgb(0 0 0 / 0.08);
+		background: #ffffff;
 	}
 	.prose-dialogh .soon {
 		display: inline-block;

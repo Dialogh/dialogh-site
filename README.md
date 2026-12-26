@@ -20,6 +20,9 @@ bun run build
 The pilot and waitlist forms post to `/api/pilot` and `/api/waitlist`. `src/lib/leads.ts` checks them and posts to our private Discord channel, or emails us through Resend if Discord fails. Fields and limits are in `src/content/forms.ts`.
 Copy `.env.example` to `.env`, and set the same names in Vercel. `LEADS_WEBHOOK_URL` is a secret: whoever has it can post to the channel.
 
+## Blog
+Markdown files in `src/content/blog`. `draft: true` keeps a post off the site; it still shows in `bun run dev`. To publish, remove that line, add `author:` and set the date. The build stops if a published post has no author.
+
 ## Sub-processors
 `src/content/providers.ts`. Update it, and its date, whenever the app starts or stops using a company.
 
