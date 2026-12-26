@@ -1,0 +1,67 @@
+---
+// The community that Dialogh began as. Kept apart from the product: nothing
+// members said about the community is used to sell hiring trials.
+import Page from '../../layouts/Page.astro';
+import { links, events, timeline } from '../../content/community';
+
+const more = [
+	{ href: links.discord, label: 'Discord' },
+	{ href: links.instagram, label: 'Instagram' },
+	{ href: links.linkedin, label: 'LinkedIn' },
+].filter((l) => l.href);
+---
+
+<Page
+	title="The Dialogh community"
+	eyebrow="Community"
+	heading="Where Dialogh started."
+	intro="A community for people who build things and like talking about how. Developers, designers, writers, students and anyone curious."
+	description="The Dialogh community: open discussions and workshops for developers, designers and curious people, since January 2025."
+>
+	<h2>What it is</h2>
+	<p>
+		A place to talk about ideas, share work and get honest opinions on it. We hold small online discussions and
+		workshops, and members can start their own. You don't need to be an expert, or "ready". You just need to show up.
+	</p>
+	<p>It's free, and it has nothing to do with whether you take or run a Dialogh hiring trial.</p>
+
+	<h2>Join</h2>
+	<p class="flex flex-wrap items-center gap-x-6 gap-y-4">
+		<a href={links.whatsapp} rel="noopener" class="btn btn-dark !text-cream !no-underline"><span>Join on WhatsApp</span><span aria-hidden="true">→</span></a>
+		{more.map((l) => <a href={l.href} rel="noopener">{l.label}</a>)}
+	</p>
+	<p>Members of a WhatsApp group can see each other's phone numbers. Please read the <a href="/community/guidelines">guidelines</a> first.</p>
+
+	<h2>What we've done</h2>
+	<div class="mt-8">
+		{
+			events.map((e) => (
+				<section class="grid gap-x-6 gap-y-1 border-t border-ink/10 py-5 sm:grid-cols-[9rem_1fr]">
+					<p class="!mt-0 text-ink/60">{e.date}</p>
+					<div>
+						<h3 class="!mt-0">{e.href ? <a href={e.href}>{e.name}</a> : e.name}</h3>
+						<p class="!mt-1">{e.body}</p>
+					</div>
+				</section>
+			))
+		}
+	</div>
+
+	<h2>How it went</h2>
+	<ol class="mt-8">
+		{
+			timeline.map((t) => (
+				<li class="grid gap-x-6 border-t border-ink/10 py-3 sm:grid-cols-[9rem_1fr]">
+					<span class="text-ink/60">{t.date}</span>
+					<span class="text-ink">{t.what}</span>
+				</li>
+			))
+		}
+	</ol>
+
+	<h2>And the hiring product?</h2>
+	<p>
+		Dialogh now also makes <a href="/">hiring trials for engineers</a>. The two are separate: we don't use anything about
+		community members in trials, and we don't pass it to hiring companies.
+	</p>
+</Page>

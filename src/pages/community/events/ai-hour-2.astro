@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../../../layouts/Page.astro';
+import poster from '../../../assets/community/ai-hour-2.webp';
+---
+
+<Page
+	title="The AI Hour 2 · Dialogh community"
+	eyebrow="Past event"
+	heading="The AI Hour 2"
+	intro="Real talk about working with AI. 13 February 2026, 9 to 10 PM IST, online."
+	description="The AI Hour 2, a Dialogh community discussion about working with AI, on 13 February 2026."
+>
+	<Image src={poster} alt="Poster for The AI Hour 2: “Bring it all”, 13th Feb, 09:00." widths={[400, 800, 1344]} sizes="(min-width: 700px) 632px, 92vw" class="h-auto w-full rounded-2xl" />
+	<h2>What it was</h2>
+	<p>
+		A free, open discussion for anyone who uses AI tools in their work: designers, developers, writers, students and
+		analysts. It was planned for 15 to 20 people, so that everyone could speak.
+	</p>
+	<h2>The plan</h2>
+	<ul>
+		<li>How people use AI in design, development, writing and research.</li>
+		<li>A round of unpopular opinions.</li>
+		<li>Comparing how different people approach the same problem with AI.</li>
+	</ul>
+	<p>This event is over. The next ones are shared in the <a href="/community">community</a>.</p>
+</Page>
