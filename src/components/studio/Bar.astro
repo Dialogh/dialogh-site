@@ -1,0 +1,240 @@
+---
+// The top bar on phones and tablets. One capsule: it opens into the menu,
+// steps aside while you read down, and comes back when you scroll up.
+// Without scripts it is a plain bar; the footer has every link.
+import Wordmark from '../Wordmark.astro';
+interface Props {
+	home?: boolean;
+}
+const { home = false } = Astro.props;
+const links = [
+	['/#see', 'What you see'],
+	['/candidates', 'For candidates'],
+	['/security', 'Security'],
+	['/#questions', 'Questions'],
+];
+---
+
+<header class="bar dark" data-bar>
+	<div class="top">
+		<a href="/" aria-label="Dialogh" class="logo"><Wordmark class="mark" /></a>
+		<a href="/#pilot" class="plain">Request a pilot</a>
+		<button type="button" aria-expanded="false" aria-controls="menu" data-menu>
+			<span data-word>Menu</span>
+			<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h14" /><path d="M3 13h14" /></svg>
+		</button>
+	</div>
+	<div class="fold" id="menu" data-fold inert>
+		<nav aria-label="Main">
+			<ul>
+				{links.map(([href, label], i) => <li style={`--i:${i}`}><a href={href}>{label}</a></li>)}
+			</ul>
+			<a href="/#pilot" class="btn" style="--i:4">Request a pilot</a>
+			{home ? <a href="#visit" class="notes s" style="--i:5"><i aria-hidden="true"></i>Notes on your visit <time data-clock>0:00</time></a> : <span class="end" />}
+		</nav>
+	</div>
+</header>
+
+<style>
+	.bar {
+		display: none;
+	}
+	@media (max-width: 900px) {
+		.bar {
+			position: fixed;
+			z-index: 30;
+			top: calc(var(--frame) + 0.5rem);
+			right: calc(var(--frame) + 0.5rem);
+			left: calc(var(--frame) + 0.5rem);
+			display: block;
+			max-height: calc(100dvh - 2 * var(--frame) - 1rem);
+			overflow: hidden auto;
+			border-radius: 1.75rem;
+			background: var(--g10);
+			color: var(--paper);
+			transition: transform 380ms var(--out), box-shadow 300ms;
+		}
+	}
+	/* A wide capsule would be mostly empty on a tablet. */
+	@media (min-width: 601px) {
+		.bar {
+			left: auto;
+			width: 24rem;
+		}
+	}
+	.bar.away {
+		transform: translateY(-6rem);
+	}
+	.bar.open {
+		box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.45), 0 0 0 1px var(--g20);
+	}
+	.top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 3.5rem;
+		padding: 0 0.375rem 0 1.25rem;
+	}
+	.logo {
+		padding: 0.6rem 0;
+	}
+	.logo :global(svg) {
+		width: 104px;
+	}
+	button,
+	.plain {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		min-height: 2.75rem;
+		padding: 0 1rem 0 1.15rem;
+		border: 0;
+		border-radius: 99px;
+		background: var(--paper);
+		color: var(--void);
+		font-size: 1rem;
+		font-weight: 500;
+		text-decoration: none;
+		cursor: pointer;
+		touch-action: manipulation;
+	}
+	button:focus-visible,
+	.btn:focus-visible {
+		outline-offset: -5px;
+		outline-color: var(--indigo);
+		border-radius: 99px;
+	}
+	:global(.js) .plain,
+	:global(html:not(.js)) button {
+		display: none;
+	}
+	path {
+		transform-origin: 10px 10px;
+		transition: transform 320ms var(--out);
+	}
+	.open path:first-child {
+		transform: rotate(45deg) translateY(3px);
+	}
+	.open path:last-child {
+		transform: rotate(-45deg) translateY(-3px);
+	}
+	.fold {
+		display: grid;
+		grid-template-rows: 0fr;
+		visibility: hidden;
+		transition: grid-template-rows 420ms var(--out), visibility 420ms;
+	}
+	.open .fold {
+		grid-template-rows: 1fr;
+		visibility: visible;
+	}
+	nav {
+		min-height: 0;
+		padding: 0 1.25rem;
+		overflow: hidden;
+	}
+	ul {
+		padding-top: 1.25rem;
+	}
+	li a {
+		display: block;
+		padding: 0.55rem 0;
+		font-size: 2.125rem;
+		line-height: 1.15;
+		letter-spacing: -0.045em;
+		text-decoration: none;
+	}
+	.btn {
+		display: flex;
+		margin-top: 1.5rem;
+		background: var(--indigo);
+	}
+	.btn:hover {
+		background: #4a46e6;
+	}
+	.btn:focus-visible {
+		outline-color: var(--orchid);
+	}
+	.notes {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		min-height: 2.75rem;
+		margin: 0.5rem 0 0.75rem;
+		color: var(--g70);
+		text-decoration: none;
+	}
+	.end {
+		display: block;
+		height: 1.25rem;
+	}
+	.notes i {
+		width: 0.875rem;
+		height: 0.875rem;
+		border: 3px solid var(--orchid);
+		border-radius: 99px;
+	}
+	.notes time {
+		margin-left: auto;
+		font-variant-numeric: tabular-nums;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		li,
+		.btn,
+		.notes {
+			opacity: 0;
+			translate: 0 0.75rem;
+			transition: opacity 160ms, translate 420ms var(--out), background-color 160ms;
+		}
+		.open :is(li, .btn, .notes) {
+			opacity: 1;
+			translate: 0 0;
+			transition-delay: calc(60ms + var(--i) * 35ms), calc(60ms + var(--i) * 35ms), 0ms;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.bar,
+		.fold,
+		path {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	const bar = document.querySelector<HTMLElement>('[data-bar]')!;
+	const button = bar.querySelector<HTMLButtonElement>('[data-menu]')!;
+	const fold = bar.querySelector<HTMLElement>('[data-fold]')!;
+	const isOpen = () => bar.classList.contains('open');
+	const set = (open: boolean) => {
+		if (open === isOpen()) return;
+		bar.classList.toggle('open', open);
+		button.setAttribute('aria-expanded', String(open));
+		button.querySelector('[data-word]')!.textContent = open ? 'Close' : 'Menu';
+		fold.inert = !open;
+		bar.scrollTop = 0;
+	};
+	button.addEventListener('click', () => set(!isOpen()));
+	fold.addEventListener('click', (e) => (e.target as Element).closest('a') && set(false));
+	document.addEventListener('pointerdown', (e) => !bar.contains(e.target as Node) && set(false));
+	document.addEventListener('keydown', (e) => {
+		if (e.key !== 'Escape' || !isOpen()) return;
+		set(false);
+		button.focus();
+	});
+	// Tabbing past the last link leaves the menu, and tabbing in brings the bar back.
+	bar.addEventListener('focusout', (e) => e.relatedTarget && !bar.contains(e.relatedTarget as Node) && set(false));
+	bar.addEventListener('focusin', () => bar.classList.remove('away'));
+
+	let last = scrollY;
+	addEventListener(
+		'scroll',
+		() => {
+			const y = Math.max(0, scrollY);
+			if (Math.abs(y - last) < 8) return;
+			if (!isOpen()) bar.classList.toggle('away', y > last && y > 80);
+			last = y;
+		},
+		{ passive: true },
+	);
+</script>

@@ -6,22 +6,66 @@ const list = await posts();
 
 <Page
 	title="Blog · Dialogh"
-	heading="Blog"
-	intro="Notes on hiring people who work with AI, and on what we build."
+	heading="Notes on hiring people who work with AI."
 	description="Notes from Dialogh on hiring engineers who work with AI, fair rules, and how we build the product."
 	noindex={!list.length}
 >
-	{!list.length && <p>Nothing here yet.</p>}
-	{
-		list.map((p) => (
-			<article class="border-t border-ink/10 py-7">
-				<p class="!mt-0 text-sm text-ink/60">
-					<time datetime={p.data.date.toISOString()}>{day(p.data.date)}</time>
-					{p.data.draft && <span class="soon">Draft</span>}
-				</p>
-				<h2 class="!mt-2 !text-2xl"><a href={`/blog/${p.id}`} class="!no-underline hover:!underline">{p.data.title}</a></h2>
-				<p class="!mt-2">{p.data.description}</p>
-			</article>
-		))
-	}
+	{!list.length && <p class="b">Nothing here yet.</p>}
+	{list.map((p) => (
+		<article>
+			<p class="s quiet">
+				<time datetime={p.data.date.toISOString()}>{day(p.data.date)}</time>
+				{p.data.draft && <span class="tag">Draft</span>}
+			</p>
+			<div>
+				<h2><a href={`/blog/${p.id}`}>{p.data.title}</a></h2>
+				<p class="b quiet">{p.data.description}</p>
+			</div>
+		</article>
+	))}
 </Page>
+
+<style>
+	article {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+		gap: 0.75rem 1.5rem;
+		padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2rem, 4vw, 3.5rem);
+		border-top: 1px solid var(--void);
+	}
+	article > .s {
+		padding-top: 0.6rem;
+	}
+	.tag {
+		margin-left: 0.5rem;
+		vertical-align: baseline;
+	}
+	h2 {
+		max-width: 17em;
+		font-size: clamp(1.875rem, 3.9vw, 3.75rem);
+		line-height: 1.04;
+		letter-spacing: -0.05em;
+	}
+	h2 a {
+		text-decoration: none;
+	}
+	/* The whole row opens the post. */
+	h2 a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	article:hover h2 {
+		color: var(--indigo);
+	}
+	.b {
+		max-width: 34em;
+		margin-top: 1rem;
+	}
+	@media (max-width: 900px) {
+		article {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

@@ -1,6 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
-import ProviderList from '../components/ProviderList.astro';
+import Part from '../components/studio/Part.astro';
+import Providers from '../components/studio/Providers.astro';
 import { product, website, updated } from '../content/providers';
 import { site } from '../site';
 ---
@@ -11,31 +12,35 @@ import { site } from '../site';
 	intro="The companies Dialogh relies on, what each one does, what data it handles and where."
 	description="The sub-processors behind Dialogh: hosting, candidate workspaces, voice calls, email and monitoring, with the data each one handles and where."
 >
-	<p><strong>Last changed:</strong> {updated}</p>
+	<p slot="meta" class="s meta"><strong>Last changed:</strong> {updated}</p>
 
-	<h2>When a company uses Dialogh</h2>
-	<p>These handle data from hiring teams and candidates.</p>
-	<ProviderList items={product} />
+	<Part title="When a company uses Dialogh" wide>
+		<p>These handle data from hiring teams and candidates.</p>
+		<Providers items={product} label="Companies that handle trial data" />
+	</Part>
 
-	<h2>AI providers your company chooses</h2>
-	<p>
-		During a trial, a candidate's requests to the AI, with any code sent along, go to the AI provider the hiring company
-		connected with its own key, such as Anthropic, OpenAI or OpenRouter. That provider works under the company's agreement
-		with them, not ours, so it isn't on our list. The same is true when a company uses AI to write a task.
-	</p>
-	<p>
-		In trials with internet access, a candidate can also reach other sites and services themselves. Those aren't our
-		sub-processors either.
-	</p>
+	<Part title="AI providers your company chooses">
+		<p>
+			During a trial, a candidate’s requests to the AI, with any code sent along, go to the AI provider the hiring company
+			connected with its own key, such as Anthropic, OpenAI or OpenRouter. That provider works under the company’s agreement
+			with them, not ours, so it isn’t on our list. The same is true when a company uses AI to write a task.
+		</p>
+		<p>
+			In trials with internet access, a candidate can also reach other sites and services themselves. Those aren’t our
+			sub-processors either.
+		</p>
+	</Part>
 
-	<h2>When you visit this website or write to us</h2>
-	<p>These don't handle trial data.</p>
-	<ProviderList items={website} />
+	<Part title="When you visit this website or write to us" wide>
+		<p>These don’t handle trial data.</p>
+		<Providers items={website} label="Companies behind this website" />
+	</Part>
 
-	<h2>When this list changes</h2>
-	<p>
-		We update this page and email the companies using Dialogh. For questions, or to ask for a data processing agreement,
-		write to <a href={`mailto:${site.email}`}>{site.email}</a>. More on how we handle data is on our
-		<a href="/security">security page</a> and in our <a href="/privacy">privacy policy</a>.
-	</p>
+	<Part title="When this list changes">
+		<p>
+			We update this page and email the companies using Dialogh. For questions, or to ask for a data processing agreement,
+			write to <a href={`mailto:${site.email}`}>{site.email}</a>. More on how we handle data is on our
+			<a href="/security">security page</a> and in our <a href="/privacy">privacy policy</a>.
+		</p>
+	</Part>
 </Page>

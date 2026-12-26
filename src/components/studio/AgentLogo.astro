@@ -1,0 +1,24 @@
+---
+// Coding agents' own logos. All but Pi's are from lobehub icons (MIT); Pi's
+// is its own mark, given to us. The marks belong to their owners.
+import claude from '../../assets/studio/agents/claude-code.svg?raw';
+import codex from '../../assets/studio/agents/codex.svg?raw';
+import opencode from '../../assets/studio/agents/opencode.svg?raw';
+import pi from '../../assets/studio/agents/pi.svg?raw';
+import hermes from '../../assets/studio/agents/hermes.svg?raw';
+import openclaw from '../../assets/studio/agents/openclaw.svg?raw';
+interface Props {
+	name: 'Claude Code' | 'Codex' | 'OpenCode' | 'Pi' | 'Hermes' | 'OpenClaw';
+}
+const { name } = Astro.props;
+const all = { 'Claude Code': claude, Codex: codex, OpenCode: opencode, Pi: pi, Hermes: hermes, OpenClaw: openclaw };
+// Logos carry gradient ids; make them unique, or a hidden copy blanks the rest.
+const uid = Math.random().toString(36).slice(2, 8);
+const raw = all[name]
+	.replace(/<title>.*?<\/title>/, '')
+	.replace(/ (width|height)="1em"/g, ' $1="100%"')
+	.replace(/id="([^"]+)"/g, `id="$1-${uid}"`)
+	.replace(/url\(#([^)]+)\)/g, `url(#$1-${uid})`);
+---
+
+<Fragment set:html={raw} />

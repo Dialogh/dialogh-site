@@ -1,0 +1,330 @@
+---
+// The opening. Close: one exchange you can read. Far: the whole trial, beside
+// one with the same result. With scripts and motion the camera pulls back as
+// you scroll; without, the two views are simply one after the other.
+import Top from './Top.astro';
+import Strip from './Strip.astro';
+import { asked, pasted } from './strip';
+---
+
+<div class="stage" data-stage>
+	<div class="sheet card">
+		<Top />
+
+		<section class="near" aria-labelledby="h1">
+			<div class="pitch">
+				<h1 id="h1" class="l">See how engineers work with AI before you hire&nbsp;them.</h1>
+				<p class="m">Real work, with a real coding agent. You see what they ask, question and check.</p>
+				<div class="go">
+					<a href="#pilot" class="btn">Request a pilot</a>
+					<p class="s quiet">Free for the first five&nbsp;teams</p>
+				</div>
+			</div>
+			<div class="window" data-window>
+				<div class="live" data-live role="img" aria-label="A drawn conversation. A candidate asks the AI what breaks if two people book the last slot at once, then asks for a test before the fix.">
+					<div aria-hidden="true"><Strip turns={asked} names /></div>
+				</div>
+			</div>
+		</section>
+
+		<section class="far" data-far aria-labelledby="far-h">
+			<div class="words" data-words>
+				<h2 id="far-h" class="l">Both pass. Only one was a&nbsp;conversation.</h2>
+				<ul class="key b">
+					<li><i class="k-person"></i>The candidate asks</li>
+					<li><i class="k-ai"></i>The AI writes</li>
+					<li><i class="k-hand"></i>Written by hand</li>
+					<li><i class="k-check"></i>Tested</li>
+				</ul>
+			</div>
+			<div class="pair" role="img" aria-label="Two trials drawn as long strips. The first goes back and forth many times and ends with all tests passing. The second is one short request and one long block of AI code, and ends with all tests passing too.">
+				<div class="mini" data-mini aria-hidden="true"><Strip turns={asked} names /></div>
+				<div class="mini" data-second aria-hidden="true"><Strip turns={pasted} /></div>
+			</div>
+			<p class="s quiet note" data-words>Drawn for illustration.</p>
+		</section>
+	</div>
+</div>
+
+<style>
+	.stage {
+		--strip-w: clamp(420px, 36vw, 540px);
+		padding-top: var(--frame);
+	}
+	.card {
+		position: relative;
+		overflow: clip;
+	}
+	.near {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) var(--strip-w);
+		gap: clamp(2rem, 6vw, 7rem);
+		height: calc(100svh - 2 * var(--frame));
+		min-height: 38rem;
+		max-height: 68rem;
+		padding-inline: calc(var(--pad) - var(--frame));
+	}
+	.pitch {
+		align-self: end;
+		padding-bottom: clamp(2rem, 6vh, 4.5rem);
+	}
+	.pitch .m {
+		max-width: 23em;
+		margin-top: 1.5rem;
+	}
+	.go {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.25rem;
+		margin-top: 2.25rem;
+	}
+	.window {
+		height: 100%;
+		min-height: 0;
+		padding-top: clamp(1.75rem, 5vh, 3.5rem);
+		overflow: hidden;
+	}
+	.moving .window {
+		overflow: visible;
+	}
+	.live {
+		width: var(--strip-w);
+		transform-origin: 0 0;
+	}
+	.far {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: end;
+		column-gap: clamp(2rem, 8vw, 9rem);
+		padding: 6rem calc(var(--pad) - var(--frame)) clamp(2rem, 6vh, 4rem);
+	}
+	.words {
+		padding-bottom: 0;
+	}
+	.key {
+		display: grid;
+		gap: 0.5rem;
+		margin-top: 2.25rem;
+	}
+	.key li {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+	.key i {
+		flex: none;
+		width: 2.75rem;
+		height: 0.625rem;
+		border-radius: 99px;
+	}
+	.k-person {
+		height: 1.25rem !important;
+		background: var(--indigo);
+	}
+	.k-ai {
+		background: var(--orchid);
+	}
+	.k-hand {
+		background: var(--void);
+	}
+	.k-check {
+		width: 1.25rem !important;
+		height: 1.25rem !important;
+		margin-inline: 0.75rem;
+		border: 4px solid var(--void);
+	}
+	.pair {
+		display: flex;
+		align-items: flex-end;
+		gap: clamp(2rem, 6vw, 6.5rem);
+	}
+	.mini {
+		zoom: var(--z, 0.26);
+	}
+	.note {
+		grid-column: 1 / -1;
+		margin-top: 2rem;
+	}
+
+	/* The camera. Set by the script only when motion is welcome. */
+	.moving {
+		height: 300vh;
+	}
+	.moving .card {
+		position: sticky;
+		top: var(--frame);
+		height: calc(100svh - 2 * var(--frame));
+	}
+	.moving .near,
+	.moving .far {
+		position: absolute;
+		inset: 0;
+		height: auto;
+		min-height: 0;
+		max-height: none;
+	}
+	.moving .far {
+		align-content: end;
+		pointer-events: none;
+	}
+	.moving .note {
+		grid-column: auto;
+		position: absolute;
+		right: calc(var(--pad) - var(--frame));
+		top: 2.25rem;
+		margin: 0;
+	}
+	.moving [data-mini] {
+		visibility: hidden;
+	}
+	.moving .live {
+		will-change: transform;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.js) .live :global(.turn) {
+			animation: say 520ms var(--out) both;
+			animation-delay: calc(200ms + min(var(--i), 6) * 330ms);
+			transform-origin: 0 100%;
+		}
+		:global(.js) .live :global(.turn.person) {
+			transform-origin: 100% 100%;
+		}
+	}
+	@keyframes say {
+		from {
+			opacity: 0;
+			transform: translateY(14px) scale(0.94);
+		}
+	}
+
+	@media (max-width: 900px) {
+		.stage {
+			--strip-w: min(560px, calc(100vw - 2 * var(--pad)));
+		}
+		.near {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto minmax(0, 1fr);
+			gap: 2.25rem;
+			padding-top: 5.5rem;
+		}
+		.pitch {
+			padding: 0;
+		}
+		.window {
+			padding: 0;
+			display: grid;
+			justify-content: end;
+		}
+		.live :global(.strip),
+		.mini :global(.strip) {
+			font-size: 1.25rem;
+		}
+		.pitch .m {
+			margin-top: 1rem;
+			font-size: 1.1875rem;
+			line-height: 1.35;
+			letter-spacing: -0.015em;
+		}
+		.go {
+			margin-top: 1.5rem;
+		}
+		.far {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: 1.25rem;
+			padding-block: 5.25rem 1.25rem;
+		}
+		.key {
+			grid-template-columns: auto auto;
+			justify-content: start;
+			gap: 0.4rem 1.5rem;
+			margin-top: 1.25rem;
+			font-size: 0.9375rem;
+		}
+		.key i {
+			width: 1.75rem;
+		}
+		.k-check {
+			width: 1rem !important;
+			height: 1rem !important;
+			margin-inline: 0.375rem;
+		}
+		.key li {
+			gap: 0.6rem;
+		}
+		.pair {
+			justify-content: center;
+			gap: 3rem;
+		}
+		.note {
+			margin: 0;
+		}
+		.moving .note {
+			position: static;
+		}
+	}
+</style>
+
+<script>
+	const stage = document.querySelector<HTMLElement>('[data-stage]')!;
+	const q = (s: string) => stage.querySelector<HTMLElement>(s)!;
+	const card = q('.card'), pitch = q('.pitch'), live = q('[data-live]'), far = q('[data-far]');
+	const mini = q('[data-mini]'), second = q('[data-second]');
+	const words = [...stage.querySelectorAll<HTMLElement>('[data-words]')];
+	const clamp = (n: number) => Math.min(1, Math.max(0, n));
+	const span = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
+	const smooth = (t: number) => t * t * (3 - 2 * t);
+
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		stage.classList.add('moving');
+		let from = { x: 0, y: 0 }, to = { x: 0, y: 0, s: 0.2 }, busy = false;
+
+		const measure = () => {
+			live.style.transform = 'none';
+			const box = card.getBoundingClientRect();
+			// The far strip fills the height the layout leaves it.
+			const text = words[0].getBoundingClientRect().height;
+			const room = innerWidth > 900 ? box.height - 150 : box.height - text - 185;
+			stage.style.setProperty('--z', String(Math.min(0.4, Math.max(0.09, room / live.offsetHeight))));
+			const a = live.getBoundingClientRect(), b = mini.getBoundingClientRect();
+			from = { x: a.left - box.left, y: a.top - box.top };
+			to = { x: b.left - box.left, y: b.top - box.top, s: b.width / a.width };
+			draw();
+		};
+		const draw = () => {
+			busy = false;
+			const r = stage.getBoundingClientRect();
+			const p = clamp(-r.top / (r.height - innerHeight));
+			// A steady zoom multiplies; the position follows so it reads as one move.
+			const s = Math.pow(to.s, smooth(span(p, 0.06, 0.72)));
+			const k = (1 - s) / (1 - to.s);
+			live.style.transform = `translate(${(to.x - from.x) * k}px, ${(to.y - from.y) * k}px) scale(${s})`;
+			const out = 1 - span(p, 0.04, 0.24);
+			pitch.style.opacity = String(out);
+			pitch.style.visibility = out ? 'visible' : 'hidden';
+			pitch.style.transform = `translateX(${(out - 1) * 60}px)`;
+			const back = span(p, 0.38, 0.58);
+			for (const w of words) w.style.opacity = String(back);
+			far.style.visibility = back ? 'visible' : 'hidden';
+			second.style.clipPath = `inset(0 0 ${100 - 100 * span(p, 0.66, 0.86)}% 0)`;
+		};
+		const ask = () => {
+			if (!busy) {
+				busy = true;
+				requestAnimationFrame(draw);
+			}
+		};
+		addEventListener('scroll', ask, { passive: true });
+		let w = innerWidth, h = innerHeight;
+		addEventListener('resize', () => {
+			// A phone's address bar changes the height a little; that is not a new layout.
+			if (innerWidth === w && Math.abs(innerHeight - h) < 120) return;
+			w = innerWidth;
+			h = innerHeight;
+			measure();
+		});
+		document.fonts.ready.then(measure);
+		measure();
+	}
+</script>

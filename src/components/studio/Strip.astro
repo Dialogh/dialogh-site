@@ -1,0 +1,94 @@
+---
+// One conversation, drawn. Bubble: a person asks. Orchid lines: the AI writes.
+// Black lines: written by hand. Ring: something was checked.
+import { lines, type Turn } from './strip';
+interface Props {
+	turns: Turn[];
+	names?: boolean;
+}
+const { turns, names = false } = Astro.props;
+---
+
+<div class="strip">
+	{
+		turns.map((t, i) => (
+			<div class:list={['turn', t.by]} style={`--i:${i}`}>
+				{names && i === 0 && <span class="who">Candidate</span>}
+				{names && i === 1 && <span class="who">AI</span>}
+				{t.by === 'check' ? (
+					<p>
+						<svg viewBox="0 0 28 28" width="28" height="28">
+							<circle cx="14" cy="14" r="11.5" fill="none" stroke="currentColor" stroke-width="4" />
+							{t.pass && <circle cx="14" cy="14" r="5" fill="currentColor" />}
+						</svg>
+						{t.say}
+					</p>
+				) : 'say' in t ? (
+					<p>{t.say}</p>
+				) : (
+					<div class="code">
+						{lines(t.code, t.seed, 'solid' in t && t.solid).map((l) => (
+							<i class:list={[l.gap && 'gap']} style={`margin-left:${l.indent}%;width:${l.width}%`} />
+						))}
+					</div>
+				)}
+			</div>
+		))
+	}
+</div>
+
+<style>
+	.strip {
+		width: var(--strip-w, 500px);
+		font-size: 1.5rem;
+		line-height: 1.25;
+		letter-spacing: -0.02em;
+		color: var(--void);
+	}
+	.turn {
+		margin-top: 2.25rem;
+	}
+	.turn:first-child {
+		margin-top: 0;
+	}
+	.who {
+		display: block;
+		margin-bottom: 0.5rem;
+		font-size: 0.9375rem;
+		letter-spacing: 0;
+		opacity: 0.62;
+	}
+	.person {
+		display: grid;
+		justify-items: end;
+	}
+	.person p {
+		max-width: 84%;
+		padding: 0.75em 1.05em 0.8em;
+		border-radius: 1.6em;
+		background: var(--indigo);
+		color: var(--paper);
+	}
+	.ai p {
+		max-width: 84%;
+	}
+	.code i {
+		display: block;
+		height: 0.75rem;
+		margin-top: 0.5rem;
+		border-radius: 99px;
+		background: var(--orchid);
+	}
+	.code i.gap {
+		margin-top: 1.5rem;
+	}
+	.hand .code i {
+		background: currentColor;
+	}
+	.check p {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		font-weight: 500;
+	}
+</style>

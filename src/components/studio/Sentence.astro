@@ -1,0 +1,124 @@
+---
+// Setting up a trial is one sentence. Change the words; icons and ruler follow.
+import Pick from './Pick.astro';
+import AgentLogo from './AgentLogo.astro';
+const task = [{ text: 'something new to build' }, { text: 'a codebase to fix' }, { text: 'work in your own code' }];
+const time = [
+	{ text: '30 minutes', value: 30 },
+	{ text: '60 minutes', value: 60 },
+	{ text: '90 minutes', value: 90 },
+	{ text: '2 hours', value: 120 },
+	{ text: '3 hours', value: 180 },
+];
+const agent = ['Claude Code', 'Codex', 'OpenCode', 'Pi', 'Hermes', 'OpenClaw'].map((text) => ({ text }));
+const money = [{ text: '$5' }, { text: '$10' }, { text: '$20' }];
+// A clock showing the trial's length: 90 minutes reads half past one.
+const hand = (turn: number, len: number) => `M12 12L${(12 + len * Math.sin(turn * 2 * Math.PI)).toFixed(2)} ${(12 - len * Math.cos(turn * 2 * Math.PI)).toFixed(2)}`;
+const hands = (m: number) => hand(m / 720, 4) + hand((m % 60) / 60, 6.2);
+---
+
+<section class="make dark" aria-labelledby="make-h">
+	<h2 id="make-h" class="b quiet">Setting up a trial is one sentence. Change the words.</h2>
+	<div class="line" data-line>
+		Give them
+		<Pick label="Task" kind="task" options={task}>
+			<svg slot="i0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7zM3.5 7 12 11.7 20.5 7M12 11.7v9.8" /></svg>
+			<svg slot="i1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>
+			<svg slot="i2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M13.8 4.500l-3.600 15" /></svg>
+		</Pick>,
+		<Pick label="Time" kind="time" options={time} start={2}>
+			<svg slot="i0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d={hands(30)} /></svg>
+			<svg slot="i1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d={hands(60)} /></svg>
+			<svg slot="i2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d={hands(90)} /></svg>
+			<svg slot="i3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d={hands(120)} /></svg>
+			<svg slot="i4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d={hands(180)} /></svg>
+		</Pick>,
+		<Pick label="Coding agent" kind="agent" options={agent}>
+			<Fragment slot="i0"><AgentLogo name="Claude Code" /></Fragment>
+			<Fragment slot="i1"><AgentLogo name="Codex" /></Fragment>
+			<Fragment slot="i2"><AgentLogo name="OpenCode" /></Fragment>
+			<Fragment slot="i3"><AgentLogo name="Pi" /></Fragment>
+			<Fragment slot="i4"><AgentLogo name="Hermes" /></Fragment>
+			<Fragment slot="i5"><AgentLogo name="OpenClaw" /></Fragment>
+		</Pick>
+		and
+		<Pick label="AI budget" kind="money" options={money} start={1}>
+			<svg slot="i0" viewBox="0 0 24 24" fill="#ffa7e1" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="14" rx="9" ry="4" /></svg>
+			<svg slot="i1" viewBox="0 0 24 24" fill="#ffa7e1" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="16" rx="9" ry="4" /><ellipse cx="12" cy="11" rx="9" ry="4" /></svg>
+			<svg slot="i2" viewBox="0 0 24 24" fill="#ffa7e1" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="18" rx="9" ry="4" /><ellipse cx="12" cy="13" rx="9" ry="4" /><ellipse cx="12" cy="8" rx="9" ry="4" /></svg>
+		</Pick>
+		of&nbsp;AI.
+	</div>
+	<div class="ruler" aria-hidden="true" data-ruler style="--t:0.5"><i></i></div>
+	<p class="ends s quiet" aria-hidden="true"><span>Start</span><span>3 hours</span></p>
+	<ul class="facts b">
+		<li>Upload a task, or have one drafted from the job description.</li>
+		<li>The AI runs on your own account, with no markup.</li>
+		<li>Candidates open a link. Nothing to install.</li>
+	</ul>
+</section>
+
+<style>
+	.make {
+		padding: clamp(6rem, 12vw, 11rem) var(--pad);
+	}
+	.line {
+		margin-top: clamp(1.5rem, 3vw, 3rem);
+		font-size: clamp(1.75rem, 5.5vw, 6rem);
+		line-height: 1.42;
+		letter-spacing: -0.055em;
+		text-wrap: wrap;
+	}
+	/* Three hours, a tick every five minutes. */
+	.ruler {
+		position: relative;
+		height: 2.5rem;
+		margin-top: clamp(2.5rem, 5vw, 5rem);
+	}
+	.ruler::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: repeating-linear-gradient(90deg, var(--paper) 0 1px, transparent 1px calc((100% - 1px) / 36));
+	}
+	.ruler i {
+		position: absolute;
+		inset: 0;
+		background: var(--indigo);
+		transform: scaleX(var(--t));
+		transform-origin: 0 50%;
+		transition: transform 500ms var(--out);
+	}
+	.ends {
+		display: flex;
+		justify-content: space-between;
+		margin-top: 0.6rem;
+	}
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
+		margin-top: 2rem;
+	}
+	@media (max-width: 900px) {
+		.facts {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.ruler {
+			height: 1.75rem;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.ruler i {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	const ruler = document.querySelector<HTMLElement>('[data-ruler]')!;
+	document.addEventListener('pick', (e) => {
+		const { kind, value } = (e as CustomEvent).detail;
+		if (kind === 'time') ruler.style.setProperty('--t', String(Number(value) / 180));
+	});
+</script>

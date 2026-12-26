@@ -12,9 +12,10 @@ bun run build
 
 ## Where things are
 - `src/site.ts`: name, emails, social links, founder details (the About section stays hidden until `founder.name` is set).
-- `src/content/home.ts`: home page lists (steps, reviewer points, candidate points, timeline, FAQ). Only claim what the product does today.
-- `src/components/`: Hero, Header, Footer, PilotForm, DemoVideo, Carousel, cards.
-- `src/layouts/Page.astro`: shared layout for text pages (About, Candidates, Security, Privacy).
+- `src/pages/index.astro` + `src/components/studio/`: the home page. The one before it is kept at `/archive/landing` (not linked, hidden from search).
+- `src/content/home.ts`: the archived home page's lists (steps, reviewer points, candidate points, timeline, FAQ). Only claim what the product does today.
+- `src/components/studio/`: the design every page uses (`studio.css`, Top, Bar, Part, Foot, forms). `src/components/` root: parts of the archived home page and the community pages.
+- `src/layouts/Studio.astro`: the frame around every page. `Page.astro`: inner pages on top of it (title, then `Part` sections). `Layout.astro` is only for the archive.
 
 ## Forms
 The pilot and waitlist forms post to `/api/pilot` and `/api/waitlist`. `src/lib/leads.ts` checks them and posts to our private Discord channel, or emails us through Resend if Discord fails. Fields and limits are in `src/content/forms.ts`.

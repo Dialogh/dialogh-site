@@ -12,7 +12,7 @@ export const site = {
 };
 
 export const nav = [
-	{ href: '/#how', label: 'Product' },
+	{ href: '/#see', label: 'Product' },
 	{ href: '/candidates', label: 'Candidates' },
 	{ href: '/security', label: 'Security' },
 	{ href: '/about', label: 'About' },

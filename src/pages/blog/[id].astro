@@ -22,16 +22,26 @@ const jsonLd = {
 };
 ---
 
-<Page title={`${title} · Dialogh`} heading={title} intro={description} description={description} noindex={draft} jsonLd={jsonLd}>
-	<p class="text-sm text-ink/60">
+<Page reading title={`${title} · Dialogh`} heading={title} intro={description} description={description} noindex={draft} jsonLd={jsonLd}>
+	<p slot="meta" class="s quiet meta">
 		{author && <>{author} · </>}<time datetime={date.toISOString()}>{day(date)}</time>
 		{updated && <> · updated {day(updated)}</>}
-		{draft && <span class="soon">Draft</span>}
+		{draft && <span class="tag">Draft</span>}
 	</p>
 	<Content />
-	<hr class="mt-16 border-ink/10" />
-	<p>
-		Something wrong here? Write to <a href={`mailto:${site.email}`}>{site.email}</a> and we'll correct it. Or read
+	<p class="end">
+		Something wrong here? Write to <a href={`mailto:${site.email}`}>{site.email}</a> and we’ll correct it. Or read
 		<a href="/blog">more posts</a>.
 	</p>
 </Page>
+
+<style>
+	.meta {
+		margin-top: 1.5rem;
+	}
+	.end {
+		margin-top: 4rem !important;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--void);
+	}
+</style>

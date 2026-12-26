@@ -26,7 +26,7 @@ export default defineConfig({
     '/events/ai-hour-2': '/community/events/ai-hour-2'
   },
 
-  integrations: [sitemap({ filter: (page) => !/\/(thanks|404|blog)\/?$/.test(page) })],
+  integrations: [sitemap({ filter: (page) => !/\/(thanks|404|blog|preview|archive\/landing)\/?$/.test(page) })],
   // Pages are static; only the forms in /api run as Vercel
   // functions. Images are resized at build time into /_astro.
   adapter: vercel()

@@ -1,12 +1,14 @@
 ---
-// /api/pilot sends people here after a form is sent without JavaScript.
+// The forms send people here when they're sent without JavaScript.
 import Page from '../layouts/Page.astro';
 import { site } from '../site';
 ---
 
-<Page title="Thanks · Dialogh" heading="Thanks, we have it." noindex intro="We read every message ourselves and will reply by email.">
-	<p>
-		In the meantime, you can read <a href="/candidates">what candidates see</a> or
-		<a href="/security">how we handle data</a>. Anything urgent: <a href={`mailto:${site.email}`}>{site.email}</a>.
-	</p>
+<Page title="Thanks · Dialogh" ask="Did it go through?" heading="It did." noindex intro="We read every message ourselves and will reply by email.">
+	<div class="prose">
+		<p>
+			In the meantime, you can read <a href="/candidates">what candidates see</a> or
+			<a href="/security">how we handle data</a>. Anything urgent: <a href={`mailto:${site.email}`}>{site.email}</a>.
+		</p>
+	</div>
 </Page>

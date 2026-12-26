@@ -1,0 +1,61 @@
+---
+// A section of an inner page: its title on the left, what it says on the
+// right. With `ask`, the title is a question somebody asks us, in a bubble.
+import Ask from './Ask.astro';
+interface Props {
+	title: string;
+	id?: string;
+	ask?: boolean;
+	/** Title above, content the full width of the page. */
+	wide?: boolean;
+}
+const { title, id, ask = false, wide = false } = Astro.props;
+---
+
+<section class:list={['part', ask ? 'asks' : wide ? 'wide' : 'two']} id={id}>
+	{ask ? <Ask as="h2">{title}</Ask> : <h2 class="part-h">{title}<slot name="tag" /></h2>}
+	<div class="prose"><slot /></div>
+	<slot name="below" />
+</section>
+
+<style>
+	.part + :global(.part) {
+		margin-top: clamp(4rem, 8vw, 7.5rem);
+	}
+	.part-h {
+		font-size: clamp(1.75rem, 3vw, 2.875rem);
+		line-height: 1.08;
+		letter-spacing: -0.045em;
+	}
+	.two {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: 1.5rem clamp(2rem, 6vw, 7rem);
+		padding-top: 1.5rem;
+		border-top: 1px solid currentColor;
+	}
+	.two > .part-h {
+		position: sticky;
+		top: 2rem;
+		align-self: start;
+		max-width: 11em;
+	}
+	.two > .prose {
+		padding-top: 0.45rem;
+	}
+	.wide > .prose {
+		margin-top: 1.5rem;
+	}
+	.asks > .prose {
+		max-width: 44rem;
+		margin-top: 1.5rem;
+	}
+	@media (max-width: 900px) {
+		.two {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.two > .part-h {
+			position: static;
+		}
+	}
+</style>

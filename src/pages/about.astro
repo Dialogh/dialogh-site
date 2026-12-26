@@ -1,82 +1,88 @@
 ---
 import Page from '../layouts/Page.astro';
-import portal from '../assets/art/portal.png';
-import Carousel from '../components/Carousel.astro';
-import NumberCard from '../components/NumberCard.astro';
+import Part from '../components/studio/Part.astro';
 import { site, founder } from '../site';
 
 const beliefs = [
 	{ title: 'AI describes. People decide.', body: 'Dialogh records the work and points to evidence. It never scores or ranks a candidate, and it never rejects anyone.' },
-	{ title: 'Candidates see what reviewers see.', body: 'The rules, the rubric and what is recorded come before the clock starts. The evidence and the feedback come after.' },
+	{ title: 'Candidates see what reviewers see.', body: 'The rules, the scoring guide and what is recorded come before the clock starts. The evidence and the feedback come after.' },
 	{ title: 'Evidence over verdicts.', body: 'Every flag links to the moment it’s about. If you can’t check it, we don’t show it as fact.' },
 	{ title: 'Your keys, your models.', body: 'Model calls run on your own API keys, at cost, with a hard budget per candidate.' },
 ];
 ---
 
 <Page
-	art={portal}
-	artFocus="center 45%"
+	tone="void"
 	title="About Dialogh"
 	heading="Hiring should look like the work."
-	intro="Coding agents changed how engineers work in about a year. Most hiring tests haven’t caught up. We’re building the trial that has."
+	intro="Coding agents changed how engineers work in about a year. Most hiring tests haven’t caught up."
 	description="Why we're building a coding trial where AI is allowed, the work is visible, and people make the decision."
 >
-	<h2>Why we exist</h2>
-	<p>
-		Engineers now write a lot of their code with agents like Claude Code and Codex. Hiring tests mostly do one of two
-		things: ban the tools, which tests a way of working nobody uses anymore, or allow them and grade only the result,
-		which can't tell careful work from lucky pasting.
-	</p>
-	<p>
-		We think there's a better way: let candidates use the tools, record how they use them, and show the evidence to both
-		sides. A reviewer should be able to check every claim. A candidate should know the rules before starting and see
-		what was seen afterwards.
-	</p>
+	<Part title="Why we exist">
+		<p class="lead">Most hiring tests ban the tools engineers now use, or allow them and grade only the result.</p>
+		<p>
+			The first tests a way of working that’s disappearing. The second can’t tell careful work from lucky pasting. We think
+			there’s a better way: let candidates use the tools, record how they use them, and show the evidence to both sides.
+		</p>
+	</Part>
 
-	<p>
-		Dialogh began in January 2025 as a <a href="/community">community</a> of developers, designers and other curious
-		people. It's still here, and it's separate from the hiring product.
-	</p>
+	<Part wide title="What we believe">
+		<ol class="beliefs">
+			{beliefs.map((b) => (
+				<li>
+					<h3 class="l">{b.title}</h3>
+					<p>{b.body}</p>
+				</li>
+			))}
+		</ol>
+	</Part>
 
-	<h2>What we believe</h2>
-	<div class="mt-8">
-		<Carousel label="What we believe">
-			{
-				beliefs.map((b, i) => (
-					<NumberCard n={i + 1} title={b.title}>
-						{b.body}
-					</NumberCard>
-				))
-			}
-		</Carousel>
-	</div>
+	<Part title="Where we are">
+		<p class="lead">Early. The product works end to end, from the job description to the decision.</p>
+		<p>We’re looking for the first teams to use it on a real hiring round. What we learn with them decides what we build next.</p>
+		<p>
+			Dialogh began in January 2025 as a <a href="/community">community</a> of developers, designers and other curious
+			people. It’s still here, and it’s separate from the hiring product.
+		</p>
+	</Part>
 
-	<h2>Where we are</h2>
-	<p>
-		Dialogh is an early company. The product works end to end, from the job description to the decision. We're now
-		looking for the first teams to use it on a real hiring round. What we learn with them decides what we build next.
-	</p>
+	{founder.name && (
+		<Part title="Who’s building it">
+			{founder.photo && <img src={founder.photo} alt={founder.name} width="160" height="160" class="face" />}
+			<p class="lead">{founder.name}, {founder.role}</p>
+			<p>{founder.bio}</p>
+		</Part>
+	)}
 
-	{
-		founder.name && (
-			<>
-				<h2>Who’s building it</h2>
-				<div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start">
-					{founder.photo && <img src={founder.photo} alt={founder.name} width="120" height="120" class="size-28 rounded-2xl object-cover" />}
-					<div>
-						<p class="!mt-0 text-lg text-ink">
-							{founder.name} <span class="text-ink/60">· {founder.role}</span>
-						</p>
-						<p>{founder.bio}</p>
-					</div>
-				</div>
-			</>
-		)
-	}
-
-	<h2>Talk to us</h2>
-	<p>
-		If you hire engineers and want to try this on a real role, <a href="/#pilot">request a pilot</a>. For anything else,
-		write to <a href={`mailto:${site.email}`}>{site.email}</a>.
-	</p>
+	<Part title="Talk to us">
+		<p class="lead">Hiring engineers? Try it on a real role.</p>
+		<p><a href="/#pilot" class="btn">Request a pilot</a></p>
+		<p>For anything else, write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+	</Part>
 </Page>
+
+<style>
+	.beliefs li {
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		gap: 1rem clamp(2rem, 6vw, 7rem);
+		align-items: end;
+		padding: clamp(1.75rem, 3.5vw, 3.25rem) 0;
+		border-color: var(--void);
+	}
+	.beliefs p {
+		max-width: 27em;
+		padding-bottom: 0.4em;
+	}
+	.btn {
+		margin-top: 0.5rem;
+	}
+	.face {
+		border-radius: 99px;
+	}
+	@media (max-width: 900px) {
+		.beliefs li {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

@@ -2,6 +2,7 @@
 // TODO(user): have a lawyer review this before launch, and add the legal
 // entity name and address once the company is registered.
 import Page from '../layouts/Page.astro';
+import Part from '../components/studio/Part.astro';
 import { site } from '../site';
 ---
 
@@ -11,84 +12,93 @@ import { site } from '../site';
 	intro="What we collect, why, who we share it with, and what you can ask us to do with it."
 	description="How Dialogh handles personal data from website visitors, hiring companies and candidates."
 >
-	<p><strong>Last updated:</strong> 26 December 2026</p>
+	<p slot="meta" class="s meta"><strong>Last updated:</strong> 26 December 2026</p>
 
-	<h2>Who we are</h2>
-	<p>
-		Dialogh makes software for hiring engineers through coding trials. You can reach us about anything in this policy at
-		<a href={`mailto:${site.email}`}>{site.email}</a>.
-	</p>
+	<Part title="Who we are">
+		<p>
+			Dialogh makes software for hiring engineers through coding trials. You can reach us about anything in this policy at
+			<a href={`mailto:${site.email}`}>{site.email}</a>.
+		</p>
+	</Part>
 
-	<h2>If you visit this website</h2>
-	<ul>
-		<li>We don't use cookies, ads or tracking scripts on this site.</li>
-		<li>Our host, Vercel, keeps standard server logs (such as IP address and browser) to run and protect the site.</li>
-		<li>
-			If you ask for a pilot, we get what you typed: your name, work email, company and your answers. We use it only to
-			reply and to talk with you about a pilot.
-		</li>
-		<li>
-			If you join the waitlist, we get your email, the role you hire for and anything you add. We use it to decide what to
-			build, and to email you when there's something for you to try. Write to us and we'll take you off.
-		</li>
-		<li>
-			Both reach us in a private channel on Discord that only our team can see, or by email through Resend if Discord can't
-			be reached. We delete them within 12 months if we don't end up working together.
-		</li>
-	</ul>
+	<Part title="If you visit this website">
+		<ul>
+			<li>We don’t use cookies, ads or tracking scripts on this site.</li>
+			<li>Our host, Vercel, keeps standard server logs (such as IP address and browser) to run and protect the site.</li>
+			<li>
+				If you ask for a pilot, we get what you typed: your name, work email, company and your answers. We use it only to
+				reply and to talk with you about a pilot.
+			</li>
+			<li>
+				If you join the waitlist, we get your email, the role you hire for and anything you add. We use it to decide what to
+				build, and to email you when there’s something for you to try. Write to us and we’ll take you off.
+			</li>
+			<li>
+				Both reach us in a private channel on Discord that only our team can see, or by email through Resend if Discord can’t
+				be reached. We delete them within 12 months if we don’t end up working together.
+			</li>
+		</ul>
+	</Part>
 
-	<h2>If you're part of the community</h2>
-	<p>
-		If you gave us your name or email for <a href="/community">community</a> events or news, we use them only for that.
-		Write to us and we'll remove them. We don't use anything about community members in hiring trials, and we don't pass
-		it to hiring companies. Our WhatsApp group, Instagram and LinkedIn pages also follow those companies' own privacy
-		policies.
-	</p>
+	<Part title="If you’re part of the community">
+		<p>
+			If you gave us your name or email for <a href="/community">community</a> events or news, we use them only for that.
+			Write to us and we’ll remove them. We don’t use anything about community members in hiring trials, and we don’t pass
+			it to hiring companies. Our WhatsApp group, Instagram and LinkedIn pages also follow those companies’ own privacy
+			policies.
+		</p>
+	</Part>
 
-	<h2>If your company uses Dialogh</h2>
-	<p>
-		We keep the account details of the people at your company who use Dialogh (name, email, role in the workspace) and a
-		log of what they do in it, so we can provide the service, keep it secure and support you. Your company's API keys are
-		encrypted and used only to call the models you choose.
-	</p>
-	<p>
-		When your company uses AI to write a task, a few of our administrators can read what was sent to the model and what
-		it answered, for 30 days, to find out why a task came out wrong. This can include the job description you gave. Each
-		time one of us opens it is logged. It never includes a candidate's trial.
-	</p>
+	<Part title="If your company uses Dialogh">
+		<p>
+			We keep the account details of the people at your company who use Dialogh (name, email, role in the workspace) and a
+			log of what they do in it, so we can provide the service, keep it secure and support you. Your company’s API keys are
+			encrypted and used only to call the models you choose.
+		</p>
+		<p>
+			When your company uses AI to write a task, a few of our administrators can read what was sent to the model and what
+			it answered, for 30 days, to find out why a task came out wrong. This can include the job description you gave. Each
+			time one of us opens it is logged. It never includes a candidate’s trial.
+		</p>
+	</Part>
 
-	<h2>If you take a trial as a candidate</h2>
-	<p>
-		The company that invited you decides why and how your trial data is used and how long it's kept. Dialogh processes it
-		for them, under their instructions. That data is your name and email, your answers before the trial, and what is
-		recorded during it, which is listed in full on the <a href="/candidates">candidate page</a>. We never use your trial
-		to score or rank you, and we don't sell it or use it to train AI models.
-	</p>
-	<p>
-		To see, correct, export or delete your data, ask the company that invited you, or write to us and we'll help.
-	</p>
+	<Part title="If you take a trial as a candidate">
+		<p>
+			The company that invited you decides why and how your trial data is used and how long it’s kept. Dialogh processes it
+			for them, under their instructions. That data is your name and email, your answers before the trial, and what is
+			recorded during it, which is listed in full on the <a href="/candidates">candidate page</a>. We never use your trial
+			to score or rank you, and we don’t sell it or use it to train AI models.
+		</p>
+		<p>
+			To see, correct, export or delete your data, ask the company that invited you, or write to us and we’ll help.
+		</p>
+	</Part>
 
-	<h2>Who we share data with</h2>
-	<p>
-		Only the service providers we need to run Dialogh, each bound to use it only for that purpose. They're listed on our
-		<a href="/sub-processors">sub-processors page</a>. During a trial, prompts go to the AI model providers the hiring company chose.
-		We share data with authorities only when the law requires it.
-	</p>
+	<Part title="Who we share data with">
+		<p>
+			Only the service providers we need to run Dialogh, each bound to use it only for that purpose. They’re listed on our
+			<a href="/sub-processors">sub-processors page</a>. During a trial, prompts go to the AI model providers the hiring company chose.
+			We share data with authorities only when the law requires it.
+		</p>
+	</Part>
 
-	<h2>Where data is stored</h2>
-	<p>
-		We store Dialogh's data in India (Mumbai). Some of our providers handle data in other countries, mainly the United States. Where the law requires it, we use the safeguards it sets out, such
-		as standard contractual clauses.
-	</p>
+	<Part title="Where data is stored">
+		<p>
+			We store Dialogh’s data in India (Mumbai). Some of our providers handle data in other countries, mainly the United States. Where the law requires it, we use the safeguards it sets out, such
+			as standard contractual clauses.
+		</p>
+	</Part>
 
-	<h2>Your rights</h2>
-	<p>
-		Depending on where you live (for example under the GDPR in Europe or the DPDP Act in India), you can ask us to access,
-		correct, delete or export your personal data, or object to how we use it. Write to
-		<a href={`mailto:${site.email}`}>{site.email}</a>. We'll reply within one month. You can also complain to your data
-		protection authority.
-	</p>
+	<Part title="Your rights">
+		<p>
+			Depending on where you live (for example under the GDPR in Europe or the DPDP Act in India), you can ask us to access,
+			correct, delete or export your personal data, or object to how we use it. Write to
+			<a href={`mailto:${site.email}`}>{site.email}</a>. We’ll reply within one month. You can also complain to your data
+			protection authority.
+		</p>
+	</Part>
 
-	<h2>Changes</h2>
-	<p>We'll update the date above when this policy changes, and tell customers by email about important changes.</p>
+	<Part title="Changes">
+		<p>We’ll update the date above when this policy changes, and tell customers by email about important changes.</p>
+	</Part>
 </Page>

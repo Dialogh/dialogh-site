@@ -1,206 +1,52 @@
 ---
-// Home, on the hero's cream throughout. Section headings are two-tone (a black line, then a
-// grey one) with at most one grey sentence under them; the product UI does
-// the explaining. Blocks used: framed product picture, feature tabs,
-// old-way-vs-Dialogh comparison, three-column card, gradient CTA card.
-import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import Wipe from '../components/Wipe.astro';
-import DemoVideo from '../components/DemoVideo.astro';
-import PilotForm from '../components/PilotForm.astro';
-import Tabs from '../components/Tabs.astro';
-import UiFrame from '../components/UiFrame.astro';
-import Mark from '../components/Mark.astro';
-import Shot from '../components/Shot.astro';
-import Footer from '../components/Footer.astro';
-import SceneArt from '../components/SceneArt.astro';
-import hands from '../assets/art/hands.png';
-import WaitlistForm from '../components/WaitlistForm.astro';
-import { steps, compare, candidateCols, faq } from '../content/home';
+import Studio from '../layouts/Studio.astro';
+import Stage from '../components/studio/Stage.astro';
+import Skill from '../components/studio/Skill.astro';
+import Proof from '../components/studio/Proof.astro';
+import Answers from '../components/studio/Answers.astro';
+import Decide from '../components/studio/Decide.astro';
+import Sentence from '../components/studio/Sentence.astro';
+import Candidate from '../components/studio/Candidate.astro';
+import Visit from '../components/studio/Visit.astro';
+import Fit from '../components/studio/Fit.astro';
+import Questions from '../components/studio/Questions.astro';
+import Start from '../components/studio/Start.astro';
 import { site } from '../site';
-
 const product = {
 	'@context': 'https://schema.org',
 	'@type': 'SoftwareApplication',
-	name: 'Dialogh',
+	name: site.name,
 	applicationCategory: 'BusinessApplication',
 	operatingSystem: 'Web',
 	url: site.url,
 	description: site.description,
 };
-
-const wrap = 'mx-auto max-w-6xl px-5 sm:px-8';
-const gap = 'mt-32 sm:mt-44';
-const h2 = 'text-4xl leading-[1.05] font-medium tracking-[-0.035em] sm:text-[3.5rem]';
-const sub = 'mx-auto mt-5 max-w-xl text-lg text-ink/65';
 ---
 
-<Layout title="Dialogh: AI-allowed coding trials for hiring engineers" jsonLd={product}>
-	<main id="main">
-		<Hero />
-
-		<!-- The product, framed -->
-		<section id="demo" class:list={['mt-16 sm:mt-20', wrap]} aria-labelledby="demo-h">
-			<UiFrame class="reveal">
-				<DemoVideo />
-			</UiFrame>
-			<div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-				<Wipe id="demo-h" class="text-2xl leading-tight font-medium tracking-[-0.025em] sm:text-3xl" lines={['One trial, start to finish.', { text: 'In 90 seconds.', muted: true }]} />
-				<p class="border-ink/12 sm:border-l sm:pl-8">
-					<span class="block text-lg font-medium">The real product</span>
-					<span class="text-sm text-ink/60">with demo data</span>
-				</p>
-			</div>
-		</section>
-
-		<!-- How it works -->
-		<section id="how" class:list={[gap, wrap]} aria-labelledby="how-h">
-			<div class="text-center">
-				<Wipe id="how-h" class={h2} lines={['Judge the work.', { text: 'Not a score.', muted: true }]} />
-				<p class={sub}>From the job description to a decision you can explain.</p>
-			</div>
-			<div class="mt-14">
-				<Tabs id="how" label="How Dialogh works" items={[...steps].map((s) => ({ ...s, points: [...s.points] }))}>
-					<Shot slot="v0" class="rounded-tl-2xl max-sm:w-[155%] max-sm:max-w-none" src="/product/task.webp" alt="A trial's task tab: the Clinic Slot Booking brief, marked as tested, as candidates will read it." />
-					<Shot slot="v1" class="rounded-tl-2xl max-sm:w-[155%] max-sm:max-w-none" src="/product/rules.webp" alt="Trial settings: which coding agents are allowed, and a $10 AI budget per candidate." />
-					<Shot slot="v2" class="rounded-tl-2xl max-sm:w-[155%] max-sm:max-w-none" src="/product/work.webp" alt="How a candidate worked, in order: what they read, the prompt they gave the AI, the files it changed and the tests that ran." />
-					<Shot slot="v3" class="rounded-tl-2xl max-sm:w-[155%] max-sm:max-w-none" src="/product/compare.webp" alt="Two candidates side by side in alphabetical order: their notes, checks passed, time and use of AI." />
-					<Shot slot="v4" class="rounded-tl-2xl max-sm:w-[155%] max-sm:max-w-none" src="/product/decision.webp" alt="The decision page: Advance, with the reviewer's reason, next to the checks and rubric total." />
-				</Tabs>
-			</div>
-		</section>
-
-		<!-- Old way vs Dialogh: one dark scene, the hands behind the comparison. -->
-		<section class={gap} aria-labelledby="why-h">
-			<div class="p-2 sm:p-3 md:p-4">
-				<div class="relative overflow-hidden rounded-3xl bg-ink px-5 pt-20 pb-6 text-cream sm:px-8 sm:pt-24 sm:pb-16">
-					<SceneArt src={hands} class="top-[24%]" fy="45%" />
-					<div class="pointer-events-none absolute inset-x-0 top-0 h-[26rem] bg-gradient-to-b from-black from-75% to-transparent" aria-hidden="true" />
-					<div class="relative text-center">
-						<Wipe id="why-h" class={h2} lines={['Let them use AI.', { text: 'See how they use it.', muted: true }]} />
-						<p class="mx-auto mt-5 max-w-xl text-lg text-cream/70">Two people can hand in the same passing code. The work behind it is what you hire.</p>
-					</div>
-					<div class="relative mx-auto mt-14 grid max-w-4xl gap-4 sm:mt-40 md:grid-cols-2">
-						<div class="rounded-3xl border border-cream/12 bg-black/70 p-7 backdrop-blur-md">
-							<h3 class="text-lg text-cream/75">A typical take-home</h3>
-							<dl class="mt-2">
-								{
-									compare.map((c) => (
-										<div class="border-t border-cream/12 py-4 first:mt-4">
-											<dt class="label-sm text-cream/60">{c.label}</dt>
-											<dd class="mt-1.5 text-cream/80">{c.old}</dd>
-										</div>
-									))
-								}
-							</dl>
-						</div>
-						<div class="reveal rounded-3xl bg-cream p-7 text-ink">
-							<h3 class="flex items-center gap-2.5 text-lg font-medium"><Mark class="size-6" /> With Dialogh</h3>
-							<dl class="mt-2">
-								{
-									compare.map((c) => (
-										<div class="border-t border-ink/10 py-4 first:mt-4">
-											<dt class="label-sm text-ink/60">{c.label}</dt>
-											<dd class="mt-1.5 font-medium">{c.ours}</dd>
-										</div>
-									))
-								}
-							</dl>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- Candidates: three columns -->
-		<section class:list={[gap, wrap]} aria-labelledby="fair-h">
-			<div class="text-center">
-				<Wipe id="fair-h" class={h2} lines={['Fair to the candidate.', { text: 'So they finish the trial.', muted: true }]} />
-				<p class={sub}>They see the rules first and know what is recorded.</p>
-			</div>
-			<div class="mt-14 grid overflow-hidden rounded-3xl border border-ink/10 md:grid-cols-3">
-				{
-					candidateCols.map((c, i) => (
-						<div class:list={['flex flex-col bg-gradient-to-b from-cream from-55% to-[#ffe9f6] p-7', i > 0 && 'border-t border-ink/10 md:border-t-0 md:border-l']}>
-							<h3 class="text-2xl font-medium tracking-[-0.02em]">{c.title}</h3>
-							<p class="mt-2 text-ink/65">{c.body}</p>
-							<div class="mt-8 overflow-hidden rounded-xl border border-ink/10 shadow-[0_12px_30px_-18px_rgba(0,0,0,0.25)]"><Shot src={`/product/cand-${c.kind}.webp`} alt={c.shot} width={716} height={1000} /></div>
-						</div>
-					))
-				}
-			</div>
-			<p class="mt-6 text-center">
-				<a href="/candidates" class="inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline">Read the candidate guide <span aria-hidden="true">→</span></a>
-			</p>
-		</section>
-
-		<!-- Pilot form -->
-		<section id="pilot" class:list={[gap, wrap]} aria-labelledby="pilot-h">
-			<div class="text-center">
-				<Wipe id="pilot-h" class={h2} lines={['Try it on your next hire.', { text: 'We’ll set it up with you.', muted: true }]} />
-				<p class={sub}>We're looking for our first teams. You'd run a real hiring round, with our help.</p>
-			</div>
-			<div class="reveal mx-auto mt-12 max-w-2xl rounded-3xl border border-ink/10 bg-white p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.2)] sm:p-9">
-				<PilotForm />
-			</div>
-			<!-- Other roles: say plainly that they aren't built. -->
-			<details id="waitlist" class="group mx-auto mt-6 max-w-2xl rounded-3xl border border-ink/10 p-6 sm:px-9">
-				<summary class="flex cursor-pointer list-none items-center justify-between gap-6 [&::-webkit-details-marker]:hidden">
-					<span>
-						<span class="block font-medium">Hiring for another role, or not hiring yet?</span>
-						<span class="mt-1 block text-ink/65">Dialogh is for engineering roles today. Tell us what else you'd use it for.</span>
-					</span>
-					<svg class="size-5 shrink-0 transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-				</summary>
-				<div class="mt-7"><WaitlistForm /></div>
-				<p class="mt-5 text-sm text-ink/60"><a href="/roadmap" class="underline underline-offset-2 hover:text-ink">See what works today and what's next</a></p>
-			</details>
-		</section>
-
-		<!-- Questions -->
-		<section id="faq" class:list={[gap, wrap]} aria-labelledby="faq-h">
-			<div class="text-center">
-				<Wipe id="faq-h" class={h2} lines={['Before you ask.', { text: 'The short answers.', muted: true }]} />
-			</div>
-			<div class="mx-auto mt-14 max-w-3xl border-b border-ink/10">
-				{
-					faq.map((f) => (
-						<details class="group border-t border-ink/10">
-							<summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium [&::-webkit-details-marker]:hidden">
-								{f.q}
-								<svg class="size-5 shrink-0 transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-							</summary>
-							<p class="max-w-2xl pb-6 text-ink/70">{f.a}</p>
-						</details>
-					))
-				}
-			</div>
-		</section>
-
-		<!-- Close -->
-		<section class:list={[gap, wrap]} aria-labelledby="close-h">
-			<div class="ui-cta relative overflow-hidden rounded-3xl px-7 py-14 text-cream sm:px-14 sm:py-20">
-				<Wipe id="close-h" class:list={[h2, 'max-w-xl']} lines={['Hire on the work.', { text: 'Start with one role.', muted: true }]} />
-				<div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-					<a href="#pilot" class="btn btn-light"><span>Request a pilot</span><span aria-hidden="true">→</span></a>
-					<a href={`mailto:${site.email}`} class="font-medium underline-offset-4 hover:underline">{site.email}</a>
-				</div>
-				<Mark class="pointer-events-none absolute -right-10 -bottom-16 hidden size-80 text-cream/75 md:block" />
-			</div>
-		</section>
-	</main>
-
-	<Footer />
-</Layout>
+<Studio
+	home
+	title="Dialogh: see how engineers work with AI before you hire them"
+	description="Coding trials for hiring engineers. Candidates do real work with a real coding agent, you see how they did it, and your team decides."
+	jsonLd={product}
+>
+	<Stage />
+	<div data-read="You saw what working with AI looks like."><Skill /></div>
+	<div data-read="You read about our own test."><Proof /></div>
+	<div data-read="You looked at what the work answers."><Answers /></div>
+	<div data-read="You read who decides."><Decide /></div>
+	<div data-read="You stopped at the one-sentence trial."><Sentence /></div>
+	<div data-read="You read what candidates ask."><Candidate /></div>
+	<Visit />
+	<div class="sheet plain" data-read="You checked whether we’re right for you.">
+		<Fit />
+		<Questions />
+	</div>
+	<Start />
+</Studio>
 
 <style>
-	/* The light on Void (brand guide): Orchid at one edge, turning Indigo,
-	   ending in Void, with a little grain. The symbol sits on it in white
-	   at 75%, so the colour comes through. */
-	.ui-cta {
-		background:
-			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-			radial-gradient(110% 120% at 100% 100%, #ffa7e1 0%, #8d5be0 18%, #312dd1 38%, #22189e 55%, transparent 80%),
-			#000;
+	.plain {
+		padding: clamp(4rem, 9vw, 8rem) calc(var(--pad) - var(--frame));
+		margin-bottom: var(--frame);
 	}
 </style>

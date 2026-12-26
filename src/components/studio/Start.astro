@@ -1,0 +1,117 @@
+---
+// The offer and both forms. Same fields, addresses and script hooks as
+// PilotForm and WaitlistForm; asked as questions, because that is how we talk.
+import Waitlist from './Waitlist.astro';
+import { site } from '../../site';
+import { hires } from '../../content/forms';
+---
+
+<section class="sheet start" id="pilot" aria-labelledby="pilot-h">
+	<div class="offer">
+		<h2 id="pilot-h" class="l">Free for the first five&nbsp;teams.</h2>
+		<p class="m">First a call. Then one real hiring round, with our help.</p>
+		<p class="b quiet">You pay your own AI provider. After the pilot there’ll be a price; we haven’t set it yet.</p>
+	</div>
+
+	<div data-lead class="lead">
+		<form method="POST" action="/api/pilot">
+			<p class="hidden">
+				<label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label>
+			</p>
+			<div class="f">
+				<label for="pf-name">What’s your name?</label>
+				<input id="pf-name" name="name" required maxlength="200" autocomplete="name" />
+			</div>
+			<div class="f">
+				<label for="pf-company">Where do you work?</label>
+				<input id="pf-company" name="company" required maxlength="200" autocomplete="organization" />
+			</div>
+			<div class="f">
+				<label for="pf-email">What’s your work email?</label>
+				<input id="pf-email" name="email" type="email" required maxlength="200" autocomplete="email" spellcheck="false" />
+			</div>
+			<div class="f">
+				<label for="pf-hires">How many engineers will you hire this year?</label>
+				<select id="pf-hires" name="hires" required>
+					<option value="" disabled selected>Choose one</option>
+					{hires.map((r) => <option>{r}</option>)}
+				</select>
+			</div>
+			<div class="f">
+				<label for="pf-problem">What isn’t working today? <span class="quiet">Optional</span></label>
+				<textarea id="pf-problem" name="problem" rows="2" maxlength="500"></textarea>
+			</div>
+			<div class="send">
+				<button type="submit" class="btn"><span data-label>Request a pilot</span></button>
+				<p class="s quiet">We use this only to reply to you. <a href="/privacy">Privacy policy</a></p>
+			</div>
+			<p data-error role="alert" class="hidden err">
+				That didn’t go through. Please try again, or email us at <a href={`mailto:${site.email}`}>{site.email}</a>.
+			</p>
+		</form>
+		<div data-done class="hidden done" tabindex="-1">
+			<p class="l">Thanks. We have your request.</p>
+			<p class="b">We read every request ourselves and will email you to set up a short call.</p>
+		</div>
+	</div>
+
+	<details class="other">
+		<summary class="b">Hiring for something other than engineering?</summary>
+		<p class="b lede">Trials are for engineers today. Leave your email and we’ll write if that changes.</p>
+		<Waitlist />
+	</details>
+</section>
+
+<style>
+	.start {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+		gap: 4rem clamp(3rem, 8vw, 9rem);
+		padding: clamp(4rem, 9vw, 8rem) calc(var(--pad) - var(--frame)) clamp(3rem, 6vw, 5rem);
+		/* The brand's light on Paper: Orchid only, from one edge. */
+		background: radial-gradient(120% 90% at -12% 108%, var(--orchid) 0, rgb(255 167 225 / 0.55) 24%, rgb(255 167 225 / 0) 58%) var(--paper);
+	}
+	.offer .m {
+		max-width: 17em;
+		margin-top: 2rem;
+	}
+	.offer .b {
+		max-width: 26em;
+		margin-top: 1.25rem;
+	}
+	.sheet .offer .quiet {
+		color: #3d3b39;
+	}
+	.other {
+		grid-column: 2;
+	}
+	.other summary {
+		display: inline-block;
+		padding: 0.6rem 0;
+		cursor: pointer;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		text-decoration-thickness: 1px;
+		list-style: none;
+	}
+	.other summary::-webkit-details-marker {
+		display: none;
+	}
+	.other .lede {
+		margin: 1rem 0 2rem;
+	}
+	@media (max-width: 900px) {
+		.start {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 3rem;
+			background: radial-gradient(140% 40rem at 110% -6rem, var(--orchid) 0, rgb(255 167 225 / 0.5) 34%, rgb(255 167 225 / 0) 72%) var(--paper);
+		}
+		.other {
+			grid-column: 1;
+		}
+	}
+</style>
+
+<script>
+	import '../../scripts/lead-form';
+</script>

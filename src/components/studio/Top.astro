@@ -1,0 +1,79 @@
+---
+// The top bar on wide screens. Bar.astro takes over up to 900px.
+import Wordmark from '../Wordmark.astro';
+interface Props {
+	/** Shown on inner pages; the home page has the floating pill. */
+	cta?: boolean;
+}
+const { cta = false } = Astro.props;
+const links = [
+	['/#see', 'What you see'],
+	['/candidates', 'For candidates'],
+	['/security', 'Security'],
+];
+const path = Astro.url.pathname.replace(/\/$/, '');
+---
+
+<header>
+	<a href="/" aria-label="Dialogh" class="logo"><Wordmark class="mark" /></a>
+	<nav aria-label="Main" class="s">
+		{links.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+	</nav>
+	{cta && <a href="/#pilot" class="s cta">Request a pilot</a>}
+</header>
+
+<style>
+	header {
+		position: absolute;
+		z-index: 3;
+		inset: 0 0 auto;
+		display: flex;
+		align-items: center;
+		gap: 2rem;
+		padding: 1.5rem calc(var(--pad) - var(--frame));
+	}
+	.logo {
+		flex: none;
+	}
+	.logo :global(svg) {
+		width: 128px;
+	}
+	nav {
+		display: flex;
+		gap: 1.5rem;
+		margin-left: 1rem;
+	}
+	nav a {
+		padding: 0.75rem 0;
+		text-decoration: none;
+	}
+	nav a:hover,
+	nav a[aria-current] {
+		text-decoration: underline;
+	}
+	.cta {
+		margin-left: auto;
+		padding: 0.7rem 1.25rem;
+		border-radius: 99px;
+		background: var(--void);
+		color: var(--paper);
+		font-weight: 500;
+		text-decoration: none;
+		transition: background-color 160ms;
+	}
+	.cta:hover {
+		background: var(--g20);
+	}
+	.cta:focus-visible {
+		border-radius: 99px;
+	}
+	:global(.on-colour) .cta {
+		background: var(--paper);
+		color: var(--void);
+	}
+	@media (max-width: 900px) {
+		header {
+			display: none;
+		}
+	}
+</style>

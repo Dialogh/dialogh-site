@@ -1,0 +1,69 @@
+---
+// The one hard fact we have, drawn to scale: 45 minutes, and the 2 the AI took.
+import Ask from './Ask.astro';
+---
+
+<section class="proof dark" aria-labelledby="proof-h">
+	<Ask id="proof-h">Can’t AI do the whole task?</Ask>
+	<p class="xl">Ours did.</p>
+	<div class="scale" data-scale role="img" aria-label="A bar divided into 45 minutes. Only the first 2 are filled.">
+		{Array.from({ length: 45 }, (_, i) => <i class:list={[i < 2 && 'used']} />)}
+	</div>
+	<div class="ends m" aria-hidden="true">
+		<span>About 2 minutes</span>
+		<span>45-minute task</span>
+	</div>
+	<p class="b quiet">
+		In our own test, one prompt was enough to pass all 13 hidden tests. So we show you more than the result.
+	</p>
+</section>
+
+<style>
+	.proof {
+		padding: clamp(7rem, 16vw, 14rem) var(--pad) clamp(6rem, 12vw, 11rem);
+	}
+	.xl {
+		margin: clamp(2rem, 4vw, 4rem) 0 clamp(2.5rem, 5vw, 5rem) -0.05em;
+	}
+	.scale {
+		display: grid;
+		grid-template-columns: repeat(45, 1fr);
+		height: clamp(6.5rem, 15vw, 14rem);
+		border-radius: var(--round);
+		overflow: hidden;
+		background: var(--paper);
+	}
+	i {
+		box-shadow: inset -1px 0 0 rgb(0 0 0 / 0.16);
+		transform-origin: 0 50%;
+	}
+	i:nth-child(5n) {
+		box-shadow: inset -1px 0 0 rgb(0 0 0 / 0.75);
+	}
+	i:last-child {
+		box-shadow: none;
+	}
+	.used {
+		background: var(--orchid);
+	}
+	.ends {
+		display: flex;
+		justify-content: space-between;
+		margin-top: 1rem;
+	}
+	.b {
+		max-width: 34em;
+		margin-top: clamp(2.5rem, 5vw, 4.5rem);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.js) .used {
+			transition: transform 700ms linear;
+		}
+		:global(.js) .used + .used {
+			transition-delay: 700ms;
+		}
+		:global(.js) .scale:not(.in) .used {
+			transform: scaleX(0);
+		}
+	}
+</style>

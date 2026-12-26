@@ -1,69 +1,75 @@
 ---
 import Page from '../layouts/Page.astro';
+import Part from '../components/studio/Part.astro';
 import { site } from '../site';
 ---
 
 <Page
 	title="Security and data at Dialogh"
-	eyebrow="Security"
-	heading="How Dialogh handles your keys, your code and your candidates' data."
-	intro="The questions a security or legal reviewer asks first, answered plainly. Where something isn't done yet, we say so."
+	heading="Your keys, your code and your candidates’ data."
+	intro="What a security or legal reviewer asks first. Where something isn’t done yet, we say so."
 	description="Your API keys, where candidate sessions run, what's recorded, how long it's kept and how it's deleted."
 >
-	<h2>Your model API keys</h2>
-	<ul>
-		<li>Candidates' coding agents call models through Dialogh's gateway, on <strong>your own API keys</strong>. You pay the provider directly, at cost.</li>
-		<li>Keys are encrypted with a key per workspace (envelope encryption, AES-GCM). They're decrypted only inside the gateway, and are never logged or shown again after you save them.</li>
-		<li>Each candidate gets a short-lived key of their own, which the gateway checks on every call and revokes when the session ends. Your real key never reaches the sandbox.</li>
-		<li>A hard AI budget per candidate stops spending at the limit, including when many requests arrive at once.</li>
-	</ul>
+	<Part title="Your model API keys">
+		<ul>
+			<li>Candidates’ coding agents call models through Dialogh’s gateway, on <strong>your own API keys</strong>. You pay the provider directly, at cost.</li>
+			<li>Keys are encrypted with a key per workspace (envelope encryption, AES-GCM). They’re decrypted only inside the gateway, and are never logged or shown again after you save them.</li>
+			<li>Each candidate gets a short-lived key of their own, which the gateway checks on every call and revokes when the session ends. Your real key never reaches the sandbox.</li>
+			<li>A hard AI budget per candidate stops spending at the limit, including when many requests arrive at once.</li>
+		</ul>
+	</Part>
 
-	<h2>Candidate sessions</h2>
-	<ul>
-		<li>Each session runs in its own cloud sandbox, made for that candidate and destroyed after they submit.</li>
-		<li>Work is saved every few seconds. We test this by killing sandboxes at random points while someone is working.</li>
-		<li>Your task's hidden tests and reference solution are never placed where the candidate can read them.</li>
-	</ul>
+	<Part title="Candidate sessions">
+		<ul>
+			<li>Each session runs in its own cloud sandbox, made for that candidate and destroyed after they submit.</li>
+			<li>Work is saved every few seconds. We test this by killing sandboxes at random points while someone is working.</li>
+			<li>Your task’s hidden tests and reference solution are never placed where the candidate can read them.</li>
+		</ul>
+	</Part>
 
-	<h2>What's recorded</h2>
-	<p>
-		Activity inside the trial: prompts and answers, edits and pastes, terminal commands, test runs, code snapshots and
-		editor focus. No webcam, no microphone, and nothing outside the trial's editor. Live voice calls are not recorded. The
-		full list, as candidates see it, is on the <a href="/candidates">candidate page</a>.
-	</p>
-
-	<h2>Retention and deletion</h2>
-	<ul>
-		<li>You choose how long sessions are kept, from 30 days to 4 years, and then they're deleted. It's one year unless you change it.</li>
-		<li>We delete a candidate's data, or your whole workspace's, on request. A legal hold you set pauses deletion, and the pause is logged.</li>
-		<li>Candidates can export their data and ask for deletion from their own trial page.</li>
-	</ul>
-
-	<h2>Decisions and AI</h2>
-	<p>
-		Dialogh does not score, rank or reject candidates. Every decision is
-		made by a person in your team and recorded with a reason. Flags are heuristics: they ask a reviewer to look, and never
-		change a candidate's status on their own.
-	</p>
-
-	<h2>Service providers</h2>
-	<p>
-		Dialogh is hosted on Amazon Web Services in Mumbai, India. Candidates' workspaces run on E2B in the United States. The
-		full list, with what each company handles and where, is on our <a href="/sub-processors">sub-processors page</a>.
-	</p>
-
-	<h2>What we don't have yet</h2>
-	<div class="note">
-		<p class="!mt-0">
-			Dialogh is an early company. We don't have a SOC 2 report or an ISO 27001 certificate yet, and we store data in
-			one region, with no choice of another yet. If your review needs something specific (a questionnaire, a DPA, a call with the
-			engineer who built it), ask and we'll answer it directly.
+	<Part title="What’s recorded">
+		<p>
+			Activity inside the trial: prompts and answers, edits and pastes, terminal commands, test runs, code snapshots and
+			editor focus. No webcam, no microphone, and nothing outside the trial’s editor. Live voice calls are not recorded. The
+			full list, as candidates see it, is on the <a href="/candidates">candidate page</a>.
 		</p>
-	</div>
+	</Part>
 
-	<h2>Report a security issue</h2>
-	<p>
-		Write to <a href={`mailto:${site.securityEmail}`}>{site.securityEmail}</a>. We'll confirm we got it and keep you
-		updated until it's fixed. Please don't test against other customers' data.
-	</p>
+	<Part title="Retention and deletion">
+		<ul>
+			<li>You choose how long sessions are kept, from 30 days to 4 years, and then they’re deleted. It’s one year unless you change it.</li>
+			<li>We delete a candidate’s data, or your whole workspace’s, on request. A legal hold you set pauses deletion, and the pause is logged.</li>
+			<li>Candidates can export their data and ask for deletion from their own trial page.</li>
+		</ul>
+	</Part>
+
+	<Part title="Decisions and AI">
+		<p>
+			Dialogh does not score, rank or reject candidates. Every decision is
+			made by a person in your team and recorded with a reason. Flags are heuristics: they ask a reviewer to look, and never
+			change a candidate’s status on their own.
+		</p>
+	</Part>
+
+	<Part title="Service providers">
+		<p>
+			Dialogh is hosted on Amazon Web Services in Mumbai, India. Candidates’ workspaces run on E2B in the United States. The
+			full list, with what each company handles and where, is on our <a href="/sub-processors">sub-processors page</a>.
+		</p>
+	</Part>
+
+	<Part title="What we don’t have yet">
+		<p>
+			Dialogh is an early company. We don’t have a SOC 2 report or an ISO 27001 certificate yet, and we store data in
+			one region, with no choice of another yet. If your review needs something specific (a questionnaire, a DPA, a call with the
+			engineer who built it), ask and we’ll answer it directly.
+		</p>
+	</Part>
+
+	<Part title="Report a security issue">
+		<p>
+			Write to <a href={`mailto:${site.securityEmail}`}>{site.securityEmail}</a>. We’ll confirm we got it and keep you
+			updated until it’s fixed. Please don’t test against other customers’ data.
+		</p>
+	</Part>
 </Page>

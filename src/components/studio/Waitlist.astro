@@ -1,0 +1,39 @@
+---
+// For other roles, or for later. Same fields and address as WaitlistForm.
+import { site } from '../../site';
+---
+
+<div data-lead class="lead">
+	<form method="POST" action="/api/waitlist">
+		<p class="hidden">
+			<label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label>
+		</p>
+		<div class="f">
+			<label for="wf-email">What’s your email?</label>
+			<input id="wf-email" name="email" type="email" required maxlength="200" autocomplete="email" spellcheck="false" />
+		</div>
+		<div class="f">
+			<label for="wf-role">Which role do you hire for?</label>
+			<input id="wf-role" name="role" required maxlength="100" autocomplete="off" />
+		</div>
+		<div class="f">
+			<label for="wf-work">What would you want to see them do? <span class="quiet">Optional</span></label>
+			<textarea id="wf-work" name="work" rows="2" maxlength="500"></textarea>
+		</div>
+		<div class="send">
+			<button type="submit" class="btn"><span data-label>Join the waitlist</span></button>
+			<p class="s quiet">We’ll only write about this. <a href="/privacy">Privacy policy</a></p>
+		</div>
+		<p data-error role="alert" class="hidden err">
+			That didn’t go through. Please try again, or email us at <a href={`mailto:${site.email}`}>{site.email}</a>.
+		</p>
+	</form>
+	<div data-done class="hidden done" tabindex="-1">
+		<p class="m">Thanks, you’re on the list.</p>
+		<p class="b">We’ll email you when there’s something to try. To come off the list, write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+	</div>
+</div>
+
+<script>
+	import '../../scripts/lead-form';
+</script>

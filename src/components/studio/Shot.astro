@@ -1,0 +1,40 @@
+---
+// A real app screen, with a version captured at phone width.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props {
+	wide: ImageMetadata;
+	phone: ImageMetadata;
+	alt: string;
+}
+const { wide, phone, alt } = Astro.props;
+const make = async (src: ImageMetadata, widths: number[], sizes: string) => {
+	const set = async (format: 'avif' | 'webp') => (await getImage({ src, widths, sizes, format })).srcSet.attribute;
+	return { avif: await set('avif'), webp: await set('webp'), sizes };
+};
+const w = await make(wide, [900, wide.width], '(max-width: 1100px) 90vw, 66vw');
+const p = await make(phone, [700, phone.width], '90vw');
+const fallback = await getImage({ src: wide, width: 1200, format: 'webp' });
+---
+
+<div class="shot" data-open>
+	<picture>
+		<source media="(max-width: 600px)" type="image/avif" srcset={p.avif} sizes={p.sizes} width={phone.width} height={phone.height} />
+		<source media="(max-width: 600px)" type="image/webp" srcset={p.webp} sizes={p.sizes} width={phone.width} height={phone.height} />
+		<source type="image/avif" srcset={w.avif} sizes={w.sizes} />
+		<source type="image/webp" srcset={w.webp} sizes={w.sizes} />
+		<img src={fallback.src} width={wide.width} height={wide.height} {alt} loading="lazy" decoding="async" />
+	</picture>
+</div>
+
+<style>
+	.shot {
+		--open-r: clamp(1.5rem, 3.4vw, 3rem);
+		overflow: hidden;
+		border-radius: var(--open-r);
+		background: #f3f0e9;
+	}
+	img {
+		width: 100%;
+	}
+</style>

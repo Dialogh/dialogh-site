@@ -1,0 +1,304 @@
+---
+// One word of the trial sentence you can change: a button and its list.
+// The icon for each choice is given as a slot named after its position.
+interface Props {
+	label: string;
+	kind: string;
+	options: readonly { text: string; value?: number }[];
+	start?: number;
+}
+const { label, kind, options, start = 0 } = Astro.props;
+const icons = await Promise.all(options.map((_, i) => Astro.slots.render(`i${i}`)));
+---
+
+<div class="pick" data-pick={kind}>
+	<button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label={`${label}: ${options[start].text}`} data-label={label}>
+		<span class="chip" aria-hidden="true">
+			{icons.map((svg, i) => <span class="ic" hidden={i !== start} set:html={svg} />)}
+		</span>
+		<span data-text><span class="word">{options[start].text}</span></span>
+	</button>
+	<ul role="listbox" aria-label={label} tabindex="-1" hidden>
+		{options.map((o, i) => (
+			<li role="option" id={`${kind}-${i}`} aria-selected={i === start ? 'true' : 'false'} data-value={o.value}>
+				<span class="chip small" aria-hidden="true"></span>
+				<span>{o.text}</span>
+			</li>
+		))}
+	</ul>
+</div>
+
+<style>
+	.pick {
+		position: relative;
+		display: inline-block;
+		margin-right: -0.035em;
+		line-height: 1;
+	}
+	button {
+		display: flex;
+		align-items: center;
+		gap: 0.2em;
+		padding: 0.1em 0.38em 0.1em 0.14em;
+		border: 0;
+		border-radius: 1em;
+		background: var(--indigo);
+		color: var(--paper);
+		letter-spacing: inherit;
+		line-height: 1;
+		white-space: nowrap;
+		cursor: pointer;
+		touch-action: manipulation;
+		transition: background-color 160ms;
+	}
+	/* A taller target than the pill, for thumbs. */
+	button::after {
+		content: '';
+		position: absolute;
+		inset: -0.14em 0;
+	}
+	button > [data-text] {
+		position: relative;
+		padding-bottom: 0.1em;
+	}
+	.word {
+		display: inline-block;
+	}
+	/* The word on its way out, laid over the one coming in. */
+	.word[data-old] {
+		position: absolute;
+		top: 0;
+		left: 0;
+	}
+	button:hover,
+	button[aria-expanded='true'] {
+		background: #4a46e6;
+	}
+	button:focus-visible {
+		outline: 3px solid var(--orchid);
+		outline-offset: 3px;
+		border-radius: 1em;
+	}
+	.chip {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 0.92em;
+		height: 0.92em;
+		border-radius: 1em;
+		background: var(--paper);
+		color: var(--void);
+	}
+	.ic {
+		grid-area: 1 / 1;
+		width: 58%;
+		aspect-ratio: 1;
+	}
+	.ic[hidden] {
+		display: none;
+	}
+	.chip :global(svg) {
+		width: 100%;
+		height: 100%;
+	}
+	ul {
+		position: absolute;
+		z-index: 20;
+		top: calc(100% + 0.6rem);
+		left: var(--shift, 0px);
+		min-width: max(100%, 15rem);
+		width: max-content;
+		max-width: calc(100vw - 2 * var(--pad));
+		padding: 0.5rem;
+		border-radius: 1.75rem;
+		background: var(--paper);
+		color: var(--void);
+		box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.55);
+		font-size: clamp(1.125rem, 1.7vw, 1.625rem);
+		letter-spacing: -0.03em;
+	}
+	ul[hidden] {
+		display: none;
+	}
+	ul:focus {
+		outline: none;
+	}
+	li {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-height: 3.25rem;
+		padding: 0.35rem 1.25rem 0.35rem 0.5rem;
+		border-radius: 1.3rem;
+		cursor: pointer;
+	}
+	li:global(.on) {
+		background: #ebe7de;
+	}
+	li[aria-selected='true'] {
+		color: var(--indigo);
+		font-weight: 500;
+	}
+	/* The page's own ring marks the current choice. */
+	li[aria-selected='true']::after {
+		content: '';
+		width: 0.95rem;
+		height: 0.95rem;
+		margin-left: auto;
+		border: 4px solid currentColor;
+		border-radius: 99px;
+	}
+	.small {
+		width: 2.4rem;
+		height: 2.4rem;
+		background: none;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		ul:not([hidden]) {
+			animation: drop 200ms var(--out);
+			transform-origin: 2rem 0;
+		}
+		/* Leaves the way it came, a little quicker. */
+		ul[hidden] {
+			opacity: 0;
+			transform: scale(0.97) translateY(-0.3rem);
+			transform-origin: 2rem 0;
+			pointer-events: none;
+			transition:
+				opacity 140ms ease-out,
+				transform 140ms ease-out,
+				display 140ms allow-discrete;
+		}
+	}
+	@keyframes drop {
+		from {
+			opacity: 0;
+			transform: scale(0.94) translateY(-0.4rem);
+		}
+	}
+</style>
+
+<script>
+	// A list box: arrows, Home, End, first letter, Enter, Escape, or a click.
+	document.querySelectorAll<HTMLElement>('[data-pick]').forEach((pick) => {
+		const button = pick.querySelector('button')!;
+		const list = pick.querySelector('ul')!;
+		const items = [...list.children] as HTMLElement[];
+		const icons = [...button.querySelectorAll<HTMLElement>('.ic')];
+		const starts = (li: HTMLElement, key: string) => li.textContent!.trim().toLowerCase().startsWith(key.toLowerCase());
+		const slot = button.querySelector<HTMLElement>('[data-text]')!;
+		const word = slot.querySelector<HTMLElement>('.word')!;
+		let on = 0;
+		let moving: Animation[] = [];
+		// The pill glides to its new width while the words roll and the icon turns.
+		// A new choice part way through carries on from the width it has reached.
+		const swap = (from: number, to: number, text: string) => {
+			const width = slot.getBoundingClientRect().width;
+			moving.forEach((a) => a.cancel());
+			moving = [];
+			slot.querySelector('[data-old]')?.remove();
+			icons.forEach((ic, n) => (ic.hidden = n !== to));
+			const old = word.cloneNode(true) as HTMLElement;
+			word.textContent = text;
+			if (from === to || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+			old.dataset.old = '';
+			slot.append(old);
+			icons[from].hidden = false;
+			const way = to > from ? 1 : -1;
+			const clip = 'inset(-0.12em -0.36em -0.04em -0.1em)';
+			const ease = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+			const run = (el: Element, frames: Keyframe[], duration: number, delay = 0) => el.animate(frames, { duration, delay, easing: ease, fill: 'both' });
+			const now = [
+				run(slot, [{ width: `${width}px`, clipPath: clip }, { width: `${slot.getBoundingClientRect().width}px`, clipPath: clip }], 460),
+				run(old, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateY(${-0.7 * way}em)` }], 260),
+				run(word, [{ opacity: 0, transform: `translateY(${0.8 * way}em)` }, { opacity: 1, transform: 'none' }], 420, 50),
+				run(icons[from], [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `rotate(${70 * way}deg) scale(0.3)` }], 220),
+				run(icons[to], [{ opacity: 0, transform: `rotate(${-90 * way}deg) scale(0.3)` }, { opacity: 1, transform: 'none' }], 460, 60),
+			];
+			moving = now;
+			// Then nothing is left behind, so the pill sizes itself again.
+			Promise.all(now.map((a) => a.finished)).then(
+				() => {
+					old.remove();
+					icons[from].hidden = true;
+					now.forEach((a) => a.cancel());
+					moving = [];
+				},
+				() => {}, // Cut short by the next choice, which tidies up.
+			);
+		};
+		// Each row gets a copy of its icon, so the page carries them once.
+		items.forEach((li, i) => {
+			const copy = icons[i].cloneNode(true) as HTMLElement;
+			copy.hidden = false;
+			// Its own gradient ids too: a gradient inside a hidden icon paints nothing.
+			copy.innerHTML = copy.innerHTML.replace(/id="([^"]+)"/g, 'id="$1-row"').replace(/url\((?:&quot;|")?#([^)"&]+)(?:&quot;|")?\)/g, 'url(#$1-row)');
+			li.querySelector('.chip')!.append(copy);
+		});
+		const mark = (i: number) => {
+			on = (i + items.length) % items.length;
+			items.forEach((li, n) => li.classList.toggle('on', n === on));
+			list.setAttribute('aria-activedescendant', items[on].id);
+		};
+		const close = (back = true) => {
+			if (list.hidden) return;
+			list.hidden = true;
+			button.setAttribute('aria-expanded', 'false');
+			if (back) button.focus({ preventScroll: true });
+		};
+		const open = () => {
+			pick.style.removeProperty('--shift');
+			list.hidden = false;
+			button.setAttribute('aria-expanded', 'true');
+			// Measured from the button, as the list is still growing in.
+			const over = pick.getBoundingClientRect().left + list.offsetWidth - (document.documentElement.clientWidth - 16);
+			if (over > 0) pick.style.setProperty('--shift', `${-over}px`);
+			mark(items.findIndex((li) => li.getAttribute('aria-selected') === 'true'));
+			list.focus({ preventScroll: true });
+			const below = pick.getBoundingClientRect().bottom + list.offsetHeight + 26 - innerHeight;
+			if (below > 0) scrollBy({ top: below, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+		};
+		const choose = (i: number) => {
+			const from = items.findIndex((li) => li.getAttribute('aria-selected') === 'true');
+			const changed = from !== i;
+			items.forEach((li, n) => li.setAttribute('aria-selected', String(n === i)));
+			const text = items[i].textContent!.trim();
+			swap(from, i, text);
+			button.setAttribute('aria-label', `${button.dataset.label}: ${text}`);
+			close();
+			if (changed) pick.dispatchEvent(new CustomEvent('pick', { bubbles: true, detail: { kind: pick.dataset.pick, text, value: items[i].dataset.value } }));
+		};
+		button.addEventListener('click', () => (list.hidden ? open() : close()));
+		button.addEventListener('keydown', (e) => {
+			if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+				e.preventDefault();
+				open();
+			}
+		});
+		list.addEventListener('keydown', (e) => {
+			const go: Record<string, () => void> = {
+				ArrowDown: () => mark(on + 1),
+				ArrowUp: () => mark(on - 1),
+				Home: () => mark(0),
+				End: () => mark(items.length - 1),
+				Enter: () => choose(on),
+				' ': () => choose(on),
+				Escape: () => close(),
+			};
+			if (go[e.key]) {
+				e.preventDefault();
+				go[e.key]();
+			} else if (e.key === 'Tab') close();
+			else if (e.key.length === 1) {
+				const next = items.findIndex((li, n) => n > on && starts(li, e.key));
+				const first = items.findIndex((li) => starts(li, e.key));
+				if (first >= 0) mark(next >= 0 ? next : first);
+			}
+		});
+		items.forEach((li, i) => {
+			li.addEventListener('pointermove', () => i !== on && mark(i));
+			li.addEventListener('click', () => choose(i));
+		});
+		document.addEventListener('pointerdown', (e) => !pick.contains(e.target as Node) && close(false));
+	});
+</script>

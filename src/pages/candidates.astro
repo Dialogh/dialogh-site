@@ -1,113 +1,141 @@
 ---
 import Page from '../layouts/Page.astro';
-import Figure from '../components/Figure.astro';
-import bridge from '../assets/art/bridge.png';
+import Part from '../components/studio/Part.astro';
+import Picture from '../components/studio/Picture.astro';
 import { site } from '../site';
 ---
 
 <Page
-	art={bridge}
-	artFocus="center 40%"
+	tone="indigo"
 	title="Taking a Dialogh trial: what's recorded and what you'll see"
-	eyebrow="For candidates"
-	heading="You got a Dialogh invite. Here's what to expect."
-	intro="A Dialogh trial is a real coding task where AI is allowed. This page explains the rules, what is recorded, who sees it and what you get afterwards, before you accept."
+	heading="You got an invite. Here’s what to expect."
+	intro="It’s a real coding task, and using AI is allowed. Read this before you accept."
 	description="Before you start a Dialogh trial: the rules, what is recorded, your AI budget, live reviewers, and what you get afterwards."
 >
-	<h2>Before the clock starts</h2>
-	<p>Nothing is timed until you press Start. Before that you can read:</p>
-	<ul>
-		<li>The task brief and the time limit.</li>
-		<li>The AI policy: which coding agents and models you may use, and your AI budget for the trial.</li>
-		<li>The rubric, with how much each part counts.</li>
-		<li>What is recorded, in plain words (also below).</li>
-	</ul>
-	<Figure
-		src="/product/guide-ready.webp"
-		focus="left"
-		alt="The last page before a trial: “You’re all set”, the two coding agents that are ready, and a Start the trial button."
-		caption="The last page before you start. The clock starts only when you press the button."
-	/>
-	<p>
-		If you need extra time or breaks, you can ask for an accommodation before you start. The hiring company decides, and
-		you can wait for their answer or start without it.
-	</p>
+	<Part ask title="When does the clock start?">
+		<p class="lead">When you press Start. Before that, take your time and read:</p>
+		<ul>
+			<li>The task brief and the time limit.</li>
+			<li>Which coding agents and models you may use, and your AI budget.</li>
+			<li>The scoring guide, with how much each part counts.</li>
+			<li>What is recorded, in plain words.</li>
+		</ul>
+		<Picture
+			slot="below"
+			src="/product/guide-ready.webp"
+			focus="left"
+			alt="The last page before a trial: “You’re all set”, the two coding agents that are ready, and a Start the trial button."
+			caption="The last page before you start."
+		/>
+	</Part>
 
-	<h2>During the trial</h2>
-	<p>
-		You work in a code editor in your browser, with a terminal and the coding agents the company allowed. It runs in a
-		sandbox made for your session. Java tasks use VS Code instead of our own editor.
-		You can see the time left and how much of your AI budget you've used. Using the agent is expected: how you use it is
-		part of what the company wants to see.
-	</p>
+	<Part ask title="What if I need more time?">
+		<p class="lead">Ask before you start.</p>
+		<p>You can ask for extra time or breaks. The hiring company decides, and you can wait for their answer or start without it.</p>
+	</Part>
 
-	<Figure
-		src="/product/guide-editor.webp"
-		focus="right"
-		alt="The trial editor: project files on the left, main.py in the middle, and the OpenCode agent on the right with a prompt asking for a plan before any code. Time and AI budget left are at the top."
-		caption="The editor: your files, your code and the agent. Time and AI budget left are always at the top."
-	/>
+	<Part ask title="What will I work in?">
+		<p class="lead">A code editor in your browser, with a terminal and the coding agents the company allowed.</p>
+		<p>
+			It runs in a sandbox made for your session. Java tasks use VS Code instead of our own editor. Using the agent is
+			expected: how you use it is part of what the company wants to see.
+		</p>
+		<Picture
+			slot="below"
+			src="/product/guide-editor.webp"
+			focus="right"
+			alt="The trial editor: project files on the left, main.py in the middle, and the OpenCode agent on the right with a prompt asking for a plan before any code. Time and AI budget left are at the top."
+			caption="Your files, your code and the agent. Time and AI budget left are always at the top."
+		/>
+	</Part>
 
-	<h3>What is recorded</h3>
-	<ul>
-		<li>Your prompts to the coding agent and its answers.</li>
-		<li>Edits to the code, including what you paste, and your typing rhythm in ten-second summaries.</li>
-		<li>Terminal commands, their output, and test runs.</li>
-		<li>Snapshots of the code as you go, so your work can be replayed, and restored if something breaks.</li>
-		<li>When you leave the trial's tab and come back, but not where you went.</li>
-		<li>If you move your trial to another device, with that device's network address.</li>
-		<li>In trials with internet access, the sites and package registries your session reached.</li>
-	</ul>
+	<Part ask title="What do you record?">
+		<p class="lead">What you do inside the trial. Nothing else on your computer.</p>
+		<div class="both" slot="below">
+			<div class="prose">
+				<h3>Recorded</h3>
+				<ul>
+					<li>Your prompts to the coding agent and its answers.</li>
+					<li>Edits to the code, including what you paste, and your typing rhythm in ten-second summaries.</li>
+					<li>Terminal commands, their output, and test runs.</li>
+					<li>Snapshots of the code as you go, so your work can be replayed, and restored if something breaks.</li>
+					<li>When you leave the trial’s tab and come back, but not where you went.</li>
+					<li>If you move your trial to another device, with that device’s network address.</li>
+					<li>In trials with internet access, the sites and package registries your session reached.</li>
+				</ul>
+			</div>
+			<div class="prose">
+				<h3>Not recorded</h3>
+				<ul>
+					<li>Your webcam or microphone.</li>
+					<li>Your screen outside the trial’s editor, or anything else on your computer.</li>
+					<li>Voice calls with a reviewer.</li>
+				</ul>
+			</div>
+		</div>
+	</Part>
 
-	<h3>What is not recorded</h3>
-	<ul>
-		<li>Your webcam or microphone.</li>
-		<li>Your screen outside the trial's editor, or anything else on your computer.</li>
-		<li>Voice calls with a reviewer.</li>
-	</ul>
+	<Part ask title="Can someone watch me live?">
+		<p class="lead">Yes, and you always see who it is.</p>
+		<p>
+			Reviewers from the hiring company may follow your editor. They may also ask for a voice call, which you can accept or
+			decline. Calls are not recorded; the replay only notes when a call started and ended.
+		</p>
+	</Part>
 
-	<h3>If a reviewer joins</h3>
-	<p>
-		Reviewers from the hiring company may watch your session live and follow your editor. When they do, you see who is
-		watching. They may also ask for a voice call, which you can accept or decline. Calls are not recorded; the replay only
-		notes when a call started and ended.
-	</p>
+	<Part ask title="Who decides?">
+		<p class="lead">A person at the company, who records the reason. Dialogh never scores or ranks you.</p>
+		<p>
+			Your work is saved and the sandbox is shut down when you submit. Reviewers look at the replay against the scoring
+			guide.
+		</p>
+	</Part>
 
-	<h2>After you submit</h2>
-	<p>
-		Your work is saved and the sandbox is shut down. Reviewers at the hiring company look at the replay against the
-		rubric. Dialogh never scores or ranks you. <strong>A person makes the decision</strong>, and records the reason.
-	</p>
-	<p>You can then:</p>
-	<ul>
-		<li>Watch the replay of your own session.</li>
-		<li>Get a copy of your data, or ask for it to be deleted.</li>
-	</ul>
-	<p>When the company sends its decision, you also get:</p>
-	<ul>
-		<li>Feedback, sent by a person at the company.</li>
-		<li>Every flag raised on your session, and what the reviewer made of it.</li>
-		<li>A way to explain a flag, once for each. The company answers you.</li>
-	</ul>
-	<Figure
-		src="/product/guide-feedback.webp"
-		phone="/product/cand-feedback.webp"
-		alt="A candidate's result page: the company's decision, then feedback on what went well, what to improve and how they used AI."
-		caption="Feedback from the company, whether or not you move forward. The company and candidate here are made up."
-	/>
-	<p>A short practice run before the real trial is <span class="soon !ml-0">Not built yet</span></p>
+	<Part ask title="What do I get back?">
+		<p class="lead">Your own replay, as soon as you’ve submitted. With the decision, you also get:</p>
+		<ul>
+			<li>Feedback, sent by a person at the company.</li>
+			<li>Every flag raised on your session, and what the reviewer made of it.</li>
+			<li>A way to explain a flag, once for each. The company answers you.</li>
+		</ul>
+		<Picture
+			slot="below"
+			src="/product/guide-feedback.webp"
+			phone="/product/cand-feedback.webp"
+			alt="A candidate's result page: the company's decision, then feedback on what went well, what to improve and how they used AI."
+			caption="Feedback from the company, whether or not you move forward. The company and candidate here are made up."
+		/>
+	</Part>
 
-	<h2>Your data</h2>
-	<p>
-		The company that invited you decides how your trial is used and how long it's kept. Dialogh processes it on their
-		behalf. You can export it or ask for it to be deleted from your trial's page. You can also ask the company, or write to us at
-		<a href={`mailto:${site.email}`}>{site.email}</a> and we'll pass it on and help. More in our
-		<a href="/privacy">privacy policy</a>.
-	</p>
+	<Part ask title="Can I practise first?">
+		<p class="lead">Not yet. A short practice run is on our <a href="/roadmap">roadmap</a>.</p>
+	</Part>
 
-	<h2>Questions</h2>
-	<p>
-		If something about a trial is unclear, or something goes wrong during one, write to
-		<a href={`mailto:${site.email}`}>{site.email}</a>. Include the company's name, not your code.
-	</p>
+	<Part ask title="What happens to my data?">
+		<p class="lead">The company that invited you decides how your trial is used and how long it’s kept.</p>
+		<p>
+			Dialogh processes it on their behalf. You can export it or ask for it to be deleted from your trial’s page. You can
+			also ask the company, or write to us at <a href={`mailto:${site.email}`}>{site.email}</a> and we’ll pass it on and help.
+			More in our <a href="/privacy">privacy policy</a>.
+		</p>
+	</Part>
+
+	<Part ask title="Something went wrong. Who do I ask?">
+		<p class="lead">Write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+		<p>Include the company’s name, not your code.</p>
+	</Part>
 </Page>
+
+<style>
+	.both {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 2.5rem clamp(2rem, 6vw, 7rem);
+		margin-top: clamp(2rem, 4vw, 3.5rem);
+	}
+	@media (max-width: 700px) {
+		.both {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

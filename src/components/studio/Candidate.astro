@@ -1,0 +1,117 @@
+---
+// The other side of the table: what a candidate asks, and what we can answer.
+import { Picture } from 'astro:assets';
+import AgentLogo from './AgentLogo.astro';
+import recorded from '../../assets/studio/recorded.png';
+const agents = ['Claude Code', 'Codex', 'OpenCode', 'Pi', 'Hermes', 'OpenClaw'] as const;
+const talk = [
+	['Can I use AI?', 'Yes. It’s expected.'],
+	['When does the clock start?', 'When you press Start, after reading the rules.'],
+	['Is anyone watching?', 'If someone is, you see who.'],
+	['Are you filming me?', 'No. No webcam, no microphone, and calls are never recorded.'],
+	['What if I get flagged?', 'You can watch your own replay and answer it.'],
+];
+---
+
+<section class="sheet cand" aria-labelledby="cand-h">
+	<h2 id="cand-h" class="l">Candidates get straight answers&nbsp;too.</h2>
+	<div class="two">
+		<figure>
+			<div class="phone">
+				<Picture src={recorded} formats={['avif', 'webp']} widths={[400, 716]} sizes="(max-width: 900px) 80vw, 380px" alt="The candidate’s page before the trial. What’s recorded: prompts and answers, code edits, the terminal, pastes, when the tab has focus, sites, packages and changes to where the AI sends requests. Not recorded: webcam, microphone and calls, or anything outside the trial tab." />
+			</div>
+			<figcaption class="s quiet">What a candidate reads before starting.</figcaption>
+		</figure>
+		<dl>
+			{talk.map(([q, a]) => (
+				<div>
+					<dt class="ask" data-ask><span>{q}</span></dt>
+					<dd class="m">
+						{a}
+						{q === 'Can I use AI?' && (
+							<span class="agents" role="img" aria-label={agents.join(', ')}>
+								{agents.map((name) => <span><AgentLogo name={name} /></span>)}
+							</span>
+						)}
+					</dd>
+				</div>
+			))}
+		</dl>
+	</div>
+	<p class="more b"><a href="/candidates">Read the full candidate guide</a></p>
+</section>
+
+<style>
+	.cand {
+		padding: clamp(4rem, 9vw, 8rem) calc(var(--pad) - var(--frame));
+	}
+	.l {
+		max-width: 11em;
+	}
+	.two {
+		display: grid;
+		grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+		gap: clamp(3rem, 9vw, 10rem);
+		align-items: start;
+		margin-top: clamp(3.5rem, 7vw, 7rem);
+	}
+	figure {
+		position: sticky;
+		top: 2rem;
+	}
+	.phone {
+		overflow: hidden;
+		border-radius: 2rem;
+		border: 0.5rem solid #f0ece4;
+		background: var(--paper);
+		padding: 0.75rem 0.25rem 1rem;
+	}
+	.phone :global(img) {
+		width: 100%;
+	}
+	figcaption {
+		margin-top: 1rem;
+	}
+	dl > div + div {
+		margin-top: 2.5rem;
+	}
+	dd {
+		max-width: 19em;
+		text-wrap: pretty;
+		margin-top: 1.25rem;
+	}
+	.agents {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin-top: 1rem;
+	}
+	.agents span {
+		width: clamp(2.6rem, 11vw, 3.25rem);
+		aspect-ratio: 1;
+		padding: 0.7rem;
+		border-radius: 99px;
+		background: #f0ece4;
+	}
+	.agents :global(svg) {
+		width: 100%;
+		height: 100%;
+	}
+	.more {
+		margin-top: 3rem;
+		text-align: right;
+	}
+	@media (max-width: 900px) {
+		.two {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		figure {
+			position: static;
+			order: 2;
+			max-width: 22rem;
+		}
+		.more {
+			text-align: left;
+		}
+	}
+</style>

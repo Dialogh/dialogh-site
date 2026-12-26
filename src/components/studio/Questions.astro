@@ -1,0 +1,79 @@
+---
+// The questions left. Opening one is asking it, so it turns into a bubble.
+const qs = [
+	['Can you catch someone using a second computer?', 'No. Dialogh shows what happened inside the trial and points out things worth asking about, such as a large paste from outside.'],
+	['Who pays for the AI?', 'You do, directly to your AI provider with your own key. A hard limit for each candidate stops overspending.'],
+	['Do I need to be an engineer?', 'Not to set up a trial or send invites. An engineer should review the work.'],
+	['Can we use our own code?', 'Yes. Upload it as a file. There’s no direct GitHub import yet.'],
+	['Where does our data live?', 'On Amazon Web Services in Mumbai, India. Candidate workspaces run on E2B in the United States and are removed after they submit. We keep data for a year unless you choose otherwise. <a href="/security">Security</a> and <a href="/sub-processors">sub-processors</a> have the details.'],
+	['What isn’t ready yet?', 'SOC 2, single sign-on, hiring-system and Slack integrations, and a price after the pilot. We have no customers to name yet either: you’d be one of the first five. <a href="/roadmap">See the roadmap</a>.'],
+];
+---
+
+<section class="qs" id="questions" aria-labelledby="qs-h">
+	<h2 id="qs-h" class="l">Ask us the hard&nbsp;ones.</h2>
+	<div>
+		{qs.map(([q, a]) => (
+			<details name="q">
+				<summary class="m"><span>{q}</span></summary>
+				<p class="b" set:html={a} />
+			</details>
+		))}
+	</div>
+</section>
+
+<style>
+	.qs {
+		margin-top: clamp(6rem, 13vw, 12rem);
+	}
+	.qs > div {
+		margin-top: clamp(2rem, 4vw, 4rem);
+	}
+	summary {
+		display: flex;
+		padding: 0.4rem 0;
+		list-style: none;
+		cursor: pointer;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	summary span {
+		padding: 0.45em 0;
+		border-radius: 1.5em;
+		transition: background-color 160ms, color 160ms, padding 300ms var(--out);
+	}
+	summary:hover span {
+		color: var(--indigo);
+	}
+	details[open] {
+		padding-bottom: 2rem;
+	}
+	details[open] summary {
+		justify-content: flex-end;
+	}
+	details[open] summary span {
+		padding: 0.55em 1em 0.6em;
+		background: var(--indigo);
+		color: var(--paper);
+	}
+	details p {
+		max-width: 36em;
+		margin-top: 0.75rem;
+		font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+		line-height: 1.4;
+		letter-spacing: -0.015em;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		details[open] summary span {
+			animation: ask 380ms var(--out);
+			transform-origin: 100% 100%;
+		}
+	}
+	@keyframes ask {
+		from {
+			opacity: 0;
+			transform: scale(0.75);
+		}
+	}
+</style>

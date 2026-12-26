@@ -1,0 +1,11 @@
+---
+// A question. Always a person speaking, so always this bubble, on the right.
+interface Props {
+	as?: 'h2' | 'h3' | 'p';
+	id?: string;
+	class?: string;
+}
+const { as: Tag = 'h2', id, class: cls } = Astro.props;
+---
+
+<Tag id={id} class:list={['ask', cls]} data-ask><span><slot /></span></Tag>

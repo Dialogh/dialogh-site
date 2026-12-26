@@ -1,5 +1,5 @@
 ---
-title: What we record in a trial, and what we don't
+title: What we record in a trial, and what we don’t
 description: The full list, why each thing is on it, and the parts that people might not like.
 date: 2026-12-26
 draft: true

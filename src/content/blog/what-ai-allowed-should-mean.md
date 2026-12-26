@@ -1,6 +1,6 @@
 ---
 title: What “AI allowed” should mean in a hiring test
-description: Two words don't tell a candidate what they may use, or how they'll be judged. Here is what to write instead.
+description: Two words don’t tell a candidate what they may use, or how they’ll be judged. Here is what to write instead.
 date: 2026-12-26
 draft: true
 ---

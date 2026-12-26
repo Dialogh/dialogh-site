@@ -1,0 +1,43 @@
+---
+// Who decides. The other half of the evidence: a person's judgement, in writing.
+import Ask from './Ask.astro';
+import Shot from './Shot.astro';
+import score from '../../assets/studio/score.png';
+import scorePhone from '../../assets/studio/score-phone.png';
+---
+
+<section class="sheet decide" aria-labelledby="decide-h">
+	<Ask id="decide-h">So who passes?</Ask>
+	<p class="xl">You decide.</p>
+	<div class="cols">
+		<div class="text">
+			<p class="m">Dialogh never scores or ranks anyone. A named person on your team writes the reason.</p>
+			<a href="#pilot" class="btn">Request a pilot</a>
+		</div>
+		<Shot wide={score} phone={scorePhone} alt="A scoring guide. For breaking down the problem, the reviewer chose 2 of 4 and wrote: Asked the agent for the whole app in one go, then fixed it." />
+	</div>
+</section>
+
+<style>
+	.decide {
+		padding: clamp(4rem, 9vw, 8rem) calc(var(--pad) - var(--frame)) clamp(4rem, 9vw, 8rem);
+	}
+	.xl {
+		margin: clamp(2rem, 4vw, 4rem) 0 clamp(2.5rem, 6vw, 6rem) -0.05em;
+	}
+	.cols {
+		display: grid;
+		grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		gap: 1.5rem clamp(2rem, 5vw, 5rem);
+		align-items: end;
+	}
+	.btn {
+		margin-top: 2rem;
+	}
+	@media (max-width: 900px) {
+		.cols {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 3rem;
+		}
+	}
+</style>

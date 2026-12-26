@@ -1,0 +1,382 @@
+@import '@fontsource-variable/hanken-grotesk';
+
+/* Dialogh, "you can see a conversation". Brand guide v1.0: Void and Paper do
+   the work, one family, big type at -5%, 8px steps, fully round = someone is
+   talking or you can press it. Indigo is a person, Orchid is the AI. */
+:root {
+	--void: #000;
+	--paper: #fffcf6;
+	--indigo: #312dd1;
+	--orchid: #ffa7e1;
+	--g10: #1a1918;
+	--g20: #333231;
+	--g70: #b3b0ac;
+	--quiet: #5c5a57; /* quiet text on Paper, 6.7:1 */
+	--pad: clamp(1.25rem, 5vw, 5rem);
+	--frame: clamp(0.5rem, 1.1vw, 1rem);
+	--round: 1.5rem;
+	--xl: clamp(4.5rem, 17.4vw, 17.5rem);
+	--l: clamp(2.5rem, 5.7vw, 5.75rem);
+	--m: clamp(1.5rem, 2.5vw, 2.375rem);
+	--b: clamp(1.0625rem, 1.3vw, 1.25rem);
+	--s: 0.9375rem;
+	--out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+*,
+::before,
+::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+html {
+	background: var(--void);
+	color: var(--paper);
+	color-scheme: light;
+	font-family: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+	font-size: 100%;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	-webkit-text-size-adjust: 100%;
+	scroll-padding-top: 2rem;
+	overflow-x: clip;
+}
+body {
+	overflow-x: clip;
+}
+img,
+svg,
+video {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+a {
+	color: inherit;
+	text-underline-offset: 0.18em;
+	text-decoration-thickness: 1px;
+}
+a:hover {
+	text-decoration-thickness: 2px;
+}
+h1,
+h2,
+h3 {
+	font-weight: 400;
+	text-wrap: balance;
+}
+p {
+	text-wrap: pretty;
+}
+ul,
+ol {
+	list-style: none;
+}
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+:focus-visible {
+	outline: 3px solid var(--indigo);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+::selection {
+	background: var(--orchid);
+	color: var(--void);
+}
+.hidden {
+	display: none !important;
+}
+.sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.skip:focus {
+	position: fixed;
+	z-index: 50;
+	top: 1rem;
+	left: 1rem;
+	width: auto;
+	height: auto;
+	clip-path: none;
+	padding: 0.75rem 1.25rem;
+	border-radius: 99px;
+	background: var(--paper);
+	color: var(--void);
+}
+
+/* Type */
+.xl {
+	font-size: var(--xl);
+	line-height: 0.86;
+	letter-spacing: -0.065em;
+}
+.l {
+	font-size: var(--l);
+	line-height: 1;
+	letter-spacing: -0.05em;
+}
+.m {
+	font-size: var(--m);
+	line-height: 1.2;
+	letter-spacing: -0.03em;
+}
+.b {
+	font-size: var(--b);
+	line-height: 1.5;
+}
+.s {
+	font-size: var(--s);
+	line-height: 1.45;
+}
+
+/* Paper inside a Void frame, like looking through an opening. */
+.sheet {
+	margin-inline: var(--frame);
+	border-radius: var(--round);
+	background: var(--paper);
+	color: var(--void);
+}
+.sheet .quiet,
+.open.paper .quiet {
+	color: var(--quiet);
+}
+.dark {
+	--indigo-ring: var(--orchid);
+}
+.dark :focus-visible {
+	outline-color: var(--orchid);
+}
+.quiet {
+	color: var(--g70);
+}
+
+.ask {
+	display: flex;
+	justify-content: flex-end;
+}
+.ask > span {
+	max-width: 22em;
+	padding: 0.62em 1em 0.68em;
+	border-radius: 1.5em;
+	background: var(--indigo);
+	color: var(--paper);
+	font-size: var(--m);
+	line-height: 1.15;
+	letter-spacing: -0.03em;
+	transform-origin: 100% 100%;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 3.25rem;
+	padding: 0.75rem 1.6rem;
+	border: 0;
+	border-radius: 99px;
+	background: var(--void);
+	color: var(--paper);
+	font-size: 1.0625rem;
+	font-weight: 500;
+	line-height: 1.2;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	touch-action: manipulation;
+	transition: background-color 160ms, transform 160ms;
+}
+.btn:hover {
+	background: var(--g20);
+}
+.btn:active {
+	transform: scale(0.97);
+}
+.btn[disabled] {
+	opacity: 0.6;
+	cursor: default;
+}
+.btn:focus-visible {
+	border-radius: 99px;
+}
+
+/* Forms: asked as questions, answered on a line. */
+.f {
+	padding: 1.1rem 0 0;
+	border-top: 1px solid var(--void);
+}
+.f + .f {
+	margin-top: 0.5rem;
+}
+.f:focus-within {
+	border-color: var(--indigo);
+	box-shadow: inset 0 2px 0 var(--indigo);
+}
+.f label {
+	display: block;
+	font-size: var(--b);
+	line-height: 1.3;
+}
+.f :is(input, select, textarea) {
+	display: block;
+	width: 100%;
+	min-height: 3.5rem;
+	padding: 0.35rem 0 0.9rem;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	font-size: clamp(1.375rem, 2.2vw, 2rem);
+	line-height: 1.25;
+	letter-spacing: -0.03em;
+	color: var(--indigo);
+	appearance: none;
+}
+.f textarea {
+	resize: vertical;
+}
+/* The whole row shows focus, with a line above and the label beside it. */
+.f :focus-visible {
+	outline: none;
+}
+.f select {
+	cursor: pointer;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='12' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='m2 2 8 8 8-8'/%3E%3C/svg%3E") no-repeat right 0.25rem top 1.1rem;
+}
+.f select:invalid {
+	color: var(--quiet);
+}
+.f option {
+	color: var(--void);
+	background: var(--paper);
+	font-size: 1rem;
+}
+.send {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem 1.5rem;
+	margin-top: 1.5rem;
+}
+.lead .btn {
+	min-height: 4rem;
+	padding-inline: 2.25rem;
+	font-size: 1.25rem;
+}
+.err {
+	margin-top: 1.25rem;
+	color: #a01c14;
+}
+.done .b {
+	margin-top: 1.5rem;
+}
+
+@media (max-width: 600px) {
+	.ask > span {
+		font-size: 1.375rem;
+	}
+}
+
+/* A question arrives the way a message does; its answer opens from the left.
+   Everything is in place without JavaScript or with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+	.js .ask > span {
+		transition: opacity 260ms, transform 420ms var(--out);
+	}
+	.js .ask:not(.in) > span {
+		opacity: 0;
+		transform: scale(0.7);
+	}
+	.js [data-open] {
+		transition: clip-path 900ms var(--out);
+		clip-path: inset(0 0 0 0 round var(--open-r, 0px));
+	}
+	.js [data-open]:not(.in) {
+		clip-path: inset(0 100% 0 0 round var(--open-r, 0px));
+	}
+}
+
+/* Writing on inner pages and in posts. */
+.prose {
+	font-size: clamp(1.125rem, 1.35vw, 1.3125rem);
+	line-height: 1.5;
+	letter-spacing: -0.01em;
+}
+.prose > :first-child {
+	margin-top: 0;
+}
+.prose > :is(p, ul, ol) {
+	margin-top: 1.25em;
+}
+.prose > p {
+	max-width: 38em;
+}
+.prose > .lead {
+	font-size: var(--m);
+	line-height: 1.22;
+	letter-spacing: -0.03em;
+}
+.prose strong {
+	font-weight: 600;
+}
+.prose li {
+	padding: 0.7em 0;
+	border-top: 1px solid rgb(0 0 0 / 0.16);
+}
+.prose > :is(h2, h3) {
+	margin-top: 2em;
+	font-size: 1.625rem;
+	line-height: 1.15;
+	letter-spacing: -0.035em;
+}
+.prose > h2 {
+	margin-top: 2.2em;
+	font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+}
+.prose > :is(h2, h3) + * {
+	margin-top: 0.8em;
+}
+.prose blockquote {
+	margin-top: 1.5em;
+	padding: 1.4em 1.6em 1.5em;
+	border-radius: var(--round);
+	background: #f0ece4;
+}
+.prose blockquote p + p {
+	margin-top: 0.9em;
+}
+.tag {
+	display: inline-block;
+	padding: 0.3em 0.85em 0.35em;
+	border: 1px solid currentColor;
+	border-radius: 99px;
+	font-size: 0.9375rem;
+	line-height: 1.2;
+	letter-spacing: 0;
+	white-space: nowrap;
+	vertical-align: 0.2em;
+}
+
+.meta .tag {
+	margin-left: 0.4rem;
+}
+.meta {
+	margin-top: 1.5rem;
+}
+.prose > table {
+	margin-top: 2.75rem;
+}
+/* A section already starts with a line; its list doesn't add a second. */
+.prose > ul:first-child > li:first-child,
+.prose > [data-lead]:first-child form > div:first-of-type {
+	padding-top: 0;
+	border-top: 0;
+}

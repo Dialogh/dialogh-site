@@ -1,0 +1,102 @@
+---
+// The companies that handle data: a table on wide screens, a block each on
+// phones. The roles keep it a table for screen readers either way.
+import type { Provider } from '../../content/providers';
+interface Props {
+	items: Provider[];
+	label: string;
+}
+const { items, label } = Astro.props;
+---
+
+<table role="table" aria-label={label}>
+	<thead role="rowgroup">
+		<tr role="row">
+			{['Company', 'What it does', 'What data', 'Where', 'Terms'].map((h) => <th role="columnheader" scope="col" class="s quiet">{h}</th>)}
+		</tr>
+	</thead>
+	<tbody role="rowgroup">
+		{items.map((p) => (
+			<tr role="row">
+				<th role="rowheader" scope="row" class="m">{p.name}</th>
+				<td role="cell" data-l="Does">{p.does}</td>
+				<td role="cell" data-l="Data">{p.data}</td>
+				<td role="cell" data-l="Where">{p.where}</td>
+				<td role="cell" data-l="Terms"><a href={p.link.href} rel="noopener">{p.link.label}</a></td>
+			</tr>
+		))}
+	</tbody>
+</table>
+
+<style>
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		table-layout: fixed;
+	}
+	th {
+		font-weight: 400;
+	}
+	th,
+	td {
+		padding: 1.25rem 2rem 1.25rem 0;
+		border-top: 1px solid var(--void);
+		text-align: left;
+		vertical-align: top;
+	}
+	thead th {
+		padding-block: 0 0.75rem;
+		border: 0;
+	}
+	tbody th {
+		padding-top: 1.05rem;
+	}
+	th:first-child {
+		width: 22%;
+	}
+	th:nth-child(4) {
+		width: 16%;
+	}
+	th:last-child {
+		width: 17%;
+	}
+	@media (max-width: 900px) {
+		thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+		table,
+		tbody,
+		tr,
+		tbody th,
+		td {
+			display: block;
+			width: auto !important;
+		}
+		tr {
+			padding: 1.25rem 0 1.5rem;
+			border-top: 1px solid var(--void);
+		}
+		tbody th,
+		td {
+			padding: 0;
+			border: 0;
+		}
+		tbody th {
+			margin-bottom: 0.75rem;
+			font-size: 1.625rem;
+		}
+		td {
+			display: grid;
+			grid-template-columns: 4.25rem minmax(0, 1fr);
+			margin-top: 0.35rem;
+		}
+		td::before {
+			content: attr(data-l);
+			color: var(--quiet);
+		}
+	}
+</style>

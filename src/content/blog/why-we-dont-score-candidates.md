@@ -1,6 +1,6 @@
 ---
-title: Why Dialogh doesn't score candidates
-description: An automatic score would be easy to sell. Here is why we don't make one, and what it costs the people who use Dialogh.
+title: Why Dialogh doesn’t score candidates
+description: An automatic score would be easy to sell. Here is why we don’t make one, and what it costs the people who use Dialogh.
 date: 2026-12-26
 draft: true
 ---

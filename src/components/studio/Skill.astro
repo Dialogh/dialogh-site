@@ -1,0 +1,160 @@
+---
+// What working well with AI looks like, drawn with the same four marks as the
+// opening: a bubble asks, Orchid is the AI, black is by hand, a ring checks.
+const row = (y: number, x: number, w: number) => ({ y, x, w });
+---
+
+<section class="sheet skill" aria-labelledby="skill-h">
+	<h2 id="skill-h" class="l">Working with AI is a skill. Here’s what it looks&nbsp;like.</h2>
+	<ul>
+		<li data-skill>
+			<svg viewBox="0 0 560 360" aria-hidden="true">
+				<g class="pop">
+					<rect x="190" y="24" width="370" height="172" rx="66" class="say" />
+					<text x="232" y="98">What could go</text>
+					<text x="232" y="152">wrong here?</text>
+				</g>
+				{[row(236, 0, 250), row(268, 34, 190), row(300, 34, 268), row(332, 0, 160)].map((r) => <rect x={r.x} y={r.y} width={r.w} height="16" rx="8" class="ai" />)}
+			</svg>
+			<h3 class="m">They think before they build.</h3>
+		</li>
+		<li data-skill>
+			<svg viewBox="0 0 560 360" aria-hidden="true">
+				<defs><clipPath id="lens"><circle cx="330" cy="180" r="118" /></clipPath></defs>
+				{Array.from({ length: 11 }, (_, i) => <rect x={[0, 34, 34, 68, 68, 34, 0, 34, 68, 34, 0][i]} y={12 + i * 32} width={[310, 380, 250, 420, 300, 360, 240, 400, 330, 210, 280][i]} height="16" rx="8" class="ai" />)}
+				<g class="lens">
+					<circle cx="330" cy="180" r="118" class="glass" />
+					<g clip-path="url(#lens)">
+						<rect x="180" y="96" width="210" height="34" rx="17" class="ai" />
+						<rect x="236" y="163" width="260" height="34" rx="17" class="ai" />
+						<rect x="236" y="230" width="150" height="34" rx="17" class="ai" />
+					</g>
+					<circle cx="330" cy="180" r="118" class="ring" />
+				</g>
+			</svg>
+			<h3 class="m">They check what comes back.</h3>
+		</li>
+		<li data-skill>
+			<svg viewBox="0 0 560 360" aria-hidden="true">
+				{[row(12, 0, 300), row(44, 34, 380), row(76, 34, 240)].map((r) => <rect x={r.x} y={r.y} width={r.w} height="16" rx="8" class="ai" />)}
+				{[row(108, 68, 330), row(140, 68, 260), row(172, 68, 380), row(204, 68, 210)].map((r) => <rect x={r.x} y={r.y} width={r.w} height="16" rx="8" class="ai gone" />)}
+				{[row(236, 34, 160), row(268, 0, 120)].map((r) => <rect x={r.x} y={r.y} width={r.w} height="16" rx="8" class="ai" />)}
+				<g class="pop">
+					<rect x="256" y="244" width="304" height="104" rx="52" class="say" />
+					<text x="298" y="311">Put it back.</text>
+				</g>
+			</svg>
+			<h3 class="m">They say no when it’s wrong.</h3>
+		</li>
+		<li data-skill>
+			<svg viewBox="0 0 560 360" aria-hidden="true">
+				{[row(12, 0, 280), row(44, 34, 360), row(76, 34, 210)].map((r) => <rect x={r.x} y={r.y} width={r.w} height="16" rx="8" class="ai" />)}
+				{[row(116, 0, 400), row(160, 60, 440), row(204, 60, 300)].map((r, i) => <rect x={r.x} y={r.y} width={r.w} height="28" rx="14" class="hand draw" style={`--n:${i}`} />)}
+				<path d="M378 192h20M378 244h20M388 192v52" class="caret" />
+				{[row(268, 34, 330), row(300, 34, 180), row(332, 0, 240)].map((r) => <rect x={r.x} y={r.y} width={r.w} height="16" rx="8" class="ai" />)}
+			</svg>
+			<h3 class="m">They know when to do it themselves.</h3>
+		</li>
+	</ul>
+	<p class="b quiet">You can see all of it in a trial.</p>
+</section>
+
+<style>
+	.skill {
+		margin-top: var(--frame);
+		padding: clamp(4rem, 9vw, 8rem) calc(var(--pad) - var(--frame));
+	}
+	.l {
+		max-width: 12.5em;
+	}
+	ul {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(3.5rem, 7vw, 7rem) clamp(3rem, 11vw, 12rem);
+		margin-top: clamp(3.5rem, 7vw, 7rem);
+	}
+	svg {
+		width: 100%;
+	}
+	.m {
+		margin-top: 1.75rem;
+	}
+	.skill > .b {
+		margin-top: clamp(3rem, 6vw, 6rem);
+	}
+	text {
+		fill: var(--paper);
+		font-size: 47px;
+		letter-spacing: -0.03em;
+	}
+	.say {
+		fill: var(--indigo);
+	}
+	.ai {
+		fill: var(--orchid);
+	}
+	.hand {
+		fill: var(--void);
+	}
+	.glass {
+		fill: var(--paper);
+	}
+	.ring {
+		fill: none;
+		stroke: var(--void);
+		stroke-width: 18;
+	}
+	/* Taken out again: only the outline is left. */
+	.gone {
+		fill: var(--paper);
+		stroke: #d987ba;
+		stroke-width: 2;
+		stroke-dasharray: 7 6;
+	}
+	.caret {
+		fill: none;
+		stroke: var(--indigo);
+		stroke-width: 5;
+		stroke-linecap: round;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.pop {
+			transform-box: fill-box;
+			transform-origin: 100% 100%;
+			transition: transform 520ms var(--out) 250ms, opacity 200ms 250ms;
+		}
+		:global(.js) li:not(:global(.in)) .pop {
+			transform: scale(0.6);
+			opacity: 0;
+		}
+		.lens {
+			transition: transform 1100ms var(--out) 150ms;
+		}
+		:global(.js) li:not(:global(.in)) .lens {
+			transform: translate(-190px, -40px);
+		}
+		.gone {
+			transition: fill 400ms 700ms;
+		}
+		:global(.js) li:not(:global(.in)) .gone {
+			fill: var(--orchid);
+		}
+		.draw {
+			transform-box: fill-box;
+			transform-origin: 0 50%;
+			transition: transform 480ms var(--out) calc(200ms + var(--n) * 260ms);
+		}
+		:global(.js) li:not(:global(.in)) .draw {
+			transform: scaleX(0);
+		}
+	}
+	@media (max-width: 700px) {
+		ul {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 4.5rem;
+		}
+		.m {
+			margin-top: 1.25rem;
+		}
+	}
+</style>

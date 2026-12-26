@@ -1,0 +1,165 @@
+---
+// We tell candidates what we note about them, so we do the same here. The
+// notes are made in this tab only: never stored, never sent. Needs scripts;
+// without them there is nothing to show, so nothing is shown.
+---
+
+<section class="visit dark" id="visit" aria-labelledby="visit-h" data-visit>
+	<div class="head">
+		<h2 id="visit-h" class="l">And here’s what we noted about&nbsp;you.</h2>
+		<p class="b quiet">They never leave this tab.</p>
+	</div>
+	<div class="track" data-track aria-hidden="true"></div>
+	<ol class="log m" data-log></ol>
+</section>
+
+<div class="pill s" data-pill>
+	<a href="#visit" class="time"><i aria-hidden="true"></i><span>Notes on your visit</span> <time data-clock>0:00</time></a>
+	<a href="#pilot" class="cta">Request a pilot</a>
+</div>
+
+<style>
+	:global(html:not(.js)) .visit {
+		display: none;
+	}
+	.visit {
+		padding: clamp(5rem, 10vw, 9rem) var(--pad) clamp(6rem, 12vw, 10rem);
+	}
+	.head {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+		gap: 1.5rem 3rem;
+		align-items: end;
+	}
+	.track {
+		position: relative;
+		height: clamp(5.5rem, 11vw, 9.5rem);
+		margin-top: clamp(2.5rem, 5vw, 4.5rem);
+		border-radius: var(--round);
+		background: var(--paper);
+		overflow: hidden;
+	}
+	.track :global(i) {
+		position: absolute;
+		top: 50%;
+		translate: -50% -50%;
+	}
+	.track :global(.read) {
+		width: 6px;
+		height: 46%;
+		border-radius: 99px;
+		background: var(--void);
+	}
+	.track :global(.asked) {
+		width: 2.75rem;
+		height: 1.5rem;
+		border-radius: 99px;
+		background: var(--indigo);
+	}
+	.track :global(.opened) {
+		width: 1.6rem;
+		height: 1.6rem;
+		border: 5px solid var(--void);
+		border-radius: 99px;
+		background: var(--paper);
+	}
+	.log {
+		margin-top: 2.5rem;
+	}
+	.log :global(li) {
+		display: grid;
+		grid-template-columns: 2.7em minmax(0, 1fr);
+		margin-top: 0.35rem;
+	}
+	.log :global(time) {
+		color: var(--g70);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0;
+	}
+
+	/* Always in sight, the way a candidate always sees the time left. */
+	.pill {
+		position: fixed;
+		z-index: 10;
+		right: max(1rem, calc(var(--frame) + 0.5rem));
+		bottom: max(1rem, env(safe-area-inset-bottom));
+		display: flex;
+		align-items: center;
+		padding: 0.3rem;
+		border-radius: 99px;
+		background: var(--g20);
+		color: var(--paper);
+		white-space: nowrap;
+		transition: transform 420ms var(--out), visibility 420ms;
+	}
+	.pill:not(.on) {
+		visibility: hidden;
+		transform: translateY(6rem);
+	}
+	.pill a {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 2.75rem;
+		padding: 0 1rem;
+		border-radius: 99px;
+		text-decoration: none;
+	}
+	.pill i {
+		width: 0.875rem;
+		height: 0.875rem;
+		border: 3px solid var(--orchid);
+		border-radius: 99px;
+	}
+	.pill time {
+		min-width: 2.4em;
+		font-variant-numeric: tabular-nums;
+	}
+	.pill .cta {
+		background: var(--paper);
+		color: var(--void);
+		font-weight: 500;
+	}
+	.pill .cta:hover {
+		background: var(--g70);
+	}
+	:global(html:not(.js)) .pill {
+		display: none;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.pill {
+			transition: none;
+		}
+	}
+	@media (max-width: 900px) {
+		.head {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		/* The menu holds both links here. */
+		.pill {
+			display: none;
+		}
+	}
+</style>
+
+<script>
+	import { arrive, note, clock, watch } from './visit';
+	arrive();
+	watch();
+	// Changing a word in the trial sentence.
+	const say: Record<string, (v: string) => string> = {
+		task: (v) => `You gave them ${v}.`,
+		time: (v) => `You set the trial to ${v}.`,
+		agent: (v) => `You picked ${v}.`,
+		money: (v) => `You set the AI budget to ${v}.`,
+	};
+	document.addEventListener('pick', (e) => {
+		const { kind, text } = (e as CustomEvent).detail;
+		note('asked', say[kind](text));
+	});
+	document.querySelectorAll('details').forEach((d) =>
+		d.addEventListener('toggle', () => d.open && note('asked', `You asked: “${d.querySelector('summary')!.textContent!.trim()}”`)),
+	);
+	document.querySelector('.player video')?.addEventListener('play', () => note('opened', 'You watched the walkthrough.'), { once: true });
+	clock();
+</script>
