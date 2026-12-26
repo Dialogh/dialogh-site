@@ -7,7 +7,7 @@ export const steps = [
 	{
 		icon: 'file',
 		tab: 'The task',
-		sub: 'From your job description',
+		sub: 'From the job itself',
 		heading: 'Start with the work you need done.',
 		body: 'Build something new, or fix existing code. Dialogh drafts the task from your job description and tests it before anyone sees it.',
 		points: ['Or bring your own repo', 'Judged by your team, with tests or checks', 'Sized to your time limit'],
@@ -21,12 +21,20 @@ export const steps = [
 		points: ['You pay the provider at cost', 'A hard stop per candidate', 'Shown before the clock starts'],
 	},
 	{
-		icon: 'replay',
-		tab: 'The replay',
-		sub: 'Every step on record',
-		heading: 'Every step, on one replay.',
-		body: 'Prompts, edits, commands and test runs. Scrub to any moment and see the code as it was.',
-		points: ['Where each line came from', 'Flags that give their reason', 'Watch live, or call'],
+		icon: 'steps',
+		tab: 'How they worked',
+		sub: 'In plain words',
+		heading: 'Read how they worked.',
+		body: 'What they read, what they asked the AI, what it changed, and whether they tested it. Open any step to see that moment.',
+		points: ['Every prompt and answer', 'Which lines the AI wrote', 'Things worth asking about'],
+	},
+	{
+		icon: 'columns',
+		tab: 'Side by side',
+		sub: 'Up to four people',
+		heading: 'Compare the same facts.',
+		body: 'Their notes, results, time and use of AI, next to each other.',
+		points: ['In alphabetical order', 'No ranking', 'Your reviewers’ scores included'],
 	},
 	{
 		icon: 'check',
@@ -34,7 +42,7 @@ export const steps = [
 		sub: 'People decide',
 		heading: 'The evidence is there. A person decides.',
 		body: 'Your reviewers score with your guide, beside the work itself. Dialogh gives no score and no ranking.',
-		points: ['Compare up to four candidates', 'A decision with its reason', 'Feedback a person sends'],
+		points: ['Automatic checks beside it', 'A decision with its reason', 'Feedback a person sends'],
 	},
 ] as const;
 

@@ -53,29 +53,6 @@ const sub = 'mx-auto mt-5 max-w-xl text-lg text-ink/65';
 			</div>
 		</section>
 
-		<!-- Pilot form -->
-		<section id="pilot" class:list={[gap, wrap]} aria-labelledby="pilot-h">
-			<div class="text-center">
-				<Wipe id="pilot-h" class={h2} lines={['Try it on your next hire.', { text: 'We’ll set it up with you.', muted: true }]} />
-				<p class={sub}>We're looking for our first teams. You'd run a real hiring round, with our help.</p>
-			</div>
-			<div class="reveal mx-auto mt-12 max-w-2xl rounded-3xl border border-ink/10 bg-white p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.2)] sm:p-9">
-				<PilotForm />
-			</div>
-			<!-- Other roles: say plainly that they aren't built. -->
-			<details id="waitlist" class="group mx-auto mt-6 max-w-2xl rounded-3xl border border-ink/10 p-6 sm:px-9">
-				<summary class="flex cursor-pointer list-none items-center justify-between gap-6 [&::-webkit-details-marker]:hidden">
-					<span>
-						<span class="block font-medium">Hiring for another role, or not hiring yet?</span>
-						<span class="mt-1 block text-ink/65">Dialogh is for engineering roles today. Tell us what else you'd use it for.</span>
-					</span>
-					<svg class="size-5 shrink-0 transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-				</summary>
-				<div class="mt-7"><WaitlistForm /></div>
-				<p class="mt-5 text-sm text-ink/60"><a href="/roadmap" class="underline underline-offset-2 hover:text-ink">See what works today and what's next</a></p>
-			</details>
-		</section>
-
 		<!-- How it works -->
 		<section id="how" class:list={[gap, wrap]} aria-labelledby="how-h">
 			<div class="text-center">
@@ -84,54 +61,52 @@ const sub = 'mx-auto mt-5 max-w-xl text-lg text-ink/65';
 			</div>
 			<div class="mt-14">
 				<Tabs id="how" label="How Dialogh works" items={[...steps].map((s) => ({ ...s, points: [...s.points] }))}>
-					<Shot slot="v0" class="rounded-tl-2xl" src="/product/task.webp" alt="A trial's task tab: the Clinic Slot Booking brief, marked as tested, as candidates will read it." />
-					<Shot slot="v1" class="rounded-tl-2xl" src="/product/rules.webp" alt="Trial settings: the allowed model, the allowed coding agent, and a $10 AI budget per candidate." />
-					<Shot slot="v2" class="rounded-tl-2xl" src="/product/replay.webp" alt="The replay of a candidate's session: their files, the code at 13:52, the prompt they sent the agent, and the timeline." />
-					<Shot slot="v3" class="rounded-tl-2xl" src="/product/decision.webp" alt="The decision tab: Advance, with the reviewer's reason, next to the checks and rubric totals." />
+					<Shot slot="v0" class="rounded-tl-2xl max-sm:w-[155%] max-sm:max-w-none" src="/product/task.webp" alt="A trial's task tab: the Clinic Slot Booking brief, marked as tested, as candidates will read it." />
+					<Shot slot="v1" class="rounded-tl-2xl max-sm:w-[155%] max-sm:max-w-none" src="/product/rules.webp" alt="Trial settings: which coding agents are allowed, and a $10 AI budget per candidate." />
+					<Shot slot="v2" class="rounded-tl-2xl max-sm:w-[155%] max-sm:max-w-none" src="/product/work.webp" alt="How a candidate worked, in order: what they read, the prompt they gave the AI, the files it changed and the tests that ran." />
+					<Shot slot="v3" class="rounded-tl-2xl max-sm:w-[155%] max-sm:max-w-none" src="/product/compare.webp" alt="Two candidates side by side in alphabetical order: their notes, checks passed, time and use of AI." />
+					<Shot slot="v4" class="rounded-tl-2xl max-sm:w-[155%] max-sm:max-w-none" src="/product/decision.webp" alt="The decision page: Advance, with the reviewer's reason, next to the checks and rubric total." />
 				</Tabs>
 			</div>
 		</section>
 
-		<!-- Old way vs Dialogh -->
-		<section class:list={[gap]} aria-labelledby="why-h">
-			<!-- A dark scene: the hands behind the heading, fading into Void. -->
+		<!-- Old way vs Dialogh: one dark scene, the hands behind the comparison. -->
+		<section class={gap} aria-labelledby="why-h">
 			<div class="p-2 sm:p-3 md:p-4">
-				<div class="relative flex min-h-[88svh] flex-col overflow-hidden rounded-3xl bg-ink px-5 pt-20 pb-20 text-center text-cream sm:pt-24">
-					<SceneArt src={hands} class="top-[34%]" fy="45%" />
-					<div class="pointer-events-none absolute inset-x-0 top-0 h-[62%] bg-gradient-to-b from-black from-55% to-transparent" aria-hidden="true" />
-					<div class="relative">
+				<div class="relative overflow-hidden rounded-3xl bg-ink px-5 pt-20 pb-6 text-cream sm:px-8 sm:pt-24 sm:pb-16">
+					<SceneArt src={hands} class="top-[24%]" fy="45%" />
+					<div class="pointer-events-none absolute inset-x-0 top-0 h-[26rem] bg-gradient-to-b from-black from-75% to-transparent" aria-hidden="true" />
+					<div class="relative text-center">
 						<Wipe id="why-h" class={h2} lines={['Let them use AI.', { text: 'See how they use it.', muted: true }]} />
 						<p class="mx-auto mt-5 max-w-xl text-lg text-cream/70">Two people can hand in the same passing code. The work behind it is what you hire.</p>
 					</div>
-				</div>
-			</div>
-			<div class={wrap}>
-				<div class="mx-auto mt-14 grid max-w-4xl gap-4 md:grid-cols-2">
-					<div class="rounded-3xl bg-ink/[0.035] p-7">
-						<p class="text-lg text-ink/70">A typical take-home</p>
-						<dl class="mt-2">
-							{
-								compare.map((c) => (
-									<div class="border-t border-ink/10 py-4 first:mt-4">
-										<dt class="label-sm text-ink/60">{c.label}</dt>
-										<dd class="mt-1.5 text-ink/70">{c.old}</dd>
-									</div>
-								))
-							}
-						</dl>
-					</div>
-					<div class="reveal rounded-3xl border border-ink/10 bg-white p-7 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.25)]">
-						<p class="flex items-center gap-2.5 text-lg font-medium"><Mark class="size-6" /> With Dialogh</p>
-						<dl class="mt-2">
-							{
-								compare.map((c) => (
-									<div class="border-t border-ink/10 py-4 first:mt-4">
-										<dt class="label-sm text-ink/60">{c.label}</dt>
-										<dd class="mt-1.5 font-medium">{c.ours}</dd>
-									</div>
-								))
-							}
-						</dl>
+					<div class="relative mx-auto mt-14 grid max-w-4xl gap-4 sm:mt-40 md:grid-cols-2">
+						<div class="rounded-3xl border border-cream/12 bg-black/70 p-7 backdrop-blur-md">
+							<h3 class="text-lg text-cream/75">A typical take-home</h3>
+							<dl class="mt-2">
+								{
+									compare.map((c) => (
+										<div class="border-t border-cream/12 py-4 first:mt-4">
+											<dt class="label-sm text-cream/60">{c.label}</dt>
+											<dd class="mt-1.5 text-cream/80">{c.old}</dd>
+										</div>
+									))
+								}
+							</dl>
+						</div>
+						<div class="reveal rounded-3xl bg-cream p-7 text-ink">
+							<h3 class="flex items-center gap-2.5 text-lg font-medium"><Mark class="size-6" /> With Dialogh</h3>
+							<dl class="mt-2">
+								{
+									compare.map((c) => (
+										<div class="border-t border-ink/10 py-4 first:mt-4">
+											<dt class="label-sm text-ink/60">{c.label}</dt>
+											<dd class="mt-1.5 font-medium">{c.ours}</dd>
+										</div>
+									))
+								}
+							</dl>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -157,6 +132,29 @@ const sub = 'mx-auto mt-5 max-w-xl text-lg text-ink/65';
 			<p class="mt-6 text-center">
 				<a href="/candidates" class="inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline">Read the candidate guide <span aria-hidden="true">→</span></a>
 			</p>
+		</section>
+
+		<!-- Pilot form -->
+		<section id="pilot" class:list={[gap, wrap]} aria-labelledby="pilot-h">
+			<div class="text-center">
+				<Wipe id="pilot-h" class={h2} lines={['Try it on your next hire.', { text: 'We’ll set it up with you.', muted: true }]} />
+				<p class={sub}>We're looking for our first teams. You'd run a real hiring round, with our help.</p>
+			</div>
+			<div class="reveal mx-auto mt-12 max-w-2xl rounded-3xl border border-ink/10 bg-white p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.2)] sm:p-9">
+				<PilotForm />
+			</div>
+			<!-- Other roles: say plainly that they aren't built. -->
+			<details id="waitlist" class="group mx-auto mt-6 max-w-2xl rounded-3xl border border-ink/10 p-6 sm:px-9">
+				<summary class="flex cursor-pointer list-none items-center justify-between gap-6 [&::-webkit-details-marker]:hidden">
+					<span>
+						<span class="block font-medium">Hiring for another role, or not hiring yet?</span>
+						<span class="mt-1 block text-ink/65">Dialogh is for engineering roles today. Tell us what else you'd use it for.</span>
+					</span>
+					<svg class="size-5 shrink-0 transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+				</summary>
+				<div class="mt-7"><WaitlistForm /></div>
+				<p class="mt-5 text-sm text-ink/60"><a href="/roadmap" class="underline underline-offset-2 hover:text-ink">See what works today and what's next</a></p>
+			</details>
 		</section>
 
 		<!-- Questions -->

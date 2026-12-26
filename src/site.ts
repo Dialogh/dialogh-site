@@ -8,7 +8,7 @@ export const site = {
 	linkedin: '', // company page URL; empty hides the link
 	x: '', // profile URL; empty hides the link
 	description:
-		'Give candidates a real task, the coding agent they would use at work, and the rules up front. Review a replay of every prompt, edit and test run, then decide yourself.',
+		'Give candidates a real task, the coding agent they would use at work, and the rules up front. Review every prompt, edit and test run, then decide yourself.',
 };
 
 export const nav = [
