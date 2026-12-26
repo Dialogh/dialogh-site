@@ -1,0 +1,72 @@
+---
+// What works, what's next, what we're only thinking about. No dates. Move a
+// line up only when it's live, and never show an idea as if it works.
+import Page from '../layouts/Page.astro';
+import WaitlistForm from '../components/WaitlistForm.astro';
+
+const roles = [
+	{ role: 'Support', work: 'Answer a difficult customer, using the help docs.' },
+	{ role: 'Marketing', work: 'Turn rough notes into a launch plan.' },
+	{ role: 'Product', work: 'Decide what to cut from an overloaded release, and say why.' },
+	{ role: 'Finance and data', work: 'Find what’s wrong in a spreadsheet and explain it.' },
+	{ role: 'Design', work: 'Critique a screen and propose a change.' },
+	{ role: 'Sales and operations', work: 'Prepare for a customer call, or fix a process that keeps failing.' },
+];
+---
+
+<Page
+	title="What works and what's next · Dialogh"
+	eyebrow="Roadmap"
+	heading="What works, and what's next."
+	intro="What you can use in Dialogh today, what we'll build next, and what we're still thinking about. We don't give dates, because we'd be guessing."
+	description="What Dialogh does today for engineering roles, what we're building next, and our plans for trials in other roles."
+>
+	<h2>Works today</h2>
+	<p>For engineering roles:</p>
+	<ul>
+		<li>Trials where candidates build something new, or fix and extend existing code, with AI.</li>
+		<li>You choose the agents, the models and the AI budget, on your own keys.</li>
+		<li>A code editor in the browser, with a terminal and the agents you allowed.</li>
+		<li>Watching live and calling the candidate, who always sees that you're there.</li>
+		<li>A review that shows how they worked, the code, and the tests or checks.</li>
+		<li>Comparing up to four candidates side by side, with no ranking.</li>
+		<li>A decision with its reason, and feedback for the candidate.</li>
+	</ul>
+
+	<h2>Next</h2>
+	<ul>
+		<li><strong>Trials in steps.</strong> For example, plan without AI, then build with it. This runs today, but only if we set it up with you. Next, you'll be able to make your own.</li>
+		<li><strong>A practice run</strong> for candidates, before the real trial.</li>
+	</ul>
+
+	<h2>Other roles <span class="soon">Not built yet</span></h2>
+	<p>
+		AI is changing more than engineering, and the question is the same: can this person do the work, and do they check
+		what the AI gives them? The idea carries over. Give someone a real piece of the job, with a clear rule about AI, and
+		see how they do it.
+	</p>
+	<p>These are examples of what we have in mind, not features:</p>
+	<div class="mt-8">
+		{
+			roles.map((r) => (
+				<section class="grid gap-x-6 gap-y-1 border-t border-ink/10 py-4 sm:grid-cols-[11rem_1fr]">
+					<h3 class="!mt-0">{r.role}</h3>
+					<p class="!mt-0">{r.work}</p>
+				</section>
+			))
+		}
+	</div>
+	<p>To get there, trials have to work without any code, and with documents, spreadsheets and designs. What people ask for decides which role comes first.</p>
+
+	<h2>Tell us what you'd use it for</h2>
+	<div class="mt-8 rounded-3xl border border-ink/10 bg-white p-6 sm:p-9">
+		<WaitlistForm />
+	</div>
+
+	<h2>What we won't build</h2>
+	<ul>
+		<li>Automatic scores or rankings of candidates.</li>
+		<li>Rejections made by AI.</li>
+		<li>Webcam monitoring.</li>
+	</ul>
+</Page>
