@@ -160,6 +160,5 @@
 	document.querySelectorAll('details').forEach((d) =>
 		d.addEventListener('toggle', () => d.open && note('asked', `You asked: “${d.querySelector('summary')!.textContent!.trim()}”`)),
 	);
-	document.querySelector('.player video')?.addEventListener('play', () => note('opened', 'You watched the walkthrough.'), { once: true });
 	clock();
 </script>
