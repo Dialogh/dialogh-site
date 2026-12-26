@@ -24,7 +24,7 @@ const links = [
 			<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h14" /><path d="M3 13h14" /></svg>
 		</button>
 	</div>
-	<div class="fold" id="menu" data-fold inert>
+	<div class="fold" id="menu" data-fold inert data-lenis-prevent>
 		<nav aria-label="Main">
 			<ul>
 				{links.map(([href, label], i) => <li style={`--i:${i}`}><a href={href}>{label}</a></li>)}

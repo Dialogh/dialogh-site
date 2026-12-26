@@ -1,6 +1,7 @@
 ---
 // The frame every page shares: head, top bar for small screens, footer.
 // The community pages keep their own (Community.astro).
+import 'lenis/dist/lenis.css';
 import '../components/studio/studio.css';
 import Bar from '../components/studio/Bar.astro';
 import Foot from '../components/studio/Foot.astro';
@@ -60,7 +61,10 @@ const organization = {
 		<main id="main"><slot /></main>
 		<Foot />
 		<script>
+			import Lenis from 'lenis';
 			import '../components/studio/reveal';
+			// A mouse wheel glides instead of stepping. Off for reduced motion.
+			if (!matchMedia('(prefers-reduced-motion: reduce)').matches) new Lenis({ autoRaf: true, anchors: true });
 		</script>
 	</body>
 </html>
