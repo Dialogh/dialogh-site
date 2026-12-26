@@ -4,6 +4,7 @@
 import { Picture } from 'astro:assets';
 import Ask from './Ask.astro';
 import Shot from './Shot.astro';
+import Film from './Film.astro';
 import askedPic from '../../assets/studio/asked.png';
 import askedPhone from '../../assets/studio/asked-phone.png';
 import code from '../../assets/studio/code.png';
@@ -12,8 +13,6 @@ import checks from '../../assets/studio/checks.png';
 import checksPhone from '../../assets/studio/checks-phone.png';
 import time from '../../assets/studio/time.png';
 import timePhone from '../../assets/studio/time-phone.png';
-import overview from '../../assets/studio/overview.png';
-import overviewPhone from '../../assets/studio/overview-phone.png';
 ---
 
 <section class="answers dark" id="see" aria-labelledby="see-h">
@@ -55,10 +54,7 @@ import overviewPhone from '../../assets/studio/overview-phone.png';
 		<p class="s quiet">Suggested by Dialogh. It opens the replay at 2:46, when it happened.</p>
 	</div>
 
-	<div class="whole">
-		<Shot wide={overview} phone={overviewPhone} alt="The review page for one candidate: their own note, 14:55 used of 1 hour 30, $0.02 of AI spent, and 5 of 5 automatic checks passed." />
-		<p class="m">All of it starts from one page.</p>
-	</div>
+	<Film />
 </section>
 
 <style>
@@ -163,13 +159,6 @@ import overviewPhone from '../../assets/studio/overview-phone.png';
 	}
 	.next .s {
 		text-align: right;
-	}
-
-	.whole {
-		margin-top: clamp(6rem, 13vw, 12rem);
-	}
-	.whole .m {
-		margin-top: 1.5rem;
 	}
 
 	@media (max-width: 900px) {

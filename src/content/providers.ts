@@ -65,6 +65,13 @@ export const website: Provider[] = [
 		link: { href: 'https://vercel.com/legal/dpa', label: 'Vercel data processing terms' },
 	},
 	{
+		name: 'Umami',
+		does: 'Counts visits to this website, without cookies',
+		data: 'Pages viewed, where you came from, browser, device, language and approximate location',
+		where: 'United States or European Union, and servers near you',
+		link: { href: 'https://umami.is/subprocessors', label: 'Umami sub-processors' },
+	},
+	{
 		name: 'Discord',
 		does: 'Shows us pilot and waitlist requests in a private channel',
 		data: 'What you type into the form',

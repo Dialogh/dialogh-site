@@ -1,6 +1,7 @@
 ---
 // The frame every page shares: head, top bar for small screens, footer.
 // The community pages keep their own (Community.astro).
+import Analytics from '../components/Analytics.astro';
 import 'lenis/dist/lenis.css';
 import '../components/studio/studio.css';
 import Bar from '../components/studio/Bar.astro';
@@ -54,6 +55,7 @@ const organization = {
 		<meta name="twitter:image" content={image} />
 		<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd ? [organization, jsonLd] : organization)} />
 		<script is:inline>document.documentElement.classList.add('js');</script>
+		<Analytics />
 	</head>
 	<body>
 		<a href="#main" class="sr skip">Skip to content</a>

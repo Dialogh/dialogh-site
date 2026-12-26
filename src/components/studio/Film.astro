@@ -1,0 +1,75 @@
+---
+// The walkthrough: one trial filmed on the current app, from both sides.
+---
+
+<div class="film" id="film">
+	<div class="player">
+		<video controls playsinline preload="none" poster="/demo/walkthrough.webp" width="1920" height="1080" aria-label="Walkthrough of Dialogh, 2 minutes, no sound">
+			<source src="/demo/walkthrough.webm" type='video/webm; codecs="vp9"' />
+			<source src="/demo/walkthrough.mp4" type="video/mp4" />
+			<track kind="captions" src="/demo/walkthrough.vtt" srclang="en" label="English" default />
+		</video>
+		<button type="button" class="btn play" data-play data-umami-event="video-play">Watch a trial, 2:00</button>
+	</div>
+	<p class="m">From the invite to the feedback.</p>
+	<p class="s quiet">No sound. The waiting is cut out.</p>
+</div>
+
+<style>
+	.film {
+		margin-top: clamp(6rem, 13vw, 12rem);
+	}
+	.player {
+		position: relative;
+		overflow: hidden;
+		border-radius: var(--round);
+		background: var(--g10);
+	}
+	video {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+	}
+	.film .m {
+		margin-top: 1.5rem;
+	}
+	.film .s {
+		margin-top: 0.5rem;
+	}
+	.play {
+		display: none;
+		position: absolute;
+		inset: auto 1.5rem 1.5rem auto;
+		background: var(--indigo);
+	}
+	.play:hover {
+		background: #22189e;
+	}
+	:global(.js) .play {
+		display: inline-flex;
+	}
+	.playing .play {
+		display: none !important;
+	}
+	@media (max-width: 900px) {
+		.play {
+			inset: auto 0.75rem 0.75rem auto;
+		}
+	}
+</style>
+
+<script>
+	const player = document.querySelector<HTMLElement>('.player')!;
+	const video = player.querySelector('video')!;
+	// The big button starts it; the browser's own controls appear once it plays.
+	video.controls = false;
+	player.querySelector('[data-play]')!.addEventListener('click', () => {
+		video.play().catch(() => (video.controls = true));
+		video.focus();
+	});
+	video.addEventListener('play', () => {
+		video.controls = true;
+		player.classList.add('playing');
+	});
+</script>

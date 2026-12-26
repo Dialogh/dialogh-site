@@ -1,0 +1,18 @@
+---
+// Umami: page views and video plays, no cookies. The Privacy and Sub-processors
+// pages describe it; change them together. The website id is public by design.
+// Counts only on the real addresses, and not when the browser says Do Not Track.
+---
+
+{
+	import.meta.env.PROD && (
+		<script
+			is:inline
+			defer
+			src="https://cloud.umami.is/script.js"
+			data-website-id="0c560206-7fba-45d9-9f57-5d1870738ef1"
+			data-domains="dialogh.in,www.dialogh.in,dialogh-site.vercel.app"
+			data-do-not-track="true"
+		/>
+	)
+}

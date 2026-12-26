@@ -7,7 +7,7 @@
 <section class="visit dark" id="visit" aria-labelledby="visit-h" data-visit>
 	<div class="head">
 		<h2 id="visit-h" class="l">And here’s what we noted about&nbsp;you.</h2>
-		<p class="b quiet">They never leave this tab.</p>
+		<p class="b quiet">These notes stay in this tab. Separately, we <a href="/privacy">count visits and video plays</a>, without cookies.</p>
 	</div>
 	<div class="track" data-track aria-hidden="true"></div>
 	<ol class="log m" data-log></ol>
@@ -160,5 +160,6 @@
 	document.querySelectorAll('details').forEach((d) =>
 		d.addEventListener('toggle', () => d.open && note('asked', `You asked: “${d.querySelector('summary')!.textContent!.trim()}”`)),
 	);
+	document.querySelector('.player video')?.addEventListener('play', () => note('opened', 'You watched the walkthrough.'), { once: true });
 	clock();
 </script>

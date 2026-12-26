@@ -1,6 +1,7 @@
 ---
 // Layout for the community pages: the original dialogh.in, with its own
 // styles, so nothing here changes the product pages and the other way round.
+import Analytics from '../components/Analytics.astro';
 import "../styles/community.css";
 import "lenis/dist/lenis.css";
 import { site } from "../site";
@@ -35,6 +36,7 @@ const image = new URL("/community-og.png", site.url).href;
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
+    <Analytics />
   </head>
   <body class="bg-primary">
     <slot />
