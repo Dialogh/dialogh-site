@@ -1,0 +1,24 @@
+---
+// A product picture inside a text page: a little wider than the text on
+// large screens, with a caption that says what it shows.
+interface Props {
+	src: string;
+	alt: string;
+	caption: string;
+	/** The part to keep on phones, where the picture is cropped to a square. */
+	focus?: 'left' | 'center' | 'right';
+	/** A picture made for phones (716 by 1000), instead of cropping. */
+	phone?: string;
+}
+const { src, alt, caption, focus = 'center', phone } = Astro.props;
+---
+
+<figure class="my-10 lg:-mx-24">
+	<div class="overflow-hidden rounded-2xl border border-ink/10 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.3)]">
+		<picture>
+			{phone && <source media="(max-width: 639px)" srcset={phone} />}
+			<img {src} {alt} width="1600" height="900" loading="lazy" decoding="async" class:list={['block h-auto w-full object-cover sm:aspect-video', phone ? 'aspect-[716/1000]' : 'aspect-square']} style={`object-position: ${focus}`} />
+		</picture>
+	</div>
+	<figcaption class="mt-3 text-sm text-ink/65 lg:px-24">{caption}</figcaption>
+</figure>

@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import Figure from '../components/Figure.astro';
 import bridge from '../assets/art/bridge.png';
 import { site } from '../site';
 ---
@@ -21,6 +22,12 @@ import { site } from '../site';
 		<li>The rubric, with how much each part counts.</li>
 		<li>What is recorded, in plain words (also below).</li>
 	</ul>
+	<Figure
+		src="/product/guide-ready.webp"
+		focus="left"
+		alt="The last page before a trial: “You’re all set”, the two coding agents that are ready, and a Start the trial button."
+		caption="The last page before you start. The clock starts only when you press the button."
+	/>
 	<p>
 		If you need extra time or breaks, you can ask for an accommodation before you start. The hiring company decides, and
 		you can wait for their answer or start without it.
@@ -33,6 +40,13 @@ import { site } from '../site';
 		You can see the time left and how much of your AI budget you've used. Using the agent is expected: how you use it is
 		part of what the company wants to see.
 	</p>
+
+	<Figure
+		src="/product/guide-editor.webp"
+		focus="right"
+		alt="The trial editor: project files on the left, main.py in the middle, and the OpenCode agent on the right with a prompt asking for a plan before any code. Time and AI budget left are at the top."
+		caption="The editor: your files, your code and the agent. Time and AI budget left are always at the top."
+	/>
 
 	<h3>What is recorded</h3>
 	<ul>
@@ -75,6 +89,12 @@ import { site } from '../site';
 		<li>Every flag raised on your session, and what the reviewer made of it.</li>
 		<li>A way to explain a flag, once for each. The company answers you.</li>
 	</ul>
+	<Figure
+		src="/product/guide-feedback.webp"
+		phone="/product/cand-feedback.webp"
+		alt="A candidate's result page: the company's decision, then feedback on what went well, what to improve and how they used AI."
+		caption="Feedback from the company, whether or not you move forward. The company and candidate here are made up."
+	/>
 	<p>A short practice run before the real trial is <span class="soon !ml-0">Not built yet</span></p>
 
 	<h2>Your data</h2>
